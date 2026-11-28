@@ -47,6 +47,10 @@ scripts/               geração do índice de conhecimento e do export de docs
 ### Backend (`cd backend`)
 
 ```sh
+# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
+npm run dev:local
+
+# Com PostgreSQL disponível:
 cp .env.example .env               # ajustar DATABASE_URL, JWT_SECRET (>= 32 chars)
 npm ci
 DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate
@@ -110,8 +114,8 @@ node scripts/build-knowledge-index.mjs --check  # falha se estiver desatualizado
 
 - O cliente Prisma é gerado em `backend/src/generated/prisma` (ignore):
   se o build reclamar de tipos, rode `prisma generate` novamente.
-- Não há PostgreSQL/Docker no ambiente local de desenvolvimento atual; testes
-  integrados com banco dependem de CI ou de um serviço externo.
+- Não há PostgreSQL/Docker no ambiente local de desenvolvimento atual; use
+  `npm run dev:local` (PGlite, ADR-025). CI e produção usam PostgreSQL real.
 - O repositório é acessado por HTTPS com token: se `git push` pedir usuário,
   use um helper de credential com `x-access-token` ou o GitHub CLI autenticado.
   Nunca grave o token dentro do repositório.

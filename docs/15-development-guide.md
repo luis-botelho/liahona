@@ -26,6 +26,10 @@ cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
 
+Sem PostgreSQL/Docker na máquina, substitua o comando do backend por
+`cd backend && npm run dev:local` (banco PGlite efêmero + migrações + seed +
+API). Veja o [runbook](13-runbook.md) e a ADR-025.
+
 ## Como entregar uma mudança
 
 1. Confira a epic/issue relacionada e as ADRs vigentes no

@@ -89,7 +89,7 @@ Princípios adotados:
 ### Pré-requisitos
 
 - Node.js 22+
-- PostgreSQL
+- PostgreSQL **ou** `npm run dev:local` (PGlite efêmero, sem Docker)
 
 ### Backend
 
@@ -102,6 +102,10 @@ npx prisma migrate deploy   # aplicar migrations no banco
 npm run db:seed            # opcional, APENAS desenvolvimento (cria contas demo)
 npm run dev                # sobe a API em http://localhost:3333
 ```
+
+Sem PostgreSQL/Docker na máquina, use `npm run dev:local`: ele sobe o banco
+PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3333`.
+O segredo local é gerado automaticamente e nunca é versionado (ADR-025).
 
 Variáveis de ambiente (backend/.env):
 
