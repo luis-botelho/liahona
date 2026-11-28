@@ -44,7 +44,7 @@ export function ResetPasswordPage() {
     <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-center text-2xl">
+          <CardTitle as="h1" className="text-center text-2xl">
             Nova senha
           </CardTitle>
         </CardHeader>

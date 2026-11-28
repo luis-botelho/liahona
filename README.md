@@ -95,24 +95,27 @@ Princípios adotados:
 
 ```bash
 cd backend
-cp .env.example .env   # preencha DATABASE_URL, JWT_SECRET e JWT_EXPIRES_IN
-npm install
+cp .env.example .env   # preencha DATABASE_URL e gere JWT_SECRET com `openssl rand -hex 32`
+npm ci
 npx prisma generate
 npx prisma migrate deploy   # aplicar migrations no banco
-npm run db:seed            # opcional, APENAS para desenvolvimento (cria contas demo)
+npm run db:seed            # opcional, APENAS desenvolvimento (cria contas demo)
 npm run dev                # sobe a API em http://localhost:3333
 ```
 
 Variáveis de ambiente (backend/.env):
 
 - `DATABASE_URL` — conexão com o PostgreSQL
-- `JWT_SECRET` — segredo para assinar os tokens
-- `JWT_EXPIRES_IN` — validade do token (ex.: `1d`)
-- `FRONTEND_URL` — origens permitidas no CORS (opcional em desenvolvimento)
+- `JWT_SECRET` — aleatório, ≥32 caracteres; placeholders são rejeitados no startup
+- `JWT_EXPIRES_IN` — `15m`, `1h` ou `1d`
+- `FRONTEND_URL` — origens permitidas no CORS; obrigatório em produção
+- `ENABLE_DEV_RESET_TOKEN` — `true` apenas em testes locais de recuperação de senha
 - `WHATSAPP_ENABLED` — `false` deixa as notificações em modo simulado (padrão)
 
-> **Seed DEV ONLY**: `npm run db:seed` cria as contas de demonstração
-> (`demo@liahona.app`, `recrutador.demo@liahona.app`) e é bloqueado em produção.
+> **Seed DEV ONLY**: `npm run db:seed` cria `demo@liahona.app`,
+> `recrutador.demo@liahona.app` e `admin@liahona.app` (senha `demo123`), e só roda
+> com `NODE_ENV=development`. Em instalações reais, use
+> `npm run db:bootstrap-admin` — veja o [runbook](docs/13-runbook.md) e a ADR-021.
 
 ### Frontend
 
@@ -187,45 +190,36 @@ Essa abordagem mantém as regras de negócio protegidas, reduz acoplamento e per
 
 ---
 
-## Estrutura planejada
+## Estrutura real
 
 ```text
-backend/
-mobile/
-web/
-design/
-docs/
+backend/     API Fastify + Prisma/PostgreSQL (camadas domain/application/infrastructure/presentation/shared)
+frontend/    app web React + Vite + React Query
+docs/        produto, API, ADRs, epics, STATUS e base RAG (docs/ai/)
+scripts/     gerador determinístico do índice de conhecimento
+.opencode/   agentes, comandos e skills para agentes de IA
+.github/     CI, templates de issue/PR e CODEOWNERS
 ```
 
-Cada aplicação possui responsabilidade própria e evolui respeitando os mesmos princípios arquiteturais.
+Mobile (`mobile/`) e painel separado (`web/`) são planos futuros (ADR-004), não
+existem no repositório. O painel administrativo é uma feature do `frontend/`.
 
 ---
 
 ## Documentação
 
-A documentação do projeto está organizada em `docs/` e cobre a fundação do produto:
+Comece pelo [status atual](docs/STATUS.md). Demais índices:
 
-- Vision
-- Branding
-- Roadmap
-- Backlog Master
-- Architecture
-- Tech Stack
-- Business Model
-- Design System
-- Database
-- API
-- Contributing
-- Changelog
-- ADRs
-- User Flows
-- Wireframes
-- Personas
-- KPIs
-- Security
-- Deployment
-- Testing
-- Glossary
+- [Runbook operacional](docs/13-runbook.md) e [guia de desenvolvimento](docs/15-development-guide.md)
+- [API](docs/10-api.md) e [contratos de autenticação](docs/api/auth.md)
+- [ADRs](docs/decisions/INDEX.md) — inclui ADR-019 a ADR-024
+- [Epics](docs/epics/INDEX.md), [histórias](docs/stories/INDEX.md), [roadmap](docs/03-roadmap.md) e [changelog](docs/12-changelog.md)
+- [Segurança](docs/18-security.md), [deploy](docs/19-deployment.md) e [testes](docs/20-testing.md)
+- [Worker agents](docs/agents/INDEX.md), [mapa de contexto](docs/context-map.yaml) e [manifest](docs/repository-manifest.yaml)
+- [Base de conhecimento RAG](docs/ai/README.md) — índice gerado por `scripts/build-knowledge-index.mjs`
+
+`docs/knowledge/knowledge-gaps.md` registra as dívidas restantes; documentos
+antigos que contradizem o STATUS devem ser corrigidos na mesma PR.
 
 ---
 

@@ -1,0 +1,39 @@
+name: ✨ Feature
+description: Nova capacidade alinhada ao roadmap do LIA
+title: "[FEATURE] "
+labels: [feature]
+body:
+  - type: textarea
+    id: valor
+    attributes:
+      label: Valor para o usuário
+      description: Quem beneficia e como?
+    validations:
+      required: true
+  - type: textarea
+    id: escopo
+    attributes:
+      label: Escopo proposto
+      description: O que entra e o que fica de fora do MVP desta entrega.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [backend, frontend, ux, produto, docs, segurança]
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referências (epic, ADR, documentos)

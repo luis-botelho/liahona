@@ -1,8 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
+import { safeExternalHref, safeHttpUrl } from "@/lib/safe-url";
+import { buildWhatsAppUrl } from "@/features/opportunities/lib/whatsapp";
 
 import { useReviewsQuery } from "../hooks/use-reviews";
 import { getPublicUser } from "../services/reviews.service";
@@ -12,7 +15,10 @@ function Stars({ rating }: { rating: number }) {
   const rounded = Math.round(rating);
 
   return (
-    <span aria-label={`${rating} de 5 estrelas`} className="text-amber-500">
+    <span
+      aria-label={`${rating} de 5 estrelas`}
+      className="text-amber-600 dark:text-amber-400"
+    >
       {"★".repeat(Math.max(0, rounded))}
       <span className="text-muted-foreground/30">
         {"★".repeat(Math.max(0, 5 - rounded))}
@@ -27,14 +33,20 @@ function ProfileCard({ user }: { user: PublicUser }) {
     user.workerProfile?.professionalTitle ??
     user.recruiterProfile?.organizationName ??
     (user.role === "RECRUITER" ? "Recrutador" : "Profissional");
+  const avatarSrc = safeHttpUrl(user.avatarUrl ?? "");
+  const whatsapp = profile?.whatsapp ?? null;
+  const showWhatsapp = Boolean(whatsapp) && profile?.whatsappOptIn !== false;
+  const whatsappHref = safeExternalHref(
+    buildWhatsAppUrl(whatsapp ?? "", user.name) ?? "",
+  );
 
   return (
     <Card className="mb-6">
       <CardContent className="flex flex-wrap items-start gap-4 pt-6">
         <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-semibold text-primary">
-          {user.avatarUrl ? (
+          {avatarSrc ? (
             <img
-              src={user.avatarUrl}
+              src={avatarSrc}
               alt={`Foto de ${user.name}`}
               className="h-full w-full object-cover"
             />
@@ -75,9 +87,21 @@ function ProfileCard({ user }: { user: PublicUser }) {
                   ))}
                 </div>
               )}
-              {"whatsapp" in profile && profile.whatsapp && (
+              {showWhatsapp && (
                 <p className="mt-3 text-sm">
-                  WhatsApp: {profile.whatsapp}
+                  WhatsApp:{" "}
+                  {whatsappHref ? (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      {whatsapp}
+                    </a>
+                  ) : (
+                    whatsapp
+                  )}
                 </p>
               )}
             </>
@@ -108,15 +132,13 @@ export function PublicReviewsPage() {
         </p>
 
         {user.isPending && (
-          <p className="mb-6 text-sm text-muted-foreground">
-            Carregando perfil...
-          </p>
+          <LoadingState className="mb-6">Carregando perfil...</LoadingState>
         )}
 
         {user.isError && (
-          <div className="mb-6 rounded-2xl border border-destructive/30 p-6 text-center">
-            <p className="text-destructive">Perfil não encontrado.</p>
-          </div>
+          <ErrorState className="mb-6" onRetry={() => user.refetch()}>
+            Perfil não encontrado.
+          </ErrorState>
         )}
 
         {user.data && <ProfileCard user={user.data} />}
@@ -124,9 +146,7 @@ export function PublicReviewsPage() {
         <Card className="mb-8">
           <CardContent className="pt-6">
             {reviews.isPending ? (
-              <p className="text-sm text-muted-foreground">
-                Carregando avaliações...
-              </p>
+              <LoadingState>Carregando avaliações...</LoadingState>
             ) : (
               <div className="flex flex-wrap items-center gap-4">
                 <span className="text-4xl font-semibold">
@@ -144,18 +164,9 @@ export function PublicReviewsPage() {
         </Card>
 
         {reviews.isError && (
-          <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-            <p className="text-destructive">
-              Não foi possível carregar as avaliações.
-            </p>
-            <Button
-              className="mt-4"
-              variant="outline"
-              onClick={() => reviews.refetch()}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <ErrorState onRetry={() => reviews.refetch()}>
+            Não foi possível carregar as avaliações.
+          </ErrorState>
         )}
 
         {reviews.isSuccess && reviews.data.data.length === 0 && (
@@ -169,7 +180,9 @@ export function PublicReviewsPage() {
             <Card key={review.id}>
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle className="text-base">{review.author.name}</CardTitle>
+                  <CardTitle as="h3" className="text-base">
+                    {review.author.name}
+                  </CardTitle>
                   <Stars rating={review.rating} />
                 </div>
                 <p className="text-xs text-muted-foreground">

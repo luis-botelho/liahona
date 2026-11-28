@@ -1,6 +1,6 @@
 import { Navigate } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 
 import { useMyApplicationsQuery } from "../hooks/use-applications";
@@ -27,24 +27,15 @@ export function MyApplicationsPage() {
         </p>
 
         {applications.isPending && (
-          <p className="rounded-2xl border p-8 text-center text-muted-foreground">
+          <LoadingState className="rounded-2xl border p-8 text-center">
             Carregando candidaturas...
-          </p>
+          </LoadingState>
         )}
 
         {applications.isError && (
-          <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-            <p className="text-destructive">
-              Não foi possível carregar suas candidaturas.
-            </p>
-            <Button
-              className="mt-4"
-              variant="outline"
-              onClick={() => applications.refetch()}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <ErrorState onRetry={() => applications.refetch()}>
+            Não foi possível carregar suas candidaturas.
+          </ErrorState>
         )}
 
         {applications.isSuccess && applications.data.length === 0 && (

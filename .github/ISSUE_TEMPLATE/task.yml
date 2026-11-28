@@ -1,0 +1,27 @@
+name: ✅ Task
+description: Tarefa técnica pequena e bem delimitada
+title: "[TASK] "
+labels: [task]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: Checklist técnico
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [backend, frontend, docs, ci, segurança, outros]
+    validations:
+      required: true

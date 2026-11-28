@@ -1,78 +1,48 @@
+---
+title: Diretrizes do frontend
+description: Convenções vigentes de rotas, estado, formulários e acessibilidade do frontend LIA
+area: engineering
+tags: [frontend, guidelines, accessibility]
+used-by: [development, review]
+priority: high
+last-reviewed: 2026-11-28
+---
+
 # Frontend Guidelines
 
-- **Framework:** React 19 / Vite
-- **Linguagem:** TypeScript
-- **Roteamento:**
-  <!-- DECISÃO PENDENTE: Nenhuma biblioteca de roteamento está instalada.
-       Ver knowledge-gaps.md para registro da pendência. -->
-  - Biblioteca: `react-router-dom` (planejado, **ainda não instalado**)
-  - Caminho Absoluto do Router: `/home/botelho/Documents/GitHub/liahona/frontend/src/app/routes.tsx` (planejado)
-  - Estratégia e Organização: Roteamento declarativo configurado via `createBrowserRouter`. Divisão em rotas públicas (livre acesso) e rotas protegidas (envolvidas por um componente Guard que valida o token).
-- **HTTP:**
-  - Biblioteca: Axios
-  - Caminho Absoluto: `/home/botelho/Documents/GitHub/liahona/frontend/src/services/api.ts`
-  - Local de Interceptors: `/home/botelho/Documents/GitHub/liahona/frontend/src/services/api.ts`
-  - Local de Endpoints: Arquivos `.service.ts` dentro de cada feature, ex: `/home/botelho/Documents/GitHub/liahona/frontend/src/features/auth/services/auth.service.ts`
-- **Gerenciamento de Estado:**
-  - Biblioteca: TanStack Query (React Query)
-  - Regra Estrita - Quando usar:
-    - Estado vindo de requisições de rede (servidor).
-    - Cacheamento automático de dados.
-    - Sincronização de dados em background e retries automáticos.
-    - Ações de criação/edição/deleção que causam invalidação de cache (mutations).
-  - Regra Estrita - Quando NÃO usar:
-    - Estado puramente de interface (modal aberto, item selecionado, filtros de busca transitórios). Usar `useState` do React.
-    - Estado de configuração da aplicação que não envolva a API (tema escuro/claro, sidebar minimizada). Usar React Context ou Zustand.
-- **Formulários:**
-  - Biblioteca: React Hook Form + Zod (`@hookform/resolvers/zod`).
-  - Snippet Exato de Exemplo (Baseado no repositório em `/home/botelho/Documents/GitHub/liahona/frontend/src/features/auth/components/login-form.tsx`):
-    ```tsx
-    import { useForm } from "react-hook-form";
-    import { zodResolver } from "@hookform/resolvers/zod";
-    import { loginSchema, type LoginSchema } from "../schemas/login.schema";
-    import { useLoginMutation } from "../hooks/use-login-mutation";
+- **Stack:** React 19, Vite, TypeScript, Tailwind CSS 4, Base UI, React Query 5,
+  Axios, react-hook-form + Zod, React Router 7.
+- **Rotas:** `frontend/src/app/router.tsx` (rotas públicas + `ProtectedRoute` +
+  catch-all `*`). Não existe `src/app/routes.tsx`.
+- **HTTP:** `frontend/src/services/api.ts`; serviços por feature em
+  `src/features/<dominio>/services/*.service.ts`.
+- **Estado de servidor:** React Query com chaves em array; invalide após mutações.
+- **Estado local:** `useState` para UI; Context apenas para cross-cutting (auth/tema).
+- **Formulários:** `react-hook-form` + Zod; erros inline com `aria-invalid`,
+  `aria-describedby` e `role="alert"`; toasts para resultados de mutação.
+- **Acessibilidade:** UI em pt-BR, `<h1>` por página, skip link nos layouts, foco
+  gerenciado em rotas/modais, labels associados, estados de loading/erro/vazio
+  anunciados (`role="status"`/`role="alert"`).
+- **URLs externas/avatar:** valide com `src/lib/safe-url.ts` e use
+  `rel="noopener noreferrer"`.
+- **Proibido:** `dangerouslySetInnerHTML`, ler token fora de `auth-storage.ts`,
+  chamar Axios diretamente em componentes.
 
-    export function LoginForm() {
-        const {
-            register,
-            handleSubmit,
-            formState: { errors },
-        } = useForm<LoginSchema>({
-            resolver: zodResolver(loginSchema),
-        });
-        const loginMutation = useLoginMutation();
+## Estrutura de feature
 
-        async function onSubmit(data: LoginSchema) {
-            await loginMutation.mutateAsync(data);
-        }
+```text
+src/features/<dominio>/
+  types/       interfaces do domínio
+  schemas/     validação Zod
+  services/    chamadas HTTP
+  hooks/       React Query
+  components/  UI reutilizável da feature
+  pages/       páginas registradas no router
+```
 
-        return (
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <input {...register("email")} />
-                {errors.email && <p>{errors.email.message}</p>}
-                <input type="password" {...register("password")} />
-                {errors.password && <p>{errors.password.message}</p>}
-                <button type="submit" disabled={loginMutation.isPending}>
-                    {loginMutation.isPending ? "Entrando..." : "Entrar"}
-                </button>
-            </form>
-        );
-    }
-    ```
-- **Estrutura de Pastas:**
-  ```text
-  /home/botelho/Documents/GitHub/liahona/frontend/src/
-  ├── app/                  # Provedores de estado e arquivo de rotas globais
-  ├── components/           # Componentes genéricos de UI reutilizáveis (ex: shadcn)
-  ├── features/             # Funcionalidades e fluxos agrupados por domínio
-  │   └── auth/             # Módulo de Autenticação
-  │       ├── components/   # Componentes visuais locais do fluxo
-  │       ├── hooks/        # Hooks Customizados / Mutations do TanStack Query
-  │       ├── pages/        # Páginas visíveis do fluxo de auth
-  │       ├── schemas/      # Esquemas de validação do Zod
-  │       ├── services/     # Serviços de chamadas HTTP específicos
-  │       └── types/        # Definições de tipo para o fluxo de autenticação
-  ├── lib/                  # Código e utilitários de terceiros (ex: cn helper)
-  ├── providers/            # Instanciação global de Provedores (ex: queryClient)
-  └── services/             # Instanciação do Axios e configurações globais HTTP
-  ```
+## Related Documents
+
+- [Arquitetura do frontend](frontend-architecture.md)
+- [HTTP client](http-client.md)
+- [Rotas](routes.md)
+- [Guia de desenvolvimento](../15-development-guide.md)

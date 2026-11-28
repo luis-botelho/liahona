@@ -1,65 +1,43 @@
 ---
-title: Testing Guidelines
-description: Diretrizes de testes do projeto LIA — framework e estratégia ainda não definidos.
-area: engineering
-tags: [engineering, testing, vitest, jest]
-used-by: [development, review, debug]
+title: Diretrizes de testes
+description: Como testar o LIA com Vitest no backend e no frontend
+area: development
+tags: [testing, vitest, development]
+used-by: [development, review]
 priority: high
-last-reviewed: 2026-07-19
+last-reviewed: 2026-11-28
 ---
 
-# Testing Guidelines
+# Testes
 
-<!-- DECISÃO PENDENTE: Framework de testes ainda não instalado.
-     Nenhuma biblioteca de teste (vitest, jest, @testing-library/react, etc.)
-     está presente em package.json do frontend ou backend.
-     Ver knowledge-gaps.md para registro da pendência. -->
+Vitest está instalado nos dois pacotes:
 
-## Status Atual
-
-Nenhuma biblioteca de teste está instalada no momento. O framework, ferramentas e estratégia de testes são **decisões pendentes** que precisam ser tomadas pelo Executive Board antes de escrever testes.
-
-### Frontend (`frontend/package.json`)
-
-- **Não instalado**: vitest, jest, @testing-library/react, @testing-library/jest-dom, jsdom.
-- **Script de teste ausente**: Não existe script `"test"` no `package.json`.
-
-### Backend (`backend/package.json`)
-
-- **Não instalado**: vitest, jest, supertest, @types/jest.
-- **Script de teste ausente**: Não existe script `"test"` no `package.json`.
-
-## Estratégia Proposta (sujeita a aprovação)
-
-Quando o framework for definido, recomenda-se:
-
-### Backend
-
-- Testes unitários para use cases (mock de repositórios).
-- Testes de integração para controllers/routes (com banco de teste ou container Docker).
-- Ferramenta sugerida: Vitest + Supertest.
-
-### Frontend
-
-- Testes unitários para hooks e serviços.
-- Testes de componente para formulários (validação Zod + renderização).
-- Ferramenta sugerida: Vitest + React Testing Library.
+```sh
+cd backend && npm test    # 68 testes em 14 arquivos
+cd frontend && npm test   # 11 testes em 3 arquivos
+```
 
 ## O que testar
 
-| Camada | Backend | Frontend |
-|---|---|---|
-| Unit | Use cases, validações, lógica de negócio | Hooks, funções utilitárias, schemas Zod |
-| Integration | Controllers + repositórios (com DB) | Services (mock de API) |
-| E2E | — | Fluxos de autenticação (futuro) |
+- **Backend:** regras puras em `src/shared/<dominio>/*.test.ts` (transições de
+  candidatura, matching, filtros de busca, sessão, avaliações, configurações,
+  métricas, avatar). Helpers com lógica de segurança também devem ser puros.
+- **Frontend:** helpers puros (`lib/return-to.ts`, `lib/filters.ts`,
+  `lib/api-error.ts`, validações). Componentes podem ser testados com
+  `react-dom/server` sem dependências novas.
+- **Integração com banco:** é necessária, mas depende de PostgreSQL no CI —
+  ainda não implantada (ver `docs/STATUS.md`).
 
----
+## Convenções
+
+- Nomeie arquivos como `*.test.ts` ao lado do módulo testado.
+- Teste comportamento, não detalhes de implementação.
+- Cubra casos de borda: lista vazia, token expirado, página inválida, valores
+  inválidos e erro de rede.
+- Todo bug corrigido deve ganhar um teste de regressão.
 
 ## Related Documents
 
-- [Backend Guidelines](backend-guidelines.md)
-- [Frontend Guidelines](frontend-guidelines.md)
-- [Tech Stack](tech-stack.md)
-- [Documentation Index](../README.md)
-- [Area Index](INDEX.md)
-- [Context Map](../context-map.yaml)
+- [Status](../../STATUS.md)
+- [Guia de desenvolvimento](../../15-development-guide.md)
+- [CI](../../../.github/workflows/ci.yml)

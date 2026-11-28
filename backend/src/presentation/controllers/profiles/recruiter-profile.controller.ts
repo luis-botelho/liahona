@@ -6,6 +6,7 @@ import { requireUser } from '../../helpers/require-role.js';
 interface RecruiterProfileBody {
   organizationName?: string;
   whatsapp?: string;
+  whatsappOptIn?: boolean;
   city?: string;
   neighborhood?: string;
   description?: string;
@@ -32,12 +33,19 @@ export async function upsertRecruiterProfileController(
   const user = await requireUser(request, reply, 'RECRUITER');
   if (!user) return;
 
-  const { organizationName, whatsapp, city, neighborhood, description } =
-    request.body;
+  const {
+    organizationName,
+    whatsapp,
+    whatsappOptIn,
+    city,
+    neighborhood,
+    description,
+  } = request.body;
 
   const data = {
     organizationName: organizationName?.trim() || '',
     whatsapp: whatsapp?.trim() || null,
+    whatsappOptIn: whatsappOptIn === true,
     city: city?.trim() || null,
     neighborhood: neighborhood?.trim() || null,
     description: description?.trim() || null,

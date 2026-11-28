@@ -43,5 +43,10 @@ export async function deleteAdminUserController(
 
   await prisma.user.delete({ where: { id: user.id } });
 
+  request.log.info(
+    { adminId: admin.id, targetUserId: user.id, role: user.role },
+    '[admin] usuário excluído',
+  );
+
   return reply.send({ success: true, message: 'Usuário excluído.' });
 }

@@ -14,7 +14,7 @@ export function NewOpportunityPage() {
         </p>
         <Card>
           <CardHeader>
-            <CardTitle>Detalhes da oportunidade</CardTitle>
+            <CardTitle as="h2">Detalhes da oportunidade</CardTitle>
           </CardHeader>
           <CardContent>
             <OpportunityForm />

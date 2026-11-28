@@ -19,19 +19,30 @@ export function CertificatePublicPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-secondary/30 px-4 py-12">
       <main className="w-full max-w-xl">
         {certificate.isError && (
-          <div className="rounded-2xl border bg-card p-8 text-center shadow-sm">
+          <div
+            role="alert"
+            className="rounded-2xl border bg-card p-8 text-center shadow-sm"
+          >
             <h1 className="text-xl font-semibold">Certificado não encontrado</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               Verifique o código e tente novamente.
             </p>
-            <Link to="/learning" className="mt-6 inline-block">
-              <Button variant="outline">Voltar para Aprender</Button>
-            </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Button variant="outline" onClick={() => certificate.refetch()}>
+                Tentar novamente
+              </Button>
+              <Button
+                render={<Link to="/learning" />}
+                variant="ghost"
+              >
+                Voltar para Aprender
+              </Button>
+            </div>
           </div>
         )}
 
         {certificate.isLoading && (
-          <p className="text-center text-sm text-muted-foreground">
+          <p role="status" className="text-center text-sm text-muted-foreground">
             Carregando certificado...
           </p>
         )}

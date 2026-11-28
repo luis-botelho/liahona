@@ -213,6 +213,7 @@ model RecruiterProfile {
   user             User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   organizationName String
   whatsapp         String?
+  whatsappOptIn    Boolean @default(false)
   city             String?
   neighborhood     String?
   description      String?

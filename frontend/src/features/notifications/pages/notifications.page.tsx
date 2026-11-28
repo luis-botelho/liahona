@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 
 import {
   useDeleteNotificationMutation,
@@ -35,6 +36,7 @@ export function NotificationsPage() {
   }
 
   const meta = notifications.data?.meta;
+  const unreadCount = meta?.unread ?? 0;
 
   return (
     <div className="px-4 py-10 sm:px-6">
@@ -45,12 +47,14 @@ export function NotificationsPage() {
               Notificações
             </h1>
             <p className="text-muted-foreground">
-              {meta?.unread ?? 0} não lida(s)
+              {unreadCount === 1
+                ? "1 não lida"
+                : `${unreadCount} não lidas`}
             </p>
           </div>
           <Button
             variant="outline"
-            disabled={markAll.isPending || (meta?.unread ?? 0) === 0}
+            disabled={markAll.isPending || unreadCount === 0}
             onClick={() =>
               runAction(
                 () => markAll.mutateAsync(),
@@ -63,24 +67,13 @@ export function NotificationsPage() {
         </div>
 
         {notifications.isPending && (
-          <p className="text-sm text-muted-foreground">
-            Carregando notificações...
-          </p>
+          <LoadingState>Carregando notificações...</LoadingState>
         )}
 
         {notifications.isError && (
-          <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-            <p className="text-destructive">
-              Não foi possível carregar as notificações.
-            </p>
-            <Button
-              className="mt-4"
-              variant="outline"
-              onClick={() => notifications.refetch()}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <ErrorState onRetry={() => notifications.refetch()}>
+            Não foi possível carregar as notificações.
+          </ErrorState>
         )}
 
         {notifications.isSuccess && notifications.data.data.length === 0 && (
@@ -125,12 +118,20 @@ export function NotificationsPage() {
                     size="xs"
                     variant="ghost"
                     disabled={remove.isPending}
-                    onClick={() =>
-                      runAction(
+                    onClick={() => {
+                      if (
+                        !window.confirm(
+                          `Excluir a notificação "${notification.title}"?`,
+                        )
+                      ) {
+                        return;
+                      }
+
+                      void runAction(
                         () => remove.mutateAsync(notification.id),
                         "Não foi possível excluir a notificação.",
-                      )
-                    }
+                      );
+                    }}
                   >
                     Excluir
                   </Button>

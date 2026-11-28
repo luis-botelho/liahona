@@ -55,7 +55,14 @@ export function WorkerDashboard() {
 
       {showProfileCta && (
         <section className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5">
-          <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-primary/10">
+          <div
+            role="progressbar"
+            aria-label="Progresso do perfil"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={profile.data.completion.completionPercentage}
+            className="mb-3 h-2 w-full overflow-hidden rounded-full bg-primary/10"
+          >
             <div
               className="h-full rounded-full bg-primary transition-all"
               style={{ width: `${profile.data.completion.completionPercentage}%` }}

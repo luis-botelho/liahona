@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   hashResetToken,
+  isAllowedSessionExpiresIn,
   isPasswordStrong,
   isSessionShapeValid,
+  isWeakJwtSecret,
   normalizeEmail,
   type SessionPayload,
 } from './session.js';
@@ -58,5 +60,31 @@ describe('hashResetToken', () => {
     expect(hash).toHaveLength(64);
     expect(hash).toBe(hashResetToken('token-opaco'));
     expect(hash).not.toBe(hashResetToken('outro-token'));
+  });
+});
+
+describe('isWeakJwtSecret', () => {
+  it('rejeita segredos curtos, publicados e repetidos', () => {
+    expect(isWeakJwtSecret(undefined)).toBe(true);
+    expect(isWeakJwtSecret('curto')).toBe(true);
+    expect(isWeakJwtSecret('change-me')).toBe(true);
+    expect(
+      isWeakJwtSecret('troque-por-uma-chave-aleatoria-de-32-caracteres'),
+    ).toBe(true);
+    expect(isWeakJwtSecret('a'.repeat(40))).toBe(true);
+  });
+
+  it('aceita segredo aleatório longo', () => {
+    expect(isWeakJwtSecret('a8f3c20e9b7d4a6f1c0e5b9d2a7f4c6e')).toBe(false);
+  });
+});
+
+describe('isAllowedSessionExpiresIn', () => {
+  it('aceita apenas durações explícitas', () => {
+    expect(isAllowedSessionExpiresIn(undefined)).toBe(true);
+    expect(isAllowedSessionExpiresIn('15m')).toBe(true);
+    expect(isAllowedSessionExpiresIn('1h')).toBe(true);
+    expect(isAllowedSessionExpiresIn('1d')).toBe(true);
+    expect(isAllowedSessionExpiresIn('999y')).toBe(false);
   });
 });

@@ -8,17 +8,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { safeExternalHref } from "@/lib/safe-url";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 import { useOpportunityApplicationsQuery } from "../hooks/use-opportunity-applications-query";
+import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { ApplicationStatusBadge } from "@/features/applications/components/application-status-badge";
 import { ApplicationStatusControl } from "@/features/applications/components/application-status-control";
 import { ReviewForm } from "@/features/reviews/components/review-form";
-
-function sanitizePhone(phone: string | null): string {
-  if (!phone) return "";
-
-  return phone.replace(/\D/g, "");
-}
 
 export function OpportunityApplicationsPage() {
   const { id } = useParams<{ id: string }>();
@@ -28,7 +24,7 @@ export function OpportunityApplicationsPage() {
   const [reviewed, setReviewed] = useState<Set<string>>(new Set());
 
   return (
-    <main className="min-h-screen px-5 py-10 text-left sm:px-8">
+    <section className="min-h-screen px-5 py-10 text-left sm:px-8">
       <div className="mx-auto max-w-3xl">
         <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
           Interessados
@@ -38,13 +34,19 @@ export function OpportunityApplicationsPage() {
         </p>
 
         {applications.isPending && (
-          <p className="rounded-2xl border p-8 text-center text-muted-foreground">
+          <p
+            role="status"
+            className="rounded-2xl border p-8 text-center text-muted-foreground"
+          >
             Carregando interessados...
           </p>
         )}
 
         {applications.isError && (
-          <div className="rounded-2xl border border-destructive/30 p-8 text-center">
+          <div
+            role="alert"
+            className="rounded-2xl border border-destructive/30 p-8 text-center"
+          >
             <p className="text-destructive">
               Não foi possível carregar os interessados.
             </p>
@@ -68,15 +70,11 @@ export function OpportunityApplicationsPage() {
           <div className="space-y-4">
             {applications.data.map((application) => {
               const profile = application.worker.workerProfile;
-              const phone = sanitizePhone(profile?.whatsapp ?? null);
               const title = detail.data?.title ?? "oportunidade";
 
-              const whatsappMessage = encodeURIComponent(
-                `Olá ${application.worker.name}, vi seu interesse na oportunidade "${title}" pelo LIA.`,
+              const whatsappLink = safeExternalHref(
+                buildWhatsAppUrl(profile?.whatsapp ?? "", title) ?? "",
               );
-              const whatsappLink = phone
-                ? `https://wa.me/${phone}?text=${whatsappMessage}`
-                : null;
 
               return (
                 <Card key={application.id} className="text-left">
@@ -122,6 +120,7 @@ export function OpportunityApplicationsPage() {
                         <ApplicationStatusControl
                           applicationId={application.id}
                           currentStatus={application.status}
+                          workerName={application.worker.name}
                         />
                         {whatsappLink && (
                           <Button
@@ -130,7 +129,7 @@ export function OpportunityApplicationsPage() {
                               <a
                                 href={whatsappLink}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                               />
                             }
                           >
@@ -173,6 +172,6 @@ export function OpportunityApplicationsPage() {
           </Button>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

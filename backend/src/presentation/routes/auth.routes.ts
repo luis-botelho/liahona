@@ -5,6 +5,13 @@ import { meController } from '../controllers/auth/me.controller.js';
 import { logoutController } from '../controllers/auth/logout.controller.js';
 import { forgotPasswordController } from '../controllers/auth/forgot-password.controller.js';
 import { resetPasswordController } from '../controllers/auth/reset-password.controller.js';
+import { authRateLimitKey } from '../../shared/security/rate-limit.js';
+
+const authRateLimit = {
+  max: 5,
+  timeWindow: '15 minutes',
+  keyGenerator: authRateLimitKey,
+} as const;
 
 const loginSchema = {
   body: {
@@ -50,9 +57,21 @@ const resetPasswordSchema = {
 } as const;
 
 export async function authRoutes(app: FastifyInstance) {
-  app.post('/login', { schema: loginSchema }, loginController);
-  app.post('/auth/forgot-password', { schema: forgotPasswordSchema }, forgotPasswordController);
-  app.post('/auth/reset-password', { schema: resetPasswordSchema }, resetPasswordController);
+  app.post(
+    '/login',
+    { schema: loginSchema, config: { rateLimit: authRateLimit } },
+    loginController,
+  );
+  app.post(
+    '/auth/forgot-password',
+    { schema: forgotPasswordSchema, config: { rateLimit: authRateLimit } },
+    forgotPasswordController,
+  );
+  app.post(
+    '/auth/reset-password',
+    { schema: resetPasswordSchema, config: { rateLimit: authRateLimit } },
+    resetPasswordController,
+  );
   app.get('/auth/me', meController);
   app.post('/auth/logout', logoutController);
 }

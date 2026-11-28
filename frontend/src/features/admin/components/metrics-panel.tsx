@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 
 import { useAdminMetricsQuery } from "../hooks/use-admin";
 import type { MonthlyPoint } from "../types/metrics";
@@ -21,7 +21,7 @@ function GrowthChart({ title, points }: { title: string; points: MonthlyPoint[] 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{title}</CardTitle>
+        <CardTitle as="h3" className="text-base">{title}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex h-40 items-end gap-2">
@@ -48,25 +48,14 @@ export function MetricsPanel() {
   const metrics = useAdminMetricsQuery();
 
   if (metrics.isPending) {
-    return (
-      <p className="text-sm text-muted-foreground">Carregando indicadores...</p>
-    );
+    return <LoadingState>Carregando indicadores...</LoadingState>;
   }
 
   if (metrics.isError || !metrics.data) {
     return (
-      <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-        <p className="text-destructive">
-          Não foi possível carregar os indicadores.
-        </p>
-        <Button
-          className="mt-4"
-          variant="outline"
-          onClick={() => metrics.refetch()}
-        >
-          Tentar novamente
-        </Button>
-      </div>
+      <ErrorState onRetry={() => metrics.refetch()}>
+        Não foi possível carregar os indicadores.
+      </ErrorState>
     );
   }
 
@@ -111,7 +100,9 @@ export function MetricsPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Composição da comunidade</CardTitle>
+          <CardTitle as="h2" className="text-base">
+            Composição da comunidade
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           <p>

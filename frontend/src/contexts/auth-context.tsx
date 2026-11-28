@@ -60,13 +60,15 @@ export function AuthProvider({
   const { user, token, isLoading } = state;
 
   const login = useCallback((data: LoginData) => {
+    // Evita que dados em cache de outro usuário vazem para a nova sessão.
+    queryClient.clear();
     setState({
       user: data.user,
       token: data.token,
       isLoading: false,
     });
     saveSession(data);
-  }, []);
+  }, [queryClient]);
 
   const logout = useCallback(async () => {
     try {

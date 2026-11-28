@@ -14,6 +14,7 @@ import { useApplyToOpportunityMutation } from "../hooks/use-apply-to-opportunity
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 import { useDownloadResumeMutation } from "@/features/profiles/hooks/use-download-resume";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
+import { safeExternalHref } from "@/lib/safe-url";
 import { InterestModal } from "../components/interest-modal";
 import { MyOpportunityActions } from "../components/my-opportunity-actions";
 import { useReviewsQuery } from "@/features/reviews/hooks/use-reviews";
@@ -34,7 +35,8 @@ export function OpportunityDetailPage() {
   const isOwnerRecruiter = Boolean(
     opportunity && user && opportunity.author.id === user.id,
   );
-  const isExternal = Boolean(opportunity?.externalUrl);
+  const externalHref = safeExternalHref(opportunity?.externalUrl ?? "");
+  const isExternal = Boolean(externalHref);
   const isLia = opportunity?.source === "LIA";
   const canShowInterest = Boolean(
     opportunity && isLia && opportunity.status === "ACTIVE" && user?.role !== "RECRUITER",
@@ -98,19 +100,30 @@ export function OpportunityDetailPage() {
     <div className="px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-3xl">
         {query.isPending && (
-          <p className="mt-8 rounded-2xl border p-8 text-center text-muted-foreground">
+          <p
+            role="status"
+            className="mt-8 rounded-2xl border p-8 text-center text-muted-foreground"
+          >
             Carregando oportunidade...
           </p>
         )}
 
         {query.isError && (
-          <div className="mt-8 rounded-2xl border border-destructive/30 p-8 text-center">
+          <div
+            role="alert"
+            className="mt-8 rounded-2xl border border-destructive/30 p-8 text-center"
+          >
             <p className="text-destructive">
               Não foi possível carregar a oportunidade.
             </p>
-            <Button className="mt-4" variant="outline" onClick={goBack}>
-              Voltar
-            </Button>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <Button variant="outline" onClick={() => query.refetch()}>
+                Tentar novamente
+              </Button>
+              <Button variant="ghost" onClick={goBack}>
+                Voltar
+              </Button>
+            </div>
           </div>
         )}
 
@@ -151,7 +164,7 @@ export function OpportunityDetailPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Detalhes</CardTitle>
+                <CardTitle as="h2">Detalhes</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="leading-relaxed text-foreground/80">
@@ -223,9 +236,9 @@ export function OpportunityDetailPage() {
                 <Button
                   render={
                     <a
-                      href={opportunity.externalUrl ?? undefined}
+                      href={externalHref ?? undefined}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                     />
                   }
                 >

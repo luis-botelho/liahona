@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
 import { useCreateReviewMutation } from "../hooks/use-reviews";
@@ -22,8 +23,18 @@ export function ReviewForm({
   const mutation = useCreateReviewMutation();
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
+  const [commentError, setCommentError] = useState<string | null>(null);
 
-  async function handleSubmit() {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (comment.trim().length < 3) {
+      setCommentError("Escreva um comentário com pelo menos 3 caracteres.");
+      return;
+    }
+
+    setCommentError(null);
+
     try {
       await mutation.mutateAsync({
         targetId,
@@ -39,7 +50,11 @@ export function ReviewForm({
   }
 
   return (
-    <div className="rounded-2xl border bg-muted/30 p-4">
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-2xl border bg-muted/30 p-4"
+      noValidate
+    >
       <p className="text-sm font-medium">
         Avaliar experiência com {targetName}
       </p>
@@ -54,7 +69,9 @@ export function ReviewForm({
             aria-pressed={rating === value}
             onClick={() => setRating(value)}
             className={`text-2xl leading-none transition-colors ${
-              value <= rating ? "text-amber-500" : "text-muted-foreground/40"
+              value <= rating
+                ? "text-amber-600 dark:text-amber-400"
+                : "text-muted-foreground/40"
             }`}
           >
             ★
@@ -62,23 +79,41 @@ export function ReviewForm({
         ))}
       </div>
 
-      <textarea
-        value={comment}
-        onChange={(event) => setComment(event.target.value)}
-        rows={3}
-        maxLength={1000}
-        placeholder="Conte como foi a experiência (mínimo 3 caracteres)"
-        className="mt-3 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring"
-      />
+      <div className="mt-3 space-y-2">
+        <Label htmlFor="review-comment">Comentário</Label>
+        <textarea
+          id="review-comment"
+          value={comment}
+          onChange={(event) => {
+            setComment(event.target.value);
+            if (commentError) setCommentError(null);
+          }}
+          rows={3}
+          maxLength={1000}
+          placeholder="Conte como foi a experiência (mínimo 3 caracteres)"
+          aria-invalid={Boolean(commentError)}
+          aria-describedby={commentError ? "review-comment-error" : undefined}
+          className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring"
+        />
+        {commentError && (
+          <p
+            id="review-comment-error"
+            role="alert"
+            className="text-sm text-destructive"
+          >
+            {commentError}
+          </p>
+        )}
+      </div>
 
       <Button
+        type="submit"
         size="sm"
         className="mt-3"
-        disabled={mutation.isPending || comment.trim().length < 3}
-        onClick={handleSubmit}
+        disabled={mutation.isPending}
       >
         {mutation.isPending ? "Enviando..." : "Enviar avaliação"}
       </Button>
-    </div>
+    </form>
   );
 }

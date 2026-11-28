@@ -26,6 +26,20 @@ export async function logoutController(
     },
   });
 
+  // Limpeza oportunística de registros expirados/consumidos para evitar
+  // crescimento ilimitado das tabelas de revogação e recuperação.
+  await prisma.$transaction([
+    prisma.revokedToken.deleteMany({ where: { expiresAt: { lt: new Date() } } }),
+    prisma.passwordResetToken.deleteMany({
+      where: {
+        OR: [
+          { expiresAt: { lt: new Date() } },
+          { usedAt: { not: null } },
+        ],
+      },
+    }),
+  ]);
+
   return reply.send({
     success: true,
     message: 'Sessão encerrada.',

@@ -3,6 +3,7 @@ export interface RecruiterProfile {
   userId: string;
   organizationName: string;
   whatsapp: string | null;
+  whatsappOptIn: boolean;
   city: string | null;
   neighborhood: string | null;
   description: string | null;
@@ -13,6 +14,7 @@ export interface RecruiterProfile {
 export interface RecruiterProfileInput {
   organizationName?: string;
   whatsapp?: string;
+  whatsappOptIn?: boolean;
   city?: string;
   neighborhood?: string;
   description?: string;

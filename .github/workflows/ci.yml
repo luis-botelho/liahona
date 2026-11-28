@@ -6,19 +6,22 @@ on:
   pull_request:
     branches: [develop, main]
 
+permissions:
+  contents: read
+
 jobs:
   backend:
-    name: Backend (lint + build + test)
+    name: Backend (lint + test + build)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -44,17 +47,17 @@ jobs:
         run: npm run build
 
   frontend:
-    name: Frontend (lint + build)
+    name: Frontend (lint + test + build)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -71,3 +74,113 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  docs:
+    name: Docs (índice RAG atualizado)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Verificar índice de conhecimento
+        run: node scripts/build-knowledge-index.mjs --check
+
+  audit:
+    name: Dependências (advisories críticos)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Instalar dependências do backend
+        working-directory: backend
+        run: npm ci
+
+      - name: Auditar backend
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=critical
+
+      - name: Instalar dependências do frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Auditar frontend
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=critical
+
+  integration:
+    name: Integração (Postgres + migrations + seed + bootstrap ADMIN)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lia
+          POSTGRES_PASSWORD: lia
+          POSTGRES_DB: lia
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lia"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://lia:lia@localhost:5432/lia
+      JWT_SECRET: ci-secret-com-32-caracteres-aleatorios
+      JWT_EXPIRES_IN: 1h
+      FRONTEND_URL: http://localhost:5173
+      NODE_ENV: test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply migrations
+        run: npx prisma migrate deploy
+
+      - name: Seed development data
+        run: npm run db:seed
+
+      - name: Bootstrap ADMIN (idempotente)
+        run: |
+          ADMIN_BOOTSTRAP_EMAIL=admin@liahona.app ADMIN_BOOTSTRAP_CONFIRM=promote-admin npm run db:bootstrap-admin
+          ADMIN_BOOTSTRAP_EMAIL=admin@liahona.app ADMIN_BOOTSTRAP_CONFIRM=promote-admin npm run db:bootstrap-admin
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke test /health
+        run: |
+          node dist/main.js > /tmp/lia-backend.log 2>&1 &
+          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3333/health
+          pkill -f 'node dist/main.js' || true

@@ -5,9 +5,11 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 // AVISO: este seed é estritamente para desenvolvimento/demonstração.
-// Ele nunca deve rodar em produção. A execução em NODE_ENV=production é bloqueada.
-if (process.env.NODE_ENV === 'production') {
-  console.error('O seed de demonstração não pode ser executado em produção.');
+// Só executa com NODE_ENV=development (allowlist), nunca em staging/produção.
+if (process.env.NODE_ENV !== 'development') {
+  console.error(
+    'O seed de demonstração exige NODE_ENV=development. Use npm run db:seed.',
+  );
   process.exit(1);
 }
 
@@ -36,6 +38,7 @@ const workerData = {
 const recruiterData = {
   organizationName: 'Padaria Demo',
   whatsapp: '5511988888888',
+  whatsappOptIn: true,
   city: 'Mambucaba',
   neighborhood: 'Centro',
   description: 'Comércio local com oportunidades para a comunidade.',
@@ -77,7 +80,7 @@ async function upsertWorker() {
 
   const user = await prisma.user.upsert({
     where: { email },
-    update: { password, role: 'WORKER' },
+    update: { password },
     create: { email, password, name: 'Usuário Demo', role: 'WORKER' },
   });
 
@@ -96,7 +99,7 @@ async function upsertRecruiter() {
 
   const user = await prisma.user.upsert({
     where: { email },
-    update: { password, role: 'RECRUITER' },
+    update: { password },
     create: { email, password, name: 'Recrutador Demo', role: 'RECRUITER' },
   });
 
@@ -104,6 +107,19 @@ async function upsertRecruiter() {
     where: { userId: user.id },
     update: recruiterData,
     create: { userId: user.id, ...recruiterData },
+  });
+
+  return user;
+}
+
+async function upsertAdmin() {
+  const email = 'admin@liahona.app';
+  const password = await argon2.hash(DEMO_PASSWORD);
+
+  const user = await prisma.user.upsert({
+    where: { email },
+    update: { password },
+    create: { email, password, name: 'Administrador Demo', role: 'ADMIN' },
   });
 
   return user;
@@ -249,6 +265,7 @@ async function seedCourses() {
 async function main() {
   const worker = await upsertWorker();
   const recruiter = await upsertRecruiter();
+  const admin = await upsertAdmin();
   await seedOpportunities(recruiter.id);
   await backfillLegacyOpportunities(recruiter.id);
   await seedDemoApplication(worker.id, recruiter.id);
@@ -257,6 +274,7 @@ async function main() {
   console.log('Seed finalizado.');
   console.log(`Worker:    ${worker.email} / ${DEMO_PASSWORD}`);
   console.log(`Recruiter: ${recruiter.email} / ${DEMO_PASSWORD}`);
+  console.log(`Admin:     ${admin.email} / ${DEMO_PASSWORD}`);
 }
 
 main()

@@ -43,5 +43,10 @@ export async function updateAdminSettingController(
     select: { key: true, value: true, updatedAt: true },
   });
 
+  request.log.info(
+    { adminId: admin.id, key, value: value.trim() },
+    '[admin] configuração alterada',
+  );
+
   return reply.send({ success: true, data: setting });
 }

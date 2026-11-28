@@ -76,7 +76,17 @@ export function WorkerApplicationsCard({
                   variant="ghost"
                   size="sm"
                   disabled={withdrawMutation.isPending}
-                  onClick={() => handleWithdraw(application.id)}
+                  onClick={() => {
+                    if (
+                      !window.confirm(
+                        `Retirar sua candidatura para "${application.opportunity.title}"?`,
+                      )
+                    ) {
+                      return;
+                    }
+
+                    void handleWithdraw(application.id);
+                  }}
                 >
                   Retirar candidatura
                 </Button>

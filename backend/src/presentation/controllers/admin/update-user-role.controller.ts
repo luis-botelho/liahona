@@ -70,5 +70,10 @@ export async function updateAdminUserRoleController(
     select: { id: true, name: true, email: true, role: true },
   });
 
+  request.log.info(
+    { adminId: admin.id, targetUserId: updated.id, from: user.role, to: role },
+    '[admin] papel alterado',
+  );
+
   return reply.send({ success: true, data: updated });
 }

@@ -26,7 +26,7 @@ function ConsentRow({
       <span
         className={
           enabled
-            ? "text-sm font-medium text-emerald-700"
+            ? "text-sm font-medium text-emerald-600 dark:text-emerald-400"
             : "text-sm font-medium text-muted-foreground"
         }
       >
@@ -44,6 +44,7 @@ export function PrivacyPanel() {
   const workerProfile = useWorkerProfileQuery();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmText, setConfirmText] = useState("");
+  const [confirmError, setConfirmError] = useState<string | null>(null);
 
   const isWorker = user?.role === "WORKER";
 
@@ -61,14 +62,18 @@ export function PrivacyPanel() {
 
   async function handleDelete() {
     if (confirmText.trim() !== "EXCLUIR") {
-      toast.error('Digite EXCLUIR para confirmar a exclusão.');
+      const message = "Digite EXCLUIR para confirmar a exclusão.";
+      setConfirmError(message);
+      toast.error(message);
       return;
     }
+
+    setConfirmError(null);
 
     try {
       await deleteAccount.mutateAsync();
       toast.success("Sua conta e seus dados foram removidos.");
-      logout();
+      await logout();
       navigate("/");
     } catch {
       toast.error("Não foi possível excluir sua conta.");
@@ -140,11 +145,34 @@ export function PrivacyPanel() {
             </Button>
           ) : (
             <div className="space-y-3">
+              <label htmlFor="deleteConfirm" className="text-sm font-medium">
+                Confirme digitando EXCLUIR
+              </label>
               <Input
+                id="deleteConfirm"
                 value={confirmText}
-                onChange={(event) => setConfirmText(event.target.value)}
+                aria-invalid={Boolean(confirmError)}
+                aria-describedby={
+                  confirmError ? "deleteConfirm-error" : "deleteConfirm-hint"
+                }
+                onChange={(event) => {
+                  setConfirmText(event.target.value);
+                  if (confirmError) setConfirmError(null);
+                }}
                 placeholder="Digite EXCLUIR para confirmar"
               />
+              <p id="deleteConfirm-hint" className="text-xs text-muted-foreground">
+                Esta ação é permanente e não pode ser desfeita.
+              </p>
+              {confirmError && (
+                <p
+                  id="deleteConfirm-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {confirmError}
+                </p>
+              )}
               <div className="flex flex-wrap gap-3">
                 <Button
                   variant="destructive"
@@ -160,6 +188,7 @@ export function PrivacyPanel() {
                   onClick={() => {
                     setConfirmOpen(false);
                     setConfirmText("");
+                    setConfirmError(null);
                   }}
                 >
                   Cancelar

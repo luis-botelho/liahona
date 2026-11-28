@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["docs/STATUS.md", "docs/15-development-guide.md"],
+  "watcher": {
+    "ignore": [
+      "backend/dist/**",
+      "backend/node_modules/**",
+      "backend/src/generated/**",
+      "frontend/dist/**",
+      "frontend/node_modules/**",
+      "ALL_DOCUMENTS_EXPORT.txt"
+    ]
+  }
+}

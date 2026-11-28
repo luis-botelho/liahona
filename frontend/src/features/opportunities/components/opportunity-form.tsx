@@ -46,6 +46,13 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
       : { type: user?.role === "WORKER" ? "SERVICE" : "JOB", category: "", tagsText: "", location: "" },
   });
 
+  function errorProps(field: keyof OpportunityFormData) {
+    return {
+      "aria-invalid": Boolean(errors[field]),
+      "aria-describedby": errors[field] ? `${field}-error` : undefined,
+    };
+  }
+
   async function onSubmit(data: OpportunityFormData) {
     const input = {
       title: data.title,
@@ -78,8 +85,17 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div className="space-y-2">
         <Label htmlFor="title">Título</Label>
-        <Input id="title" placeholder="Ex.: Desenvolvedor React" {...register("title")} />
-        {errors.title && <p className="text-sm text-destructive">{errors.title.message}</p>}
+        <Input
+          id="title"
+          placeholder="Ex.: Desenvolvedor React"
+          {...errorProps("title")}
+          {...register("title")}
+        />
+        {errors.title && (
+          <p id="title-error" role="alert" className="text-sm text-destructive">
+            {errors.title.message}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -89,9 +105,14 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
           rows={6}
           placeholder="Conte os detalhes da oportunidade"
           className="w-full rounded-2xl border border-input bg-input/30 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          {...errorProps("description")}
           {...register("description")}
         />
-        {errors.description && <p className="text-sm text-destructive">{errors.description.message}</p>}
+        {errors.description && (
+          <p id="description-error" role="alert" className="text-sm text-destructive">
+            {errors.description.message}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -99,33 +120,66 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
         <select
           id="type"
           className="h-9 w-full rounded-4xl border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          {...errorProps("type")}
           {...register("type")}
         >
           <option value="SERVICE">Serviço</option>
           {user?.role !== "WORKER" && <option value="JOB">Trabalho</option>}
         </select>
-        {errors.type && <p className="text-sm text-destructive">{errors.type.message}</p>}
+        {errors.type && (
+          <p id="type-error" role="alert" className="text-sm text-destructive">
+            {errors.type.message}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="category">Categoria</Label>
-        <Input id="category" placeholder='Ex.: "Atendimento"' {...register("category")} />
-        {errors.category && <p className="text-sm text-destructive">{errors.category.message}</p>}
+        <Input
+          id="category"
+          placeholder='Ex.: "Atendimento"'
+          {...errorProps("category")}
+          {...register("category")}
+        />
+        {errors.category && (
+          <p id="category-error" role="alert" className="text-sm text-destructive">
+            {errors.category.message}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="tagsText">Tags / habilidades desejadas</Label>
-        <Input id="tagsText" placeholder='Ex.: "atendimento, caixa, vendas"' {...register("tagsText")} />
-        <p className="text-xs text-muted-foreground">
+        <Input
+          id="tagsText"
+          placeholder='Ex.: "atendimento, caixa, vendas"'
+          aria-invalid={Boolean(errors.tagsText)}
+          aria-describedby={errors.tagsText ? "tagsText-error" : "tagsText-hint"}
+          {...register("tagsText")}
+        />
+        <p id="tagsText-hint" className="text-xs text-muted-foreground">
           Separe por vírgulas. Ex.: atendimento, caixa, vendas
         </p>
-        {errors.tagsText && <p className="text-sm text-destructive">{errors.tagsText.message}</p>}
+        {errors.tagsText && (
+          <p id="tagsText-error" role="alert" className="text-sm text-destructive">
+            {errors.tagsText.message}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="location">Localização (opcional)</Label>
-        <Input id="location" placeholder="Ex.: São Paulo, SP ou Remoto" {...register("location")} />
-        {errors.location && <p className="text-sm text-destructive">{errors.location.message}</p>}
+        <Input
+          id="location"
+          placeholder="Ex.: São Paulo, SP ou Remoto"
+          {...errorProps("location")}
+          {...register("location")}
+        />
+        {errors.location && (
+          <p id="location-error" role="alert" className="text-sm text-destructive">
+            {errors.location.message}
+          </p>
+        )}
       </div>
 
       <div className="flex justify-end gap-3 pt-2">
