@@ -118,9 +118,10 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      # O frontend não tem advisories high/critical pendentes: falhe em high também.
       - name: Auditar frontend
         working-directory: frontend
-        run: npm audit --omit=dev --audit-level=critical
+        run: npm audit --omit=dev --audit-level=high
 
   integration:
     name: Integração (Postgres + migrations + seed + bootstrap ADMIN)

@@ -55,8 +55,8 @@ last-reviewed: 2026-11-28
   detalhes de erro, reset de senha atômico e com token único, `devToken` só com
   flag explícita, limpeza de tokens expirados, consentimento de WhatsApp para
   recrutadores, audit logs de ações ADMIN e dependências atualizadas.
-- **CI:** jobs de docs (`--check`), auditoria de dependências (critical) e
-  integração com Postgres efêmero (migrate + seed + bootstrap + `/health`).
+- **CI:** jobs de docs (`--check`), auditoria de dependências (backend critical;
+  frontend high) e integração com Postgres efêmero (migrate + seed + bootstrap + `/health`).
 - **UX/acessibilidade:** `lang`/título pt-BR, tipografia em camada base, skip link e
   foco por rota, `<h1>` real por página, erros inline anunciados, modal com Escape e
   foco, confirmação de ações destrutivas, validação de URLs externas/avatar, rota
@@ -84,6 +84,7 @@ last-reviewed: 2026-11-28
 - **`npm audit` do backend:** 3 advisories `high` restantes são da cadeia de
   ferramentas Prisma 7 (`@prisma/config`/`effect`), que é dependência runtime de
   `@prisma/client` 7 e não é expedida como serviço; nenhum advisory `critical`.
+- **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
 
 ## Próximos passos priorizados
 
