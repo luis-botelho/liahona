@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { Button } from "@/components/ui/button";
 import { useOpportunitiesQuery } from "../hooks/use-opportunities-query";
 import { PublicOpportunityCard } from "../components/public-opportunity-card";
@@ -27,6 +29,12 @@ export function PublicFeedPage() {
             Encontre empregos, serviços e tarefas na sua comunidade. Você não
             precisa de uma conta para começar.
           </p>
+          <Link
+            to="/search"
+            className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Usar filtros avançados →
+          </Link>
         </section>
 
         <section className="py-8">

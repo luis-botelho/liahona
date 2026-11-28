@@ -69,6 +69,9 @@ Sempre que aplicável.
 
 ### Added
 
+- Busca paginada de oportunidades e profissionais (`GET /search/opportunities`, `GET /search/workers`).
+- Página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
+
 - `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.
 - Recuperação de senha (`POST /auth/forgot-password`, `POST /auth/reset-password`) com token opaco e `tokenVersion`.
 - Validação de sessão no bootstrap do frontend e telas de esqueci/nova senha.

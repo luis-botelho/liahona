@@ -9,6 +9,7 @@ import { applicationsRoutes } from './routes/applications.routes.js';
 import { resumeRoutes } from './routes/resume.routes.js';
 import { learningRoutes } from './routes/learning.routes.js';
 import { accountRoutes } from './routes/account.routes.js';
+import { searchRoutes } from './routes/search.routes.js';
 
 const corsOrigin = process.env.FRONTEND_URL
   ? process.env.FRONTEND_URL.split(',').map((origin) => origin.trim()).filter(Boolean)
@@ -29,12 +30,13 @@ app.get('/health', async () => ({
   status: 'ok',
 }));
 
+await app.register(jwtPlugin);
 app.register(registerRoutes);
 await app.register(authRoutes);
-await app.register(jwtPlugin);
 await app.register(opportunitiesRoutes);
 await app.register(profilesRoutes);
 await app.register(applicationsRoutes);
 await app.register(resumeRoutes);
 await app.register(learningRoutes);
 await app.register(accountRoutes);
+await app.register(searchRoutes);
