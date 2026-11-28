@@ -9,9 +9,18 @@ export interface MobileTab {
 }
 
 /** Navegação inferior do site novo, visível apenas no celular. */
-export function MobileTabBar({ tabs }: { tabs: MobileTab[] }) {
+export function MobileTabBar({
+  tabs,
+  className,
+}: {
+  tabs: MobileTab[];
+  className?: string;
+}) {
   return (
-    <nav className="mobile-bottom-nav" aria-label="Navegação inferior">
+    <nav
+      className={className ? `mobile-bottom-nav ${className}` : "mobile-bottom-nav"}
+      aria-label="Navegação inferior"
+    >
       {tabs.map((tab) => {
         const Icon = tab.icon;
         return (

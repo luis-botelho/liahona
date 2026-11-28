@@ -17,8 +17,10 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/query-state";
+import { useMobileViewport } from "@/hooks/use-mobile";
 import { searchHref } from "@/features/search/lib/filters";
 
+import { OpportunityPreviewSheet } from "../components/opportunity-preview-sheet";
 import { PublicOpportunityCard } from "../components/public-opportunity-card";
 import { useOpportunitiesQuery } from "../hooks/use-opportunities-query";
 
@@ -31,6 +33,9 @@ export function PublicFeedPage() {
   const navigate = useNavigate();
   const [term, setTerm] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const isMobile = useMobileViewport();
+  const activePreviewId = isMobile ? previewId : null;
 
   const opportunities = query.data ?? NO_OPPORTUNITIES;
   const categories = useMemo(
@@ -299,6 +304,7 @@ export function PublicFeedPage() {
                     <PublicOpportunityCard
                       key={opportunity.id}
                       opportunity={opportunity}
+                      onPreview={isMobile ? setPreviewId : undefined}
                     />
                   ))}
             </div>
@@ -374,6 +380,13 @@ export function PublicFeedPage() {
           </aside>
         </div>
       </section>
+
+      {activePreviewId && (
+        <OpportunityPreviewSheet
+          opportunityId={activePreviewId}
+          onClose={() => setPreviewId(null)}
+        />
+      )}
     </>
   );
 }
