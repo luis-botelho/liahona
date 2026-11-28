@@ -21,16 +21,14 @@ last-reviewed: 2026-11-28
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint sem erros e build
-  OK. O redesenho para paridade visual com o `o site novo/` foi concluído na
-  branch `refactor/frontend-visual-parity` e será integrado via PR contra
-  `develop`. Restam apenas 3 avisos preexistentes do React Compiler em
-  `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #65 —
-  `feat(frontend): redesign praça digital e stack local (#65)`.
-- **State:** PRs #61 a #65 mergeados em `develop`. A linha de base do MVP
-  anterior é `cd121f1` (#60). A UI ainda está em evolução: o material
-  `docs/frontDoFront/` traz intenções que não viraram contrato e continuam
-  fora de escopo até decisão explícita.
+  OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
+  `develop` pelo PR #66. Restam apenas 3 avisos preexistentes do React Compiler
+  em `watch()` do React Hook Form.
+- **Última entrega integrada em `develop`:** PR #66 —
+  `refactor(frontend): paridade visual com o site novo (#66)`.
+- **State:** PRs #61 a #66 mergeados em `develop`. A linha de base do MVP
+  anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
+  que não viraram contrato e continuam fora de escopo até decisão explícita.
 
 ## Entregas recentes em `develop`
 
@@ -50,6 +48,7 @@ last-reviewed: 2026-11-28
 | #63 | Sincronização final do STATUS e índice RAG |
 | #64 | Briefing de frontend para redesenho da interface |
 | #65 | Redesenho “Praça Digital” do frontend e stack local com PGlite |
+| #66 | Paridade visual com o site novo, preservando contratos e dados reais |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -102,11 +101,11 @@ Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
 `components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
 código + API documentada.**
 
-- **Base da entrega atual:** a #65 entregou o primeiro redesenho. A branch
-  `refactor/frontend-visual-parity` substitui shells, tokens, classes e copy
-  pelo CSS/copy do `o site novo/`, mantendo rotas, hooks, mutations, guards e
-  estados reais. O CSS portado está em `frontend/src/styles/site.css` e é
-  importado depois de `index.css` em `main.tsx`.
+- **Base da entrega atual:** a #65 entregou o primeiro redesenho e a #66 trocou
+  shells, tokens, classes e copy pelo CSS do `o site novo/`, mantendo rotas,
+  hooks, mutations, guards e estados reais. O CSS portado está em
+  `frontend/src/styles/site.css` e é importado depois de `index.css` em
+  `main.tsx`.
 - **Regras de conversão:** nunca trazer dados de demonstração, contadores
   (`03`, `65%`, `02/08/36`, `4,8/12`), estados “salvo/interesse registrado” ou
   textos “demonstrativo” do protótipo. Onde o protótipo mostra número fixo, o
