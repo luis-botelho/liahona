@@ -100,11 +100,11 @@ npm ci
 npx prisma generate
 npx prisma migrate deploy   # aplicar migrations no banco
 npm run db:seed            # opcional, APENAS desenvolvimento (cria contas demo)
-npm run dev                # sobe a API em http://localhost:3333
+npm run dev                # sobe a API em http://localhost:3344
 ```
 
 Sem PostgreSQL/Docker na máquina, use `npm run dev:local`: ele sobe o banco
-PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3333`.
+PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3344`.
 O segredo local é gerado automaticamente e nunca é versionado (ADR-025).
 
 Variáveis de ambiente (backend/.env):
@@ -132,7 +132,7 @@ npm run dev            # sobe o app em http://localhost:5173
 
 Variáveis de ambiente (frontend/.env):
 
-- `VITE_API_URL` — endereço da API (padrão de desenvolvimento: `http://localhost:3333`)
+- `VITE_API_URL` — endereço da API (padrão de desenvolvimento: `http://localhost:3344`)
 
 ---
 

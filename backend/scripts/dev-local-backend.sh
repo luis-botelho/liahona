@@ -24,5 +24,5 @@ npx prisma migrate deploy
 printf '%s\n' 'Criando usuários e dados de demonstração (idempotente)...'
 npm run db:seed
 
-printf 'API LIA disponível em http://localhost:%s\n' "${PORT:-3333}"
+printf 'API LIA disponível em http://localhost:%s\n' "${PORT:-3344}"
 npm run dev

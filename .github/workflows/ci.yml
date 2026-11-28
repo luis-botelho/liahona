@@ -186,5 +186,5 @@ jobs:
       - name: Smoke test /health
         run: |
           node dist/main.js > /tmp/lia-backend.log 2>&1 &
-          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3333/health
+          curl --fail --silent --show-error --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3344/health
           pkill -f 'node dist/main.js' || true

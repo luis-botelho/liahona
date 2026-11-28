@@ -1,7 +1,7 @@
 import { app } from './presentation/server.js';
 
-const configuredPort = Number(process.env.PORT ?? 3333);
-const port = Number.isInteger(configuredPort) && configuredPort > 0 ? configuredPort : 3333;
+const configuredPort = Number(process.env.PORT ?? 3344);
+const port = Number.isInteger(configuredPort) && configuredPort > 0 ? configuredPort : 3344;
 
 const start = async () => {
   try {

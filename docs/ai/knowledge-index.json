@@ -1833,6 +1833,12 @@
           "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
         },
         {
+          "id": "docs-12-changelog#configuracao-local-da-api-28-11",
+          "level": 3,
+          "heading": "Configuração local da API (28/11)",
+          "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
+        },
+        {
           "id": "docs-12-changelog#added",
           "level": 3,
           "heading": "Added",
@@ -8162,7 +8168,7 @@
           "id": "frontend-readme#rodar",
           "level": 2,
           "heading": "Rodar",
-          "excerpt": "cp .env.example .env   # VITE_API_URL=http://localhost:3333"
+          "excerpt": "cp .env.example .env   # VITE_API_URL=http://localhost:3344"
         },
         {
           "id": "frontend-readme#comandos",
@@ -9991,6 +9997,14 @@
       "heading": "SEO, privacidade e refinamento mobile (28/11) — PR #69",
       "level": 3,
       "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
+    },
+    {
+      "id": "docs-12-changelog#configuracao-local-da-api-28-11",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "Configuração local da API (28/11)",
+      "level": 3,
+      "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
     },
     {
       "id": "docs-12-changelog#added",
@@ -15350,7 +15364,7 @@
       "path": "frontend/README.md",
       "heading": "Rodar",
       "level": 2,
-      "excerpt": "cp .env.example .env   # VITE_API_URL=http://localhost:3333"
+      "excerpt": "cp .env.example .env   # VITE_API_URL=http://localhost:3344"
     },
     {
       "id": "frontend-readme#comandos",
@@ -15387,7 +15401,7 @@
   ],
   "stats": {
     "documents": 137,
-    "sections": 899,
+    "sections": 900,
     "implemented": 10,
     "planned": 0
   }

@@ -47,8 +47,8 @@ scripts/               geração do índice de conhecimento e do export de docs
 ### Backend (`cd backend`)
 
 ```sh
-# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
-# Se a porta estiver ocupada: PORT=3344 npm run dev:local
+# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3344
+# Se a porta estiver ocupada: PORT=3345 npm run dev:local e ajuste VITE_API_URL no front
 npm run dev:local
 
 # Com PostgreSQL disponível:
@@ -59,7 +59,7 @@ npx prisma migrate deploy
 npm run db:seed                    # apenas desenvolvimento: usuários demo
 npm run db:bootstrap-admin         # cria/promove ADMIN (ver docs/13-runbook.md)
 npm run lint && npm test && npm run build
-npm run dev                        # http://localhost:3333
+npm run dev                        # http://localhost:3344
 ```
 
 ### Frontend (`cd frontend`)
@@ -67,8 +67,8 @@ npm run dev                        # http://localhost:3333
 ```sh
 npm ci
 npm run lint && npm test && npm run build
-npm run dev                        # http://localhost:5173
-# Se a API local estiver na 3344: VITE_API_URL=http://localhost:3344 npm run dev
+npm run dev                        # http://localhost:5173 (API padrão na :3344)
+# Se a API estiver em outra porta: VITE_API_URL=http://localhost:3345 npm run dev
 ```
 
 ### Conhecimento / RAG

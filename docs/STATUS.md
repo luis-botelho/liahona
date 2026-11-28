@@ -244,9 +244,11 @@ cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
 
-Para rodar sem PostgreSQL/Docker: `cd backend && PORT=3344 npm run dev:local`
-(use outra porta se a 3333 estiver ocupada) e, em outro terminal,
-`cd frontend && VITE_API_URL=http://localhost:3344 npm run dev`.
+Para rodar sem PostgreSQL/Docker: `cd backend && npm run dev:local` (API na
+`:3344`; use `PORT=3345` se essa porta estiver ocupada) e, em outro terminal,
+`cd frontend && npm run dev`. O padrão versionado em
+`frontend/.env.development` e no fallback de `src/services/api.ts` já aponta
+para `http://localhost:3344`; `.env.local` pode sobrescrever sem ser versionado.
 
 ## Related Documents
 
