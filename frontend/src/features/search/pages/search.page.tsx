@@ -71,7 +71,8 @@ function OpportunityResult({ opportunity }: { opportunity: OpportunitySearchResu
 
 function WorkerResult({ worker }: { worker: WorkerSearchResult }) {
   const reviewsHref = `/users/${worker.userId}/reviews`;
-  const initials = worker.name
+  const workerName = worker.name || "Profissional LIA";
+  const initials = workerName
     .split(" ")
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
@@ -88,7 +89,7 @@ function WorkerResult({ worker }: { worker: WorkerSearchResult }) {
           {worker.availability && <span>· {worker.availability}</span>}
         </div>
         <Link className="mini-opportunity-title" to={reviewsHref}>
-          {worker.name}
+          {workerName}
         </Link>
         {(worker.city || worker.neighborhood) && (
           <span className="mini-location">
@@ -110,7 +111,7 @@ function WorkerResult({ worker }: { worker: WorkerSearchResult }) {
       <Link
         className="mini-arrow"
         to={reviewsHref}
-        aria-label={`Ver avaliações de ${worker.name}`}
+        aria-label={`Ver avaliações de ${workerName}`}
       >
         <ChevronRight size={17} aria-hidden="true" />
       </Link>
