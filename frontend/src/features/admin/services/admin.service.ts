@@ -8,6 +8,7 @@ import type {
   AdminSetting,
   AdminUser,
 } from "../types/admin";
+import type { AdminMetrics } from "../types/metrics";
 
 interface ApiResponse<T> {
   success: true;
@@ -29,6 +30,11 @@ function buildQuery(params: Record<string, string | number | undefined>) {
 
 export async function getAdminOverview(): Promise<AdminOverview> {
   const response = await api.get<ApiResponse<AdminOverview>>("/admin/overview");
+  return response.data.data;
+}
+
+export async function getAdminMetrics(): Promise<AdminMetrics> {
+  const response = await api.get<ApiResponse<AdminMetrics>>("/admin/metrics");
   return response.data.data;
 }
 

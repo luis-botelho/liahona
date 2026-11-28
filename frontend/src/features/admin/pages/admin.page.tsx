@@ -18,8 +18,9 @@ import {
   useUpdateAdminUserRoleMutation,
 } from "../hooks/use-admin";
 import type { AdminSetting } from "../types/admin";
+import { MetricsPanel } from "../components/metrics-panel";
 
-type Tab = "users" | "opportunities" | "settings";
+type Tab = "users" | "opportunities" | "settings" | "metrics";
 
 const ROLES: UserRole[] = ["WORKER", "RECRUITER", "ADMIN"];
 const ROLE_LABELS: Record<UserRole, string> = {
@@ -134,6 +135,7 @@ export function AdminPage() {
               ["users", "Usuários"],
               ["opportunities", "Publicações"],
               ["settings", "Configurações"],
+              ["metrics", "Indicadores"],
             ] as const
           ).map(([key, label]) => (
             <Button
@@ -347,6 +349,8 @@ export function AdminPage() {
         {tab === "settings" && (
           <SettingsPanel settings={settings.data ?? []} mutation={updateSetting} />
         )}
+
+        {tab === "metrics" && <MetricsPanel />}
       </div>
     </div>
   );

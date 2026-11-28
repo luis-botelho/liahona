@@ -4,6 +4,7 @@ import type { UserRole } from "@/contexts/auth";
 import {
   deleteAdminOpportunity,
   deleteAdminUser,
+  getAdminMetrics,
   getAdminOverview,
   listAdminOpportunities,
   listAdminSettings,
@@ -16,6 +17,7 @@ import {
 export const adminQueryKeys = {
   all: ["admin"] as const,
   overview: ["admin", "overview"] as const,
+  metrics: ["admin", "metrics"] as const,
   users: ["admin", "users"] as const,
   opportunities: ["admin", "opportunities"] as const,
   settings: ["admin", "settings"] as const,
@@ -25,6 +27,14 @@ export function useAdminOverviewQuery() {
   return useQuery({
     queryKey: adminQueryKeys.overview,
     queryFn: getAdminOverview,
+  });
+}
+
+export function useAdminMetricsQuery() {
+  return useQuery({
+    queryKey: adminQueryKeys.metrics,
+    queryFn: getAdminMetrics,
+    refetchInterval: 60_000,
   });
 }
 
