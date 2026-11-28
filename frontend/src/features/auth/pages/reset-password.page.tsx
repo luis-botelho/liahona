@@ -42,6 +42,7 @@ export function ResetPasswordPage() {
 
   return (
     <AuthShell
+      eyebrow="NOVA SENHA"
       title="Nova senha"
       description="Escolha uma senha forte para voltar a acompanhar suas oportunidades."
     >

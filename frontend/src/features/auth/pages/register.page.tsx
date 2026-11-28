@@ -17,6 +17,7 @@ export function RegisterPage() {
 
   return (
     <AuthShell
+      eyebrow="CRIE SUA CONTA"
       title="Criar sua conta"
       description="Escolha como você quer usar o LIA. Você pode explorar oportunidades sem conta; ela serve para acompanhar e se candidatar."
     >

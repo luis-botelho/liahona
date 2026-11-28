@@ -17,6 +17,7 @@ export function LoginPage() {
 
   return (
     <AuthShell
+      eyebrow="ACESSO À COMUNIDADE"
       title="Entrar no LIA"
       description="Sua conta deixa o LIA trabalhar por você: candidaturas, perfil e avisos de oportunidades."
     >
@@ -28,7 +29,7 @@ export function LoginPage() {
           to={registerHref}
           className="font-label font-semibold text-primary underline-offset-4 hover:underline"
         >
-          Criar conta
+          Criar conta grátis
         </Link>
       </p>
     </AuthShell>
