@@ -51,6 +51,24 @@ autoritativa de contrato de API nem de estado do código.
   Spline Sans Mono; raios de 12/16 px e área de toque de 44 px.
 - Metáfora sutil de orientação (bússola/caminho), sem iconografia religiosa.
 
+## Aderência e pendências (para a próxima IA)
+
+A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos
+mockups sem alterar contratos de API. O que restou está separado abaixo para
+evitar retrabalho e para impedir que intenção de protótipo vire promessa de produto.
+
+| Situação | Itens | Como proceder |
+|---|---|---|
+| **Aplicado** | Tokens/fontes, feed com busca e filtros rápidos, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, navegação inferior mobile, estados 403/404/erro/vazio, títulos de notificações/learning/privacidade, “Ver mural geral”, “Publicar no mural”. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
+| **Pendente, sem contrato novo** | “Criar conta grátis” no login; cabeçalhos “Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”; ação “Ver interessados” na lista do recrutador; revisão responsiva dos 9 mockups desktop. | Ajustes de copy/layout nas rotas já existentes, mantendo `docs/10-api.md`. |
+| **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
+| **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
+
+Os títulos e botões dos mockups são referência de texto, não prova de
+funcionalidade. “Publicada no LIA” significa **origem da vaga**, não verificação
+jurídica. “Simular candidatura enviada” é artefato de protótipo: a ação real é
+`POST /opportunities/:id/apply`.
+
 ## Riscos registrados para decisão futura
 
 Os itens abaixo vêm do material entregue e **não** foram resolvidos nesta

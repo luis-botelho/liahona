@@ -48,6 +48,7 @@ scripts/               geração do índice de conhecimento e do export de docs
 
 ```sh
 # Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
+# Se a porta estiver ocupada: PORT=3344 npm run dev:local
 npm run dev:local
 
 # Com PostgreSQL disponível:
@@ -67,6 +68,7 @@ npm run dev                        # http://localhost:3333
 npm ci
 npm run lint && npm test && npm run build
 npm run dev                        # http://localhost:5173
+# Se a API local estiver na 3344: VITE_API_URL=http://localhost:3344 npm run dev
 ```
 
 ### Conhecimento / RAG
@@ -119,10 +121,15 @@ node scripts/build-knowledge-index.mjs --check  # falha se estiver desatualizado
 - O repositório é acessado por HTTPS com token: se `git push` pedir usuário,
   use um helper de credential com `x-access-token` ou o GitHub CLI autenticado.
   Nunca grave o token dentro do repositório.
+- Ao retomar o redesenho, comece por `docs/STATUS.md` (seção “Handoff para a
+  próxima IA”) e `docs/frontDoFront/README.md` (seção “Aderência e pendências”).
+  Lá está o que já foi feito, o que é só copy/layout e o que exige contrato
+  antes de qualquer implementação. Mockups não são fonte de contrato.
 
 ## Documentos relacionados
 
-- `docs/STATUS.md` — estado atual, próximos passos e limitações.
+- `docs/STATUS.md` — estado atual, handoff, próximos passos e limitações.
+- `docs/frontDoFront/README.md` — material visual, aderência e pendências.
 - `docs/15-development-guide.md` — guia prático de desenvolvimento e entrega.
 - `docs/13-runbook.md` — operação, migrações, seed e bootstrap de ADMIN.
 - `docs/18-security.md` — checklist de segurança.

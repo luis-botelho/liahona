@@ -351,7 +351,7 @@
           "id": "agents#documentos-relacionados",
           "level": 2,
           "heading": "Documentos relacionados",
-          "excerpt": "- `docs/STATUS.md` — estado atual, próximos passos e limitações."
+          "excerpt": "- `docs/STATUS.md` — estado atual, handoff, próximos passos e limitações."
         }
       ]
     },
@@ -1781,7 +1781,7 @@
         "review"
       ],
       "priority": "medium",
-      "lastReviewed": "2026-07-18",
+      "lastReviewed": "2026-11-28",
       "status": "reference",
       "sections": [
         {
@@ -1815,10 +1815,10 @@
           "excerpt": "- **Added:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com agentes, comandos e skills; `docs/STATUS.md`, `docs/13-runbook.md`, `docs/15-development-guide.md`, `docs/ai/` e `scripts/build-knowledge-index.mjs` com modo `--check`."
         },
         {
-          "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11",
+          "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11-pr-65",
           "level": 3,
-          "heading": "Reformulação do front e stack local (28/11)",
-          "excerpt": "- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável."
+          "heading": "Reformulação do front e stack local (28/11) — PR #65",
+          "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
         },
         {
           "id": "docs-12-changelog#added",
@@ -3374,10 +3374,16 @@
           "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
         },
         {
-          "id": "docs-status#redesenho-em-integracao",
+          "id": "docs-status#redesenho-entregue-na-65",
           "level": 2,
-          "heading": "Redesenho em integração",
+          "heading": "Redesenho entregue na #65",
           "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
+        },
+        {
+          "id": "docs-status#handoff-para-a-proxima-ia",
+          "level": 2,
+          "heading": "Handoff para a próxima IA",
+          "excerpt": "Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,"
         },
         {
           "id": "docs-status#decisoes-vigentes",
@@ -7047,6 +7053,12 @@
           "excerpt": "- Linguagem humana e pt-BR: “Tenho interesse”, “contratante”, “Criar conta”,"
         },
         {
+          "id": "docs-frontdofront-readme#aderencia-e-pendencias-para-a-proxima-ia",
+          "level": 2,
+          "heading": "Aderência e pendências (para a próxima IA)",
+          "excerpt": "A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos"
+        },
+        {
           "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
           "level": 2,
           "heading": "Riscos registrados para decisão futura",
@@ -8354,7 +8366,7 @@
       "path": "AGENTS.md",
       "heading": "Documentos relacionados",
       "level": 2,
-      "excerpt": "- `docs/STATUS.md` — estado atual, próximos passos e limitações."
+      "excerpt": "- `docs/STATUS.md` — estado atual, handoff, próximos passos e limitações."
     },
     {
       "id": "readme#o-problema",
@@ -9933,12 +9945,12 @@
       "excerpt": "- **Added:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com agentes, comandos e skills; `docs/STATUS.md`, `docs/13-runbook.md`, `docs/15-development-guide.md`, `docs/ai/` e `scripts/build-knowledge-index.mjs` com modo `--check`."
     },
     {
-      "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11",
+      "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11-pr-65",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
-      "heading": "Reformulação do front e stack local (28/11)",
+      "heading": "Reformulação do front e stack local (28/11) — PR #65",
       "level": 3,
-      "excerpt": "- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável."
+      "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
     },
     {
       "id": "docs-12-changelog#added",
@@ -11549,12 +11561,20 @@
       "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
     },
     {
-      "id": "docs-status#redesenho-em-integracao",
+      "id": "docs-status#redesenho-entregue-na-65",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
-      "heading": "Redesenho em integração",
+      "heading": "Redesenho entregue na #65",
       "level": 2,
       "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
+    },
+    {
+      "id": "docs-status#handoff-para-a-proxima-ia",
+      "documentId": "docs-status",
+      "path": "docs/STATUS.md",
+      "heading": "Handoff para a próxima IA",
+      "level": 2,
+      "excerpt": "Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,"
     },
     {
       "id": "docs-status#decisoes-vigentes",
@@ -14317,6 +14337,14 @@
       "excerpt": "- Linguagem humana e pt-BR: “Tenho interesse”, “contratante”, “Criar conta”,"
     },
     {
+      "id": "docs-frontdofront-readme#aderencia-e-pendencias-para-a-proxima-ia",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "Aderência e pendências (para a próxima IA)",
+      "level": 2,
+      "excerpt": "A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos"
+    },
+    {
       "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
       "documentId": "docs-frontdofront-readme",
       "path": "docs/frontDoFront/README.md",
@@ -15303,7 +15331,7 @@
   ],
   "stats": {
     "documents": 137,
-    "sections": 893,
+    "sections": 895,
     "implemented": 10,
     "planned": 0
   }

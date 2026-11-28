@@ -23,11 +23,12 @@ last-reviewed: 2026-11-28
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Design system “Praça Digital” aplicado, com fontes locais e correções de
   UX/acessibilidade validadas.
-- **Última entrega integrada em `develop`:** PR #64 —
-  `docs: add frontend redesign briefing (#64)`.
-- **State:** PRs #61 a #64 mergeados em `develop`. Trabalho em andamento na
-  branch `feature/front-do-front-local-stack` (redesenho do front + stack local).
-  A linha de base do MVP anterior é `cd121f1` (#60).
+- **Última entrega integrada em `develop`:** PR #65 —
+  `feat(frontend): redesign praça digital e stack local (#65)`.
+- **State:** PRs #61 a #65 mergeados em `develop`. A linha de base do MVP
+  anterior é `cd121f1` (#60). A UI ainda está em evolução: o material
+  `docs/frontDoFront/` traz intenções que não viraram contrato e continuam
+  fora de escopo até decisão explícita.
 
 ## Entregas recentes em `develop`
 
@@ -46,6 +47,7 @@ last-reviewed: 2026-11-28
 | #62 | Correção da chave do rate limit, logs ADMIN e Vitest 5 no backend |
 | #63 | Sincronização final do STATUS e índice RAG |
 | #64 | Briefing de frontend para redesenho da interface |
+| #65 | Redesenho “Praça Digital” do frontend e stack local com PGlite |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -72,7 +74,7 @@ last-reviewed: 2026-11-28
   404, estados de carregamento/erro/vazio, ADMIN sem links de WORKER e consentimento
   de WhatsApp do recrutador no formulário de perfil.
 
-## Redesenho em integração
+## Redesenho entregue na #65
 
 - **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,
   `pi.txt`, o design system “Praça Digital”, o briefing resumido e 27 mockups
@@ -88,6 +90,37 @@ last-reviewed: 2026-11-28
 - **Riscos:** `[BLOQUEIO]`/`[ALERTA]` de LGPD, menores, sessão em `localStorage`
   vs cookie HttpOnly e Tailwind vs Sass registrados em
   `docs/frontDoFront/README.md` e `docs/18-security.md`.
+
+## Handoff para a próxima IA
+
+Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
+`docs/frontDoFront/README.md`, `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e
+`docs/10-api.md`. Os 27 HTMLs em `docs/frontDoFront/` são referência visual;
+**contrato é o código + API documentada**.
+
+- **Já entregue na #65:** tokens e fontes “Praça Digital”, feed/herói com busca
+  e filtros rápidos, detalhe com “Tenho interesse” e consentimento de WhatsApp,
+  modal “Como você quer continuar?”, telas de auth com casca compartilhada,
+  navegação inferior no mobile, estados 403/404/erro/vazio e copy pt-BR
+  (“contratante”, “Publicar no mural”, “Central de notificações”, “Seus dados
+  (LGPD)”, “Aprender e evoluir”, “Ver mural geral”).
+- **Ajustes visuais que cabem nos contratos atuais (sem backend novo):** copy
+  “Criar conta grátis” no login; títulos “Meu perfil profissional”,
+  “Informações básicas”, “Habilidades e interesses” e “WhatsApp e privacidade”
+  no perfil; ação “Ver interessados” na lista do recrutador; passar os 9
+  mockups desktop por uma revisão responsiva. Imagem de abertura do mural só
+  com origem/licença confirmada.
+- **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
+  modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
+  consultável, autorização/expiração/verificação de vagas externas e aviso de
+  “Certificado disponível” (fora do enum `NotificationType`). Não criar fachada.
+- **Travas que continuam valendo:** `[BLOQUEIO]` de LGPD, menores/ECA Digital e
+  publicação de vagas de terceiros; `[ALERTA]` de ADR-019 vs cookie HttpOnly e
+  de Tailwind vs Sass. Não migrar auth ou estilos sem ADR nova e custo apresentado.
+- **Como continuar:** uma entrega por branch a partir de `develop` atualizado,
+  commits convencionais, PR contra `develop`, squash com `(#N)`, docs e índice
+  RAG atualizados no mesmo PR. Não implementar ADR-018, chat, empresas, statuses
+  novos, cursos/certificados ou moderação sem pedido explícito.
 
 ## Decisões vigentes
 
@@ -121,11 +154,16 @@ last-reviewed: 2026-11-28
 
 1. ~~Confirmar o job `integration` no CI com o Postgres efêmero.~~ ✅ confirmado em
    `a056aab` (migrate + seed + bootstrap idempotente + `/health`).
-2. Componentes de teste com jsdom/Testing Library para formulários e modal.
-3. Provedor de e-mail real para recuperação de senha (hoje simulado).
-4. Registro auditável de consentimento LGPD (tabela de consentimentos).
-5. Workflow de deploy com health check pós-deploy.
-6. Evoluir ADR-018 (modelo de capacidades) — fora do escopo atual.
+2. Ajustes visuais pendentes listados no handoff acima (copy de auth/perfil,
+   ação “Ver interessados” e revisão dos 9 mockups desktop).
+3. Componentes de teste com jsdom/Testing Library para formulários e modal.
+4. Provedor de e-mail real para recuperação de senha (hoje simulado).
+5. Registro auditável de consentimento LGPD (tabela de consentimentos).
+6. Decisão formal sobre ADR-019 vs cookie HttpOnly e sobre Tailwind vs Sass.
+7. Definir contrato para “Minha loja”, moderação/denúncia e auditoria antes de
+   qualquer implementação.
+8. Workflow de deploy com health check pós-deploy.
+9. Evoluir ADR-018 (modelo de capacidades) — fora do escopo atual.
 
 ## Como validar
 
@@ -135,6 +173,10 @@ cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx p
 cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
+
+Para rodar sem PostgreSQL/Docker: `cd backend && PORT=3344 npm run dev:local`
+(use outra porta se a 3333 estiver ocupada) e, em outro terminal,
+`cd frontend && VITE_API_URL=http://localhost:3344 npm run dev`.
 
 ## Related Documents
 

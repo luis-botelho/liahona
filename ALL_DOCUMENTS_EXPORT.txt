@@ -427,6 +427,7 @@ scripts/               geração do índice de conhecimento e do export de docs
 
 ```sh
 # Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
+# Se a porta estiver ocupada: PORT=3344 npm run dev:local
 npm run dev:local
 
 # Com PostgreSQL disponível:
@@ -446,6 +447,7 @@ npm run dev                        # http://localhost:3333
 npm ci
 npm run lint && npm test && npm run build
 npm run dev                        # http://localhost:5173
+# Se a API local estiver na 3344: VITE_API_URL=http://localhost:3344 npm run dev
 ```
 
 ### Conhecimento / RAG
@@ -498,10 +500,15 @@ node scripts/build-knowledge-index.mjs --check  # falha se estiver desatualizado
 - O repositório é acessado por HTTPS com token: se `git push` pedir usuário,
   use um helper de credential com `x-access-token` ou o GitHub CLI autenticado.
   Nunca grave o token dentro do repositório.
+- Ao retomar o redesenho, comece por `docs/STATUS.md` (seção “Handoff para a
+  próxima IA”) e `docs/frontDoFront/README.md` (seção “Aderência e pendências”).
+  Lá está o que já foi feito, o que é só copy/layout e o que exige contrato
+  antes de qualquer implementação. Mockups não são fonte de contrato.
 
 ## Documentos relacionados
 
-- `docs/STATUS.md` — estado atual, próximos passos e limitações.
+- `docs/STATUS.md` — estado atual, handoff, próximos passos e limitações.
+- `docs/frontDoFront/README.md` — material visual, aderência e pendências.
 - `docs/15-development-guide.md` — guia prático de desenvolvimento e entrega.
 - `docs/13-runbook.md` — operação, migrações, seed e bootstrap de ADMIN.
 - `docs/18-security.md` — checklist de segurança.
@@ -4523,7 +4530,7 @@ area: product
 tags: [product, 12-changelog]
 used-by: [analysis, development, review]
 priority: medium
-last-reviewed: 2026-07-18
+last-reviewed: 2026-11-28
 ---
 
 # 📜 Changelog
@@ -4634,8 +4641,11 @@ Sempre que aplicável.
 - **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
 - **Added:** `docs/frontend-brief.md` com a essência do produto, personas, rotas, direção visual, regras de acessibilidade/consentimento, restrições técnicas e prompt resumido para redesenhar o frontend.
 
-### Reformulação do front e stack local (28/11)
+### Reformulação do front e stack local (28/11) — PR #65
 
+- **Added:** handoff para outras IAs em `docs/STATUS.md` e
+  `docs/frontDoFront/README.md`, separando o que já foi aplicado dos ajustes
+  visuais pendentes e das funcionalidades que exigem contrato/decisão.
 - **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável.
 - **Added:** tokens do design system “Praça Digital” (areia, azul-petróleo, terracota, verde-lagoa; Instrument Serif/Sans e Spline Sans Mono), mobile-first real, menu responsivo, rodapé, página 403 e `EmptyState`.
 - **Added:** material completo em `docs/frontDoFront/`: `CONTEXTO_IA_LIAHONA.txt`, `pi.txt` e 27 mockups HTML, com README que separa referência visual de contrato implementado.
@@ -8463,11 +8473,12 @@ last-reviewed: 2026-11-28
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Design system “Praça Digital” aplicado, com fontes locais e correções de
   UX/acessibilidade validadas.
-- **Última entrega integrada em `develop`:** PR #64 —
-  `docs: add frontend redesign briefing (#64)`.
-- **State:** PRs #61 a #64 mergeados em `develop`. Trabalho em andamento na
-  branch `feature/front-do-front-local-stack` (redesenho do front + stack local).
-  A linha de base do MVP anterior é `cd121f1` (#60).
+- **Última entrega integrada em `develop`:** PR #65 —
+  `feat(frontend): redesign praça digital e stack local (#65)`.
+- **State:** PRs #61 a #65 mergeados em `develop`. A linha de base do MVP
+  anterior é `cd121f1` (#60). A UI ainda está em evolução: o material
+  `docs/frontDoFront/` traz intenções que não viraram contrato e continuam
+  fora de escopo até decisão explícita.
 
 ## Entregas recentes em `develop`
 
@@ -8486,6 +8497,7 @@ last-reviewed: 2026-11-28
 | #62 | Correção da chave do rate limit, logs ADMIN e Vitest 5 no backend |
 | #63 | Sincronização final do STATUS e índice RAG |
 | #64 | Briefing de frontend para redesenho da interface |
+| #65 | Redesenho “Praça Digital” do frontend e stack local com PGlite |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -8512,7 +8524,7 @@ last-reviewed: 2026-11-28
   404, estados de carregamento/erro/vazio, ADMIN sem links de WORKER e consentimento
   de WhatsApp do recrutador no formulário de perfil.
 
-## Redesenho em integração
+## Redesenho entregue na #65
 
 - **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,
   `pi.txt`, o design system “Praça Digital”, o briefing resumido e 27 mockups
@@ -8528,6 +8540,37 @@ last-reviewed: 2026-11-28
 - **Riscos:** `[BLOQUEIO]`/`[ALERTA]` de LGPD, menores, sessão em `localStorage`
   vs cookie HttpOnly e Tailwind vs Sass registrados em
   `docs/frontDoFront/README.md` e `docs/18-security.md`.
+
+## Handoff para a próxima IA
+
+Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
+`docs/frontDoFront/README.md`, `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e
+`docs/10-api.md`. Os 27 HTMLs em `docs/frontDoFront/` são referência visual;
+**contrato é o código + API documentada**.
+
+- **Já entregue na #65:** tokens e fontes “Praça Digital”, feed/herói com busca
+  e filtros rápidos, detalhe com “Tenho interesse” e consentimento de WhatsApp,
+  modal “Como você quer continuar?”, telas de auth com casca compartilhada,
+  navegação inferior no mobile, estados 403/404/erro/vazio e copy pt-BR
+  (“contratante”, “Publicar no mural”, “Central de notificações”, “Seus dados
+  (LGPD)”, “Aprender e evoluir”, “Ver mural geral”).
+- **Ajustes visuais que cabem nos contratos atuais (sem backend novo):** copy
+  “Criar conta grátis” no login; títulos “Meu perfil profissional”,
+  “Informações básicas”, “Habilidades e interesses” e “WhatsApp e privacidade”
+  no perfil; ação “Ver interessados” na lista do recrutador; passar os 9
+  mockups desktop por uma revisão responsiva. Imagem de abertura do mural só
+  com origem/licença confirmada.
+- **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
+  modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
+  consultável, autorização/expiração/verificação de vagas externas e aviso de
+  “Certificado disponível” (fora do enum `NotificationType`). Não criar fachada.
+- **Travas que continuam valendo:** `[BLOQUEIO]` de LGPD, menores/ECA Digital e
+  publicação de vagas de terceiros; `[ALERTA]` de ADR-019 vs cookie HttpOnly e
+  de Tailwind vs Sass. Não migrar auth ou estilos sem ADR nova e custo apresentado.
+- **Como continuar:** uma entrega por branch a partir de `develop` atualizado,
+  commits convencionais, PR contra `develop`, squash com `(#N)`, docs e índice
+  RAG atualizados no mesmo PR. Não implementar ADR-018, chat, empresas, statuses
+  novos, cursos/certificados ou moderação sem pedido explícito.
 
 ## Decisões vigentes
 
@@ -8561,11 +8604,16 @@ last-reviewed: 2026-11-28
 
 1. ~~Confirmar o job `integration` no CI com o Postgres efêmero.~~ ✅ confirmado em
    `a056aab` (migrate + seed + bootstrap idempotente + `/health`).
-2. Componentes de teste com jsdom/Testing Library para formulários e modal.
-3. Provedor de e-mail real para recuperação de senha (hoje simulado).
-4. Registro auditável de consentimento LGPD (tabela de consentimentos).
-5. Workflow de deploy com health check pós-deploy.
-6. Evoluir ADR-018 (modelo de capacidades) — fora do escopo atual.
+2. Ajustes visuais pendentes listados no handoff acima (copy de auth/perfil,
+   ação “Ver interessados” e revisão dos 9 mockups desktop).
+3. Componentes de teste com jsdom/Testing Library para formulários e modal.
+4. Provedor de e-mail real para recuperação de senha (hoje simulado).
+5. Registro auditável de consentimento LGPD (tabela de consentimentos).
+6. Decisão formal sobre ADR-019 vs cookie HttpOnly e sobre Tailwind vs Sass.
+7. Definir contrato para “Minha loja”, moderação/denúncia e auditoria antes de
+   qualquer implementação.
+8. Workflow de deploy com health check pós-deploy.
+9. Evoluir ADR-018 (modelo de capacidades) — fora do escopo atual.
 
 ## Como validar
 
@@ -8575,6 +8623,10 @@ cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx p
 cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
+
+Para rodar sem PostgreSQL/Docker: `cd backend && PORT=3344 npm run dev:local`
+(use outra porta se a 3333 estiver ocupada) e, em outro terminal,
+`cd frontend && VITE_API_URL=http://localhost:3344 npm run dev`.
 
 ## Related Documents
 
@@ -14486,6 +14538,24 @@ autoritativa de contrato de API nem de estado do código.
   terracota `#97472E`, verde-lagoa `#003630`, Instrument Serif/Sans e
   Spline Sans Mono; raios de 12/16 px e área de toque de 44 px.
 - Metáfora sutil de orientação (bússola/caminho), sem iconografia religiosa.
+
+## Aderência e pendências (para a próxima IA)
+
+A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos
+mockups sem alterar contratos de API. O que restou está separado abaixo para
+evitar retrabalho e para impedir que intenção de protótipo vire promessa de produto.
+
+| Situação | Itens | Como proceder |
+|---|---|---|
+| **Aplicado** | Tokens/fontes, feed com busca e filtros rápidos, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, navegação inferior mobile, estados 403/404/erro/vazio, títulos de notificações/learning/privacidade, “Ver mural geral”, “Publicar no mural”. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
+| **Pendente, sem contrato novo** | “Criar conta grátis” no login; cabeçalhos “Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”; ação “Ver interessados” na lista do recrutador; revisão responsiva dos 9 mockups desktop. | Ajustes de copy/layout nas rotas já existentes, mantendo `docs/10-api.md`. |
+| **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
+| **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
+
+Os títulos e botões dos mockups são referência de texto, não prova de
+funcionalidade. “Publicada no LIA” significa **origem da vaga**, não verificação
+jurídica. “Simular candidatura enviada” é artefato de protótipo: a ação real é
+`POST /opportunities/:id/apply`.
 
 ## Riscos registrados para decisão futura
 
