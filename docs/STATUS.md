@@ -113,6 +113,7 @@ cd .. && node scripts/build-knowledge-index.mjs --check
 ## Related Documents
 
 - [AGENTS.md](../AGENTS.md)
+- [Briefing de frontend](frontend-brief.md) — essência, rotas e restrições para redesenhar a UI
 - [Runbook](13-runbook.md)
 - [Guia de desenvolvimento](15-development-guide.md)
 - [API](10-api.md)

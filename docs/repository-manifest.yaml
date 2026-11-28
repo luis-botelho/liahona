@@ -90,6 +90,7 @@ project:
 documentation:
   root: docs
   status: docs/STATUS.md
+  frontend_brief: docs/frontend-brief.md
   runbook: docs/13-runbook.md
   development_guide: docs/15-development-guide.md
   engineering: docs/engineering

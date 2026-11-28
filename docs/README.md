@@ -18,6 +18,7 @@ Use este arquivo como ponto de entrada. O [Context Map](context-map.yaml) seleci
 | Decisões | [decisions/INDEX.md](decisions/INDEX.md) | ADRs registrados |
 | Conhecimento | [knowledge/INDEX.md](knowledge/INDEX.md) | Gaps, decisões pendentes e dívida técnica |
 | Produto | [epics/INDEX.md](epics/INDEX.md), [stories/INDEX.md](stories/INDEX.md) | Escopo e entregas |
+| Frontend | [frontend-brief.md](frontend-brief.md) | Essência do produto e briefing para redesenho da interface |
 | Sprints | [sprints/SPRINT-000.md](sprints/SPRINT-000.md) | Registro de fundação |
 | Workers | [agents/INDEX.md](agents/INDEX.md) | Responsabilidades e leituras obrigatórias |
 | Auditoria | [documentation-report.md](documentation-report.md) | Limitações e melhorias documentais |

@@ -6917,6 +6917,121 @@
       ]
     },
     {
+      "id": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "title": "LIA — Briefing para uma nova interface",
+      "description": "Essência do produto, personas, rotas, regras visuais e restrições técnicas para reformular o frontend do LIA",
+      "area": "product",
+      "tags": [
+        "frontend",
+        "design",
+        "ux",
+        "ui",
+        "branding",
+        "handoff"
+      ],
+      "usedBy": [
+        "development",
+        "analysis",
+        "review"
+      ],
+      "priority": "high",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-frontend-brief#1-a-essencia-em-uma-frase",
+          "level": 2,
+          "heading": "1. A essência em uma frase",
+          "excerpt": "**O LIA é uma plataforma de empregabilidade comunitária que conecta pessoas,"
+        },
+        {
+          "id": "docs-frontend-brief#2-regras-de-ouro-do-produto",
+          "level": 2,
+          "heading": "2. Regras de ouro do produto",
+          "excerpt": "1. **Não exija cadastro para entregar valor.** Visitante pode ver o mural,"
+        },
+        {
+          "id": "docs-frontend-brief#3-quem-usa",
+          "level": 2,
+          "heading": "3. Quem usa",
+          "excerpt": "**Implicação de design:** mobile-first de verdade. O João tem só o celular. A"
+        },
+        {
+          "id": "docs-frontend-brief#4-papeis-e-permissoes",
+          "level": 2,
+          "heading": "4. Papéis e permissões",
+          "excerpt": "- **WORKER** — procura oportunidades, se candidata, edita perfil, faz cursos,"
+        },
+        {
+          "id": "docs-frontend-brief#5-arquitetura-de-telas-rotas-que-precisam-continuar-existindo",
+          "level": 2,
+          "heading": "5. Arquitetura de telas (rotas que precisam continuar existindo)",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontend-brief#publico-sem-login",
+          "level": 3,
+          "heading": "Público — sem login",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontend-brief#autenticacao",
+          "level": 3,
+          "heading": "Autenticação",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontend-brief#area-logada",
+          "level": 3,
+          "heading": "Área logada",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontend-brief#6-direcao-visual-sugerida",
+          "level": 2,
+          "heading": "6. Direção visual sugerida",
+          "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+        },
+        {
+          "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
+          "level": 2,
+          "heading": "7. Regras de interação obrigatórias",
+          "excerpt": "- Todas as mensagens e labels em **pt-BR**."
+        },
+        {
+          "id": "docs-frontend-brief#8-essencia-tecnica-que-o-novo-front-precisa-respeitar",
+          "level": 2,
+          "heading": "8. Essência técnica que o novo front precisa respeitar",
+          "excerpt": "- Stack atual: **React 19 + Vite + TypeScript + Tailwind 4 + React Router 7 +"
+        },
+        {
+          "id": "docs-frontend-brief#9-coisas-que-nao-fazer",
+          "level": 2,
+          "heading": "9. Coisas que **não** fazer",
+          "excerpt": "- Não exigir login antes de mostrar oportunidades."
+        },
+        {
+          "id": "docs-frontend-brief#10-o-que-entregar-de-volta",
+          "level": 2,
+          "heading": "10. O que entregar de volta",
+          "excerpt": "1. Novos componentes/telas dentro da estrutura atual, mantendo as rotas."
+        },
+        {
+          "id": "docs-frontend-brief#11-prompt-resumido-para-repassar",
+          "level": 2,
+          "heading": "11. Prompt resumido para repassar",
+          "excerpt": "> Reformule o frontend do LIA, uma plataforma de empregabilidade comunitária que"
+        },
+        {
+          "id": "docs-frontend-brief#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [Status](../STATUS.md)"
+        }
+      ]
+    },
+    {
       "id": "docs-knowledge-index",
       "path": "docs/knowledge/INDEX.md",
       "title": "Knowledge Index",
@@ -13763,6 +13878,126 @@
       "excerpt": "- [Documentation Index](../README.md)"
     },
     {
+      "id": "docs-frontend-brief#1-a-essencia-em-uma-frase",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "1. A essência em uma frase",
+      "level": 2,
+      "excerpt": "**O LIA é uma plataforma de empregabilidade comunitária que conecta pessoas,"
+    },
+    {
+      "id": "docs-frontend-brief#2-regras-de-ouro-do-produto",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "2. Regras de ouro do produto",
+      "level": 2,
+      "excerpt": "1. **Não exija cadastro para entregar valor.** Visitante pode ver o mural,"
+    },
+    {
+      "id": "docs-frontend-brief#3-quem-usa",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "3. Quem usa",
+      "level": 2,
+      "excerpt": "**Implicação de design:** mobile-first de verdade. O João tem só o celular. A"
+    },
+    {
+      "id": "docs-frontend-brief#4-papeis-e-permissoes",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "4. Papéis e permissões",
+      "level": 2,
+      "excerpt": "- **WORKER** — procura oportunidades, se candidata, edita perfil, faz cursos,"
+    },
+    {
+      "id": "docs-frontend-brief#5-arquitetura-de-telas-rotas-que-precisam-continuar-existindo",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "5. Arquitetura de telas (rotas que precisam continuar existindo)",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontend-brief#publico-sem-login",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "Público — sem login",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontend-brief#autenticacao",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "Autenticação",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontend-brief#area-logada",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "Área logada",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontend-brief#6-direcao-visual-sugerida",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "6. Direção visual sugerida",
+      "level": 2,
+      "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+    },
+    {
+      "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "7. Regras de interação obrigatórias",
+      "level": 2,
+      "excerpt": "- Todas as mensagens e labels em **pt-BR**."
+    },
+    {
+      "id": "docs-frontend-brief#8-essencia-tecnica-que-o-novo-front-precisa-respeitar",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "8. Essência técnica que o novo front precisa respeitar",
+      "level": 2,
+      "excerpt": "- Stack atual: **React 19 + Vite + TypeScript + Tailwind 4 + React Router 7 +"
+    },
+    {
+      "id": "docs-frontend-brief#9-coisas-que-nao-fazer",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "9. Coisas que **não** fazer",
+      "level": 2,
+      "excerpt": "- Não exigir login antes de mostrar oportunidades."
+    },
+    {
+      "id": "docs-frontend-brief#10-o-que-entregar-de-volta",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "10. O que entregar de volta",
+      "level": 2,
+      "excerpt": "1. Novos componentes/telas dentro da estrutura atual, mantendo as rotas."
+    },
+    {
+      "id": "docs-frontend-brief#11-prompt-resumido-para-repassar",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "11. Prompt resumido para repassar",
+      "level": 2,
+      "excerpt": "> Reformule o frontend do LIA, uma plataforma de empregabilidade comunitária que"
+    },
+    {
+      "id": "docs-frontend-brief#related-documents",
+      "documentId": "docs-frontend-brief",
+      "path": "docs/frontend-brief.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [Status](../STATUS.md)"
+    },
+    {
       "id": "docs-knowledge-index#related-documents",
       "documentId": "docs-knowledge-index",
       "path": "docs/knowledge/INDEX.md",
@@ -14420,8 +14655,8 @@
     }
   ],
   "stats": {
-    "documents": 132,
-    "sections": 838,
+    "documents": 133,
+    "sections": 853,
     "implemented": 10,
     "planned": 0
   }

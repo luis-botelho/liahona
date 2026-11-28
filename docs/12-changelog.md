@@ -114,6 +114,7 @@ Sempre que aplicável.
 - **Security:** placeholders de `JWT_SECRET` rejeitados no startup; `JWT_EXPIRES_IN` restrito; número de WhatsApp mascarado em logs; CI falha em advisories `critical` no backend e `high` no frontend.
 - **Changed:** dependências do frontend atualizadas (Vitest 5, Zod 4.6.7 com override, Vite 8.4, React Router 7.18.7); nenhum advisory `high`/`critical` restante no frontend.
 - **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
+- **Added:** `docs/frontend-brief.md` com a essência do produto, personas, rotas, direção visual, regras de acessibilidade/consentimento, restrições técnicas e prompt resumido para redesenhar o frontend.
 
 ---
 
