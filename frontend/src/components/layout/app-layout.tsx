@@ -1,4 +1,4 @@
-import { NavLink, Navigate, Outlet } from "react-router-dom";
+import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
@@ -6,6 +6,12 @@ import { cn } from "@/lib/utils";
 
 export function AppLayout() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await logout();
+    navigate("/", { replace: true });
+  }
 
   if (!user) {
     return <Navigate to="/login" replace />;
@@ -55,7 +61,7 @@ export function AppLayout() {
                 {item.label}
               </NavLink>
             ))}
-            <Button variant="ghost" size="sm" onClick={logout}>
+            <Button variant="ghost" size="sm" onClick={handleLogout}>
               Sair
             </Button>
           </nav>

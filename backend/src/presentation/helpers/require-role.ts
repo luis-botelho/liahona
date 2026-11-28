@@ -1,24 +1,27 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { prisma } from '../../infrastructure/database/prisma.js';
+import { resolveAuthenticatedUser } from './authenticated-user.js';
+
+function unauthorized(reply: FastifyReply) {
+  reply.status(401).send({
+    success: false,
+    message: 'Usuário autenticado não encontrado.',
+  });
+  return null;
+}
 
 export async function requireUser(
   request: FastifyRequest,
   reply: FastifyReply,
-  role: 'WORKER' | 'RECRUITER',
+  role: 'WORKER' | 'RECRUITER' | 'ADMIN',
 ) {
-  const user = await findAuthenticatedUser(request);
+  const identity = await resolveAuthenticatedUser(request);
 
-  if (!user) {
-    reply.status(401).send({
-      success: false,
-      message: 'Usuário autenticado não encontrado.',
-    });
-
-    return null;
+  if (!identity) {
+    return unauthorized(reply);
   }
 
-  if (user.role !== role) {
+  if (identity.user.role !== role) {
     reply.status(403).send({
       success: false,
       message: `Only ${role.toLowerCase()}s can access this resource`,
@@ -27,39 +30,18 @@ export async function requireUser(
     return null;
   }
 
-  return user;
+  return identity.user;
 }
 
 export async function requireAnyUser(
   request: FastifyRequest,
   reply: FastifyReply,
 ) {
-  const user = await findAuthenticatedUser(request);
+  const identity = await resolveAuthenticatedUser(request);
 
-  if (!user) {
-    reply.status(401).send({
-      success: false,
-      message: 'Usuário autenticado não encontrado.',
-    });
-
-    return null;
+  if (!identity) {
+    return unauthorized(reply);
   }
 
-  return user;
-}
-
-async function findAuthenticatedUser(request: FastifyRequest) {
-  const payload = await request.jwtVerify<{ sub: string }>();
-
-  return prisma.user.findUnique({
-    where: { id: payload.sub },
-    select: {
-      id: true,
-      role: true,
-      name: true,
-      email: true,
-      createdAt: true,
-      updatedAt: true,
-    },
-  });
+  return identity.user;
 }

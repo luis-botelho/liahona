@@ -1,8 +1,6 @@
 import { api } from "@/services/api";
 
-// ----------------------
-// Tipos compartilhados
-// ----------------------
+import type { AuthUser } from "@/contexts/auth";
 
 interface ApiResponse<T> {
   success: boolean;
@@ -20,24 +18,13 @@ export interface RegisterRequest {
   role: "WORKER" | "RECRUITER";
 }
 
-export interface RegisterResponse {
-  id: string;
-  name: string;
-  email: string;
-  role: "WORKER" | "RECRUITER";
-}
-
-export async function register(data: RegisterRequest) {
-  const response = await api.post<ApiResponse<RegisterResponse>>(
-    "/register",
-    data,
-  );
-
+export async function register(data: RegisterRequest): Promise<AuthUser> {
+  const response = await api.post<ApiResponse<AuthUser>>("/register", data);
   return response.data.data;
 }
 
 // ----------------------
-// Login
+// Login / sessão
 // ----------------------
 
 export interface LoginRequest {
@@ -47,17 +34,47 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   token: string;
-
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    role: "WORKER" | "RECRUITER";
-  };
+  user: AuthUser;
 }
 
-export async function login(data: LoginRequest) {
+export async function login(data: LoginRequest): Promise<LoginResponse> {
   const response = await api.post<ApiResponse<LoginResponse>>("/login", data);
-
   return response.data.data;
+}
+
+export async function getMe(): Promise<AuthUser> {
+  const response = await api.get<ApiResponse<AuthUser>>("/auth/me");
+  return response.data.data;
+}
+
+export async function logout(): Promise<void> {
+  await api.post("/auth/logout");
+}
+
+// ----------------------
+// Recuperação de senha
+// ----------------------
+
+export interface ForgotPasswordResponse {
+  success: boolean;
+  message: string;
+  devToken?: string;
+}
+
+export async function forgotPassword(
+  email: string,
+): Promise<ForgotPasswordResponse> {
+  const response = await api.post<ForgotPasswordResponse>(
+    "/auth/forgot-password",
+    { email },
+  );
+  return response.data;
+}
+
+export async function resetPassword(token: string, password: string) {
+  const response = await api.post<{ success: boolean; message: string }>(
+    "/auth/reset-password",
+    { token, password },
+  );
+  return response.data;
 }

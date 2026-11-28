@@ -11,6 +11,7 @@ const API_URL =
 
 export const api = axios.create({
   baseURL: API_URL,
+  timeout: 15000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -26,14 +27,31 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+function isAuthEndpoint(url: string): boolean {
+  return url.includes("/login") || url.startsWith("/auth/");
+}
+
 api.interceptors.response.use(
   (response) => response,
 
   (error) => {
-    if (error.response?.status === 401) {
+    const url = String(error.config?.url ?? "");
+
+    // Falha de login ou de validação de sessão é tratada pela tela/contexto,
+    // sem recarregar a página nem descartar o returnTo atual.
+    if (error.response?.status === 401 && !isAuthEndpoint(url)) {
       clearSession();
 
-      window.location.href = "/login";
+      const current = `${window.location.pathname}${window.location.search}`;
+      const isPublicAuthPage =
+        current.startsWith("/login") ||
+        current.startsWith("/register") ||
+        current.startsWith("/forgot-password") ||
+        current.startsWith("/reset-password");
+
+      if (!isPublicAuthPage) {
+        window.location.href = `/login?returnTo=${encodeURIComponent(current)}`;
+      }
     }
 
     return Promise.reject(error);

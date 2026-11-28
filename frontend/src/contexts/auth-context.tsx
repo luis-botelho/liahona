@@ -1,5 +1,6 @@
 import {
   useCallback,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -18,6 +19,10 @@ import {
   getSession,
   saveSession,
 } from "@/services/auth-storage";
+import {
+  getMe,
+  logout as logoutRequest,
+} from "@/features/auth/services/auth.service";
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -26,7 +31,14 @@ interface AuthProviderProps {
 interface AuthState {
   user: AuthUser | null;
   token: string | null;
+  isLoading: boolean;
 }
+
+const EMPTY_STATE: AuthState = {
+  user: null,
+  token: null,
+  isLoading: false,
+};
 
 export function AuthProvider({
   children,
@@ -36,50 +48,84 @@ export function AuthProvider({
   const [state, setState] = useState<AuthState>(() => {
     const session = getSession() as LoginData | null;
 
-    if (session) {
-      return {
-        user: session.user,
-        token: session.token,
-      };
-    }
+    if (!session) return EMPTY_STATE;
 
     return {
-      user: null,
-      token: null,
+      user: session.user,
+      token: session.token,
+      isLoading: true,
     };
   });
 
-  const { user, token } = state;
+  const { user, token, isLoading } = state;
 
   const login = useCallback((data: LoginData) => {
     setState({
       user: data.user,
       token: data.token,
+      isLoading: false,
     });
-
     saveSession(data);
   }, []);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    try {
+      await logoutRequest();
+    } catch {
+      // Mesmo sem conexão, a sessão local precisa ser encerrada.
+    }
+
     clearSession();
-
-    setState({
-      user: null,
-      token: null,
-    });
-
+    setState(EMPTY_STATE);
     queryClient.clear();
   }, [queryClient]);
+
+  const refreshUser = useCallback(async () => {
+    if (!getSession()?.token) return;
+
+    try {
+      const me = await getMe();
+      setState((current) =>
+        current.token
+          ? { ...current, user: me, isLoading: false }
+          : current,
+      );
+    } catch {
+      clearSession();
+      setState(EMPTY_STATE);
+      queryClient.clear();
+    }
+  }, [queryClient]);
+
+  useEffect(() => {
+    if (!state.token) return;
+
+    let active = true;
+
+    // Validação assíncrona da sessão: o estado só muda após a resposta da API.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void refreshUser().finally(() => {
+      if (active) {
+        setState((current) => ({ ...current, isLoading: false }));
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [state.token, refreshUser]);
 
   const value = useMemo(
     () => ({
       user,
       token,
       isAuthenticated: Boolean(token),
+      isLoading,
       login,
       logout,
+      refreshUser,
     }),
-    [user, token, login, logout],
+    [user, token, isLoading, login, logout, refreshUser],
   );
 
   return (

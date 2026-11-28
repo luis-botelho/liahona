@@ -88,14 +88,16 @@ Esses itens pertencem às próximas User Stories.
 
 # 📋 Critérios de Aceite
 
-- [ ] Usuário consegue informar e-mail e senha.
-- [ ] Credenciais válidas autenticam corretamente.
-- [ ] Credenciais inválidas retornam erro apropriado.
-- [ ] Senha é validada utilizando Argon2id.
-- [ ] JWT é gerado corretamente.
-- [ ] Frontend armazena a sessão conforme arquitetura definida.
-- [ ] Usuário é redirecionado após login.
-- [ ] Rotas protegidas reconhecem o usuário autenticado.
+> ✅ Quality Gate concluído em 2026-11-27: testes backend e frontend, logout com revogação e recuperação de senha entregues.
+
+- [x] Usuário consegue informar e-mail e senha.
+- [x] Credenciais válidas autenticam corretamente.
+- [x] Credenciais inválidas retornam erro apropriado.
+- [x] Senha é validada utilizando Argon2id.
+- [x] JWT é gerado corretamente (jti, iss, aud, exp).
+- [x] Frontend armazena a sessão conforme [ADR-019](../decisions/ADR-019-session-strategy-revision.md).
+- [x] Usuário é redirecionado após login.
+- [x] Rotas protegidas reconhecem o usuário autenticado e validam a sessão no bootstrap.
 
 ---
 

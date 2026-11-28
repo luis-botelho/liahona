@@ -1,26 +1,57 @@
+---
+title: Routes Configuration
+description: Mapeamento das rotas do frontend e do backend do LIA.
+area: engineering
+tags: [engineering, routes]
+used-by: [development, review]
+priority: medium
+last-reviewed: 2026-11-27
+---
+
 # Routes Configuration
 
-<!-- DECISÃO PENDENTE: Nenhuma biblioteca de roteamento está instalada.
-     Ver knowledge-gaps.md para registro da pendência. -->
-- **Biblioteca de Roteamento:** `react-router-dom` (planejada, **ainda não instalada**)
-- **Caminho Absoluto do Router Principal:** `/home/botelho/Documents/GitHub/liahona/frontend/src/app/routes.tsx`
-- **Caminho Absoluto do Guard de Autenticação:** `/home/botelho/Documents/GitHub/liahona/frontend/src/components/protected-route.tsx`
-- **Caminho Absoluto do Layout Base:** `/home/botelho/Documents/GitHub/liahona/frontend/src/components/layout/base-layout.tsx`
+- **Biblioteca de Roteamento:** `react-router-dom` (instalada e em uso)
+- **Router principal:** `frontend/src/app/router.tsx`
+- **Guard de autenticação:** `frontend/src/components/routes/protected-route.tsx`
+- **Guard de recrutador:** `frontend/src/components/routes/recruiter-route.tsx`
+- **Layouts:** `frontend/src/components/layout/public-layout.tsx` e `app-layout.tsx`
 
 ---
 
-## Mapeamento das Rotas
+## Rotas públicas (frontend)
 
-### Rotas Públicas:
-- **Caminho:** `/login`
-  - Componente: `LoginPage`
-  - Arquivo do Componente: `/home/botelho/Documents/GitHub/liahona/frontend/src/features/auth/pages/LoginPage.tsx`
-- **Caminho:** `/register`
-  - Componente: `RegisterPage`
-  - Arquivo do Componente: `/home/botelho/Documents/GitHub/liahona/frontend/src/features/auth/pages/register.page.tsx`
+| Rota | Página | Observações |
+|------|--------|-------------|
+| `/` | `public-feed.page.tsx` | Feed público de oportunidades |
+| `/opportunities/:id` | `opportunity-detail.page.tsx` | Detalhe, candidatura e contato |
+| `/login` | `login.page.tsx` | Login com `returnTo` validado |
+| `/register` | `register.page.tsx` | Cadastro de WORKER/RECRUITER |
+| `/forgot-password` | `forgot-password.page.tsx` | Recuperação de senha |
+| `/reset-password` | `reset-password.page.tsx` | Nova senha via token opaco |
+| `/certificates/:code` | `certificate-public.page.tsx` | Verificação pública de certificado |
 
-### Rotas Protegidas:
-- **Caminho:** `/` (Raiz / Dashboard)
-  - Componente: `DashboardPage` (a ser criado)
-  - Arquivo do Componente: `/home/botelho/Documents/GitHub/liahona/frontend/src/features/dashboard/pages/DashboardPage.tsx` (planejado)
-  - Guard associado: `ProtectedRoute`
+## Rotas protegidas (frontend)
+
+Todas usam `ProtectedRoute`, que valida a sessão no bootstrap (`GET /auth/me`) e preserva `returnTo`.
+
+| Rota | Página | Restrição |
+|------|--------|-----------|
+| `/dashboard` | `dashboard.page.tsx` | — |
+| `/profile` | `profile.page.tsx` | — |
+| `/applications` | `my-applications.page.tsx` | WORKER |
+| `/learning` | `learning-catalog.page.tsx` | — |
+| `/learning/:id` | `course-detail.page.tsx` | — |
+| `/opportunities/new` | `new-opportunity.page.tsx` | RECRUITER |
+| `/opportunities/:id/applications` | `opportunity-applications.page.tsx` | RECRUITER (autor) |
+
+## Rotas da API (backend)
+
+A lista completa e atualizada está em [10-api.md](../10-api.md). Resumo dos grupos:
+
+- **Auth:** `/register`, `/login`, `/auth/me`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password`
+- **Oportunidades:** `/opportunities`, `/opportunities/:id`, `/opportunities/mine`, `/opportunities/recommended`, `/opportunities/:id/apply`, `/opportunities/:id/applications`
+- **Perfis:** `/profile/worker`, `/profile/recruiter`
+- **Candidaturas:** `/applications/mine`, `/applications/:id/status`, `/applications/:id/withdraw`
+- **Aprendizado:** `/courses`, `/courses/:id`, `/learning/recommended`, `/learning/mine`, `/learning/...`, `/certificates/:code`
+- **Conta:** `/account/data`, `/account/delete`
+- **Operações:** `/health`

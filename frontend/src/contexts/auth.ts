@@ -1,10 +1,12 @@
 import { createContext } from "react";
 
+export type UserRole = "WORKER" | "RECRUITER" | "ADMIN";
+
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: "WORKER" | "RECRUITER";
+  role: UserRole;
 }
 
 export interface LoginData {
@@ -16,9 +18,11 @@ export interface AuthContextData {
   user: AuthUser | null;
   token: string | null;
   isAuthenticated: boolean;
+  isLoading: boolean;
 
   login: (data: LoginData) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextData | null>(null);

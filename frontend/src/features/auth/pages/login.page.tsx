@@ -1,13 +1,19 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSafeReturnTo, buildReturnToHref } from "@/lib/return-to";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import { LoginForm } from "../components/login-form";
 
 export function LoginPage() {
   const [searchParams] = useSearchParams();
   const returnTo = getSafeReturnTo(searchParams.get("returnTo"));
   const registerHref = buildReturnToHref("/register", returnTo);
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (!isLoading && isAuthenticated) {
+    return <Navigate to={returnTo ?? "/dashboard"} replace />;
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4">

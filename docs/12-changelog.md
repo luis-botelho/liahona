@@ -65,6 +65,31 @@ Sempre que aplicável.
 
 ---
 
+# [Unreleased] - 2026-11-27
+
+### Added
+
+- `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.
+- Recuperação de senha (`POST /auth/forgot-password`, `POST /auth/reset-password`) com token opaco e `tokenVersion`.
+- Validação de sessão no bootstrap do frontend e telas de esqueci/nova senha.
+- Testes automatizados no frontend (Vitest) e Quality Gate da US-002.
+- ADR-019 substituindo a ADR-017 e documentando a estratégia vigente.
+
+### Fixed
+
+- Tokens expirados não liberam rotas protegidas.
+- Interceptor 401 não descarta `returnTo` nem quebra a mensagem de erro do login.
+- Sessões corrompidas no `localStorage` não derrubam o app.
+- Cadastro normaliza e-mail e usa Argon2id explicitamente.
+
+### Security
+
+- `JWT_SECRET` obrigatório (mínimo 32 caracteres) e `iss`/`aud` validados.
+- Verificação de senha com tempo constante para e-mails inexistentes.
+- Troca de senha invalida todas as sessões anteriores.
+
+---
+
 # [0.1.2] - 2026-07-11
 
 ### Added

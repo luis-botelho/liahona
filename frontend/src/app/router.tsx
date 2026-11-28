@@ -4,6 +4,8 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { LoginPage } from "@/features/auth/pages/login.page";
 import { RegisterPage } from "@/features/auth/pages/register.page";
+import { ForgotPasswordPage } from "@/features/auth/pages/forgot-password.page";
+import { ResetPasswordPage } from "@/features/auth/pages/reset-password.page";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard.page";
 import { MyApplicationsPage } from "@/features/applications/pages/my-applications.page";
 import { NewOpportunityPage } from "@/features/opportunities/pages/new-opportunity.page";
@@ -39,6 +41,14 @@ export const router = createBrowserRouter([
   {
     path: "/register",
     element: <RegisterPage />,
+  },
+  {
+    path: "/forgot-password",
+    element: <ForgotPasswordPage />,
+  },
+  {
+    path: "/reset-password",
+    element: <ResetPasswordPage />,
   },
   {
     path: "/certificates/:code",
