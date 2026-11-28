@@ -16,6 +16,7 @@ import { SearchPage } from "@/features/search/pages/search.page";
 import { PublicReviewsPage } from "@/features/reviews/pages/public-reviews.page";
 import { OpportunityApplicationsPage } from "@/features/opportunities/pages/opportunity-applications.page";
 import { ProfilePage } from "@/features/profiles/pages/profile.page";
+import { NotificationsPage } from "@/features/notifications/pages/notifications.page";
 import { CertificatePublicPage } from "@/features/learning/pages/certificate-public.page";
 import { CourseDetailPage } from "@/features/learning/pages/course-detail.page";
 import { LearningCatalogPage } from "@/features/learning/pages/learning-catalog.page";
@@ -83,6 +84,10 @@ export const router = createBrowserRouter([
       {
         path: "/applications",
         element: <MyApplicationsPage />,
+      },
+      {
+        path: "/notifications",
+        element: <NotificationsPage />,
       },
       {
         path: "/learning",

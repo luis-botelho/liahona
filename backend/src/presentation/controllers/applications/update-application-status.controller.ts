@@ -9,6 +9,7 @@ import {
   isTerminalStatus,
   type ApplicationStatus,
 } from '../../../shared/applications/status.js';
+import { notifyApplicationStatusChanged } from '../../../shared/notifications/notify-application.js';
 
 interface UpdateApplicationStatusParams {
   id: string;
@@ -42,7 +43,8 @@ export async function updateApplicationStatusController(
     select: {
       id: true,
       status: true,
-      opportunity: { select: { authorId: true } },
+      workerId: true,
+      opportunity: { select: { authorId: true, title: true } },
     },
   });
 
@@ -80,6 +82,14 @@ export async function updateApplicationStatusController(
     where: { id: application.id },
     data: { status: nextStatus },
     select: { id: true, status: true, updatedAt: true },
+  });
+
+  void notifyApplicationStatusChanged({
+    workerId: application.workerId,
+    opportunityTitle: application.opportunity.title,
+    status: nextStatus,
+  }).catch((error) => {
+    request.log.error(error);
   });
 
   return reply.send({ success: true, data: updated });

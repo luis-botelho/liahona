@@ -2,11 +2,13 @@ import { NavLink, Navigate, Outlet, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
 import { cn } from "@/lib/utils";
 
 export function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const unread = useUnreadCountQuery(Boolean(user));
 
   async function handleLogout() {
     await logout();
@@ -62,6 +64,25 @@ export function AppLayout() {
                 {item.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/notifications"
+              end
+              className={({ isActive }) =>
+                cn(
+                  "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )
+              }
+            >
+              Notificações
+              {(unread.data ?? 0) > 0 && (
+                <span className="ml-1 rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-semibold text-destructive-foreground">
+                  {unread.data}
+                </span>
+              )}
+            </NavLink>
             <Button variant="ghost" size="sm" onClick={handleLogout}>
               Sair
             </Button>

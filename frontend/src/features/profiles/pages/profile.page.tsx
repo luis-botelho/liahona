@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
+import { NotificationPreferencesPanel } from "@/features/notifications/components/notification-preferences-panel";
 
 import { RecruiterProfileForm } from "../components/recruiter-profile-form";
 import { WorkerProfileForm } from "../components/worker-profile-form";
@@ -49,6 +50,11 @@ export function ProfilePage() {
           >
             Ver minhas avaliações →
           </Link>
+        </div>
+
+        <div className="mt-8 space-y-2">
+          <p className="text-sm font-medium">Preferências de notificação</p>
+          <NotificationPreferencesPanel />
         </div>
 
         <div className="mt-8">

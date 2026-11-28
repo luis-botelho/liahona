@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { prisma } from '../../../infrastructure/database/prisma.js';
 import { requireUser } from '../../helpers/require-role.js';
+import { notifyApplicationCreated } from '../../../shared/notifications/notify-application.js';
 
 export async function applyToOpportunityController(
   request: FastifyRequest<{ Params: { id: string } }>,
@@ -12,7 +13,7 @@ export async function applyToOpportunityController(
 
   const opportunity = await prisma.opportunity.findUnique({
     where: { id: request.params.id },
-    select: { id: true, status: true, authorId: true },
+    select: { id: true, status: true, authorId: true, title: true },
   });
 
   if (!opportunity) {
@@ -42,6 +43,14 @@ export async function applyToOpportunityController(
         opportunityId: opportunity.id,
         workerId: user.id,
       },
+    });
+
+    void notifyApplicationCreated({
+      authorId: opportunity.authorId,
+      workerName: user.name,
+      opportunityTitle: opportunity.title,
+    }).catch((error) => {
+      request.log.error(error);
     });
 
     return reply.status(201).send({ success: true, data: application });
