@@ -73,9 +73,9 @@ export async function exportMyDataController(
       prisma.opportunity.findMany({ where: { authorId: user.id } }),
       prisma.application.findMany({
         where: { opportunity: { authorId: user.id } },
-        // Export estritamente limitado ao titular: não incluir dados de
-        // outros usuários (nome/e-mail do worker) — apenas o workerId opaco
-        // que já vem nos campos escalares da candidatura.
+        // A exportação é do titular, mas candidaturas de recrutador e
+        // avaliações recebidas trazem identificadores opacos e comentários
+        // escritos por outras pessoas. Nunca incluir nome/e-mail do worker.
         include: {
           opportunity: { select: { id: true, title: true } },
         },
