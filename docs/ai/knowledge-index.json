@@ -3814,7 +3814,7 @@
       ],
       "priority": "high",
       "lastReviewed": "2026-11-28",
-      "status": "superseded",
+      "status": "reference",
       "sections": [
         {
           "id": "docs-ai-readme#gerar",
@@ -5238,7 +5238,7 @@
       ],
       "priority": "critical",
       "lastReviewed": "2026-11-28",
-      "status": "superseded",
+      "status": "reference",
       "sections": [
         {
           "id": "docs-decisions-index#related-documents",
@@ -5265,7 +5265,7 @@
       ],
       "priority": "high",
       "lastReviewed": "2026-07-18",
-      "status": "superseded",
+      "status": "reference",
       "sections": [
         {
           "id": "docs-decisions-readme#indice",

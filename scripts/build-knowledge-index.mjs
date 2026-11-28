@@ -150,7 +150,11 @@ function detectStatus(body) {
     if (/superseded|substitu/i.test(value)) return 'superseded';
   }
 
-  if (/superseded by|substituída por/i.test(body)) return 'superseded';
+  // Apenas marcadores explícitos no início de linha (ex.: ADRs substituídas).
+  // Menções explicativas dentro de texto não devem classificar o documento.
+  if (/^\s*[^A-Za-zÀ-ÿ]{0,24}(?:Superseded by|Substituída por)\b/im.test(body)) {
+    return 'superseded';
+  }
   return 'reference';
 }
 
