@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { useUpdateApplicationStatusMutation } from "../hooks/use-applications";
 import {
   APPLICATION_STATUS_LABELS,
-  RECRUITER_SETTABLE_STATUSES,
+  RECRUITER_TRANSITIONS,
   type ApplicationStatus,
 } from "../types/application";
 
@@ -17,16 +17,25 @@ export function ApplicationStatusControl({
   currentStatus,
 }: ApplicationStatusControlProps) {
   const mutation = useUpdateApplicationStatusMutation();
-
-  if (currentStatus === "WITHDRAWN") return null;
+  const options = RECRUITER_TRANSITIONS[currentStatus];
 
   async function handleChange(status: ApplicationStatus) {
     try {
       await mutation.mutateAsync({ id: applicationId, status });
-      toast.success(`Candidatura movida para "${APPLICATION_STATUS_LABELS[status]}".`);
+      toast.success(
+        `Candidatura movida para "${APPLICATION_STATUS_LABELS[status]}".`,
+      );
     } catch {
       toast.error("Não foi possível atualizar o status. Tente novamente.");
     }
+  }
+
+  if (options.length === 0) {
+    return (
+      <span className="text-sm text-muted-foreground">
+        Status: {APPLICATION_STATUS_LABELS[currentStatus]}
+      </span>
+    );
   }
 
   return (
@@ -40,7 +49,7 @@ export function ApplicationStatusControl({
         <option value={currentStatus}>
           {APPLICATION_STATUS_LABELS[currentStatus]}
         </option>
-        {RECRUITER_SETTABLE_STATUSES.map((status) => (
+        {options.map((status) => (
           <option key={status} value={status}>
             {APPLICATION_STATUS_LABELS[status]}
           </option>

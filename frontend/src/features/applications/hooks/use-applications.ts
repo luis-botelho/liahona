@@ -38,6 +38,7 @@ export function useWithdrawApplicationMutation() {
     mutationFn: (id: string) => withdrawApplication(id),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: myApplicationsQueryKey });
+      void queryClient.invalidateQueries({ queryKey: ["opportunity"] });
     },
   });
 }

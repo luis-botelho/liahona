@@ -70,6 +70,7 @@ Sempre que aplicável.
 ### Added
 
 - Busca paginada de oportunidades e profissionais (`GET /search/opportunities`, `GET /search/workers`).
+- Edição, encerramento/reabertura e remoção de oportunidades pelo autor; trabalhadores podem publicar serviços.
 - Página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
 
 - `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.
@@ -90,6 +91,7 @@ Sempre que aplicável.
 - `JWT_SECRET` obrigatório (mínimo 32 caracteres) e `iss`/`aud` validados.
 - Verificação de senha com tempo constante para e-mails inexistentes.
 - Troca de senha invalida todas as sessões anteriores.
+- Transições de candidatura passam a respeitar o pipeline (APPLIED → REVIEWING → INTERVIEW → APPROVED/REJECTED).
 
 ---
 

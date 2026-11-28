@@ -4,6 +4,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { RecommendedOpportunityCard } from "@/features/opportunities/components/recommended-opportunity-card";
+import { OpportunityCard } from "@/features/opportunities/components/opportunity-card";
+import { MyOpportunityActions } from "@/features/opportunities/components/my-opportunity-actions";
+import { useMyOpportunitiesQuery } from "@/features/opportunities/hooks/use-my-opportunities-query";
 import { useRecommendedOpportunitiesQuery } from "@/features/opportunities/hooks/use-recommended-opportunities-query";
 import { useWorkerProfileQuery } from "@/features/profiles/hooks/use-worker-profile";
 import { useDownloadResumeMutation } from "@/features/profiles/hooks/use-download-resume";
@@ -25,6 +28,7 @@ export function WorkerDashboard() {
   const recommended = useRecommendedOpportunitiesQuery();
   const profile = useWorkerProfileQuery();
   const downloadResume = useDownloadResumeMutation();
+  const myServices = useMyOpportunitiesQuery();
 
   const showProfileCta =
     profile.isSuccess && !profile.data.completion.isComplete;
@@ -98,6 +102,34 @@ export function WorkerDashboard() {
           Ver cursos
         </Button>
       </section>
+
+      <section className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-secondary/40 p-5">
+        <div>
+          <p className="font-medium text-foreground">Oferecer um serviço</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Divulgue o que você sabe fazer para a comunidade LIA.
+          </p>
+        </div>
+        <Button onClick={() => navigate("/opportunities/new")}>
+          + Publicar serviço
+        </Button>
+      </section>
+
+      {myServices.isSuccess && myServices.data.length > 0 && (
+        <section className="py-8">
+          <h2 className="mb-5 text-2xl font-semibold">Meus serviços</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {myServices.data.map((opportunity) => (
+              <OpportunityCard
+                key={opportunity.id}
+                opportunity={opportunity}
+                showStatus
+                action={<MyOpportunityActions opportunity={opportunity} />}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="py-8">
         <h2 className="mb-5 text-2xl font-semibold">Oportunidades para você</h2>

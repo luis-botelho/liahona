@@ -35,3 +35,22 @@ export function canWorkerSetStatus(status: string): boolean {
 export function isTerminalStatus(status: ApplicationStatus): boolean {
   return status === 'APPROVED' || status === 'REJECTED' || status === 'WITHDRAWN';
 }
+
+/** Transições permitidas ao recrutador, do estado atual para o novo estado. */
+export const RECRUITER_TRANSITIONS: Readonly<
+  Record<ApplicationStatus, readonly ApplicationStatus[]>
+> = {
+  APPLIED: ['REVIEWING', 'REJECTED'],
+  REVIEWING: ['INTERVIEW', 'APPROVED', 'REJECTED'],
+  INTERVIEW: ['APPROVED', 'REJECTED'],
+  APPROVED: [],
+  REJECTED: [],
+  WITHDRAWN: [],
+};
+
+export function canRecruiterTransition(
+  from: ApplicationStatus,
+  to: ApplicationStatus,
+): boolean {
+  return (RECRUITER_TRANSITIONS[from] as readonly string[]).includes(to);
+}

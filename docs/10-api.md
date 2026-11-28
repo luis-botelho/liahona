@@ -261,8 +261,11 @@ Referência rápida dos endpoints implementados no MVP.
 | GET | `/opportunities` | público | Lista oportunidades ativas (mais recentes primeiro) |
 | GET | `/opportunities/:id` | público | Detalhe; expõe `authorWhatsapp` apenas para origem LIA |
 | GET | `/opportunities/recommended` | WORKER | Oportunidades pontuadas por matching (score + motivos) |
-| GET | `/opportunities/mine` | RECRUITER | Oportunidades do recrutador |
-| POST | `/opportunities` | RECRUITER | Cria oportunidade (origem `LIA`) |
+| GET | `/opportunities/mine` | autenticado | Oportunidades/publicações do próprio usuário |
+| POST | `/opportunities` | RECRUITER (JOB/SERVICE) ou WORKER (SERVICE) | Cria oportunidade (origem `LIA`) |
+| PATCH | `/opportunities/:id` | autor | Edita campos da própria oportunidade |
+| PATCH | `/opportunities/:id/status` | autor | Reabre (`ACTIVE`) ou encerra (`CLOSED`) |
+| DELETE | `/opportunities/:id` | autor | Remove do mural preservando o histórico (`CLOSED`) |
 | POST | `/opportunities/:id/apply` | WORKER | Candidatura única (`opportunityId + workerId`) |
 | GET | `/opportunities/:id/applications` | RECRUITER (autor) | Candidatos da oportunidade |
 
