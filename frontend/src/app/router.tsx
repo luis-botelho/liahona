@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 
 import { AppLayout } from "@/components/layout/app-layout";
 import { PublicLayout } from "@/components/layout/public-layout";
@@ -27,6 +27,7 @@ import { AdminRoute } from "@/components/routes/admin-route";
 import { NotFoundPage } from "@/components/routes/not-found-page";
 import { ForbiddenPage } from "@/components/routes/forbidden-page";
 import { AdminPage } from "@/features/admin/pages/admin.page";
+import { PrivacyPage } from "@/features/account/pages/privacy.page";
 
 export const router = createBrowserRouter([
   {
@@ -53,16 +54,8 @@ export const router = createBrowserRouter([
         element: <ForbiddenPage />,
       },
       {
-        path: "/recruiter",
-        element: <Navigate to="/dashboard" replace />,
-      },
-      {
-        path: "/recruiter/profile",
-        element: <Navigate to="/profile" replace />,
-      },
-      {
         path: "/privacy",
-        element: <Navigate to="/profile" replace />,
+        element: <PrivacyPage />,
       },
     ],
   },
@@ -96,6 +89,22 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard",
         element: <DashboardPage />,
+      },
+      {
+        path: "/recruiter",
+        element: (
+          <RecruiterRoute>
+            <DashboardPage />
+          </RecruiterRoute>
+        ),
+      },
+      {
+        path: "/recruiter/profile",
+        element: (
+          <RecruiterRoute>
+            <ProfilePage />
+          </RecruiterRoute>
+        ),
       },
       {
         path: "/admin",
