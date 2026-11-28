@@ -36,31 +36,25 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
   const navigate = useNavigate();
 
   async function onSubmit(data: RegisterSchema) {
-    await mutation.mutateAsync({
-      name: data.name,
-      email: data.email,
-      password: data.password,
-      role: data.role,
-    });
-
-    // Sem returnTo, mantém o comportamento atual: conta criada, usuário faz
-    // login manualmente quando quiser.
-    if (!returnTo) return;
-
-    // Com returnTo (ex.: vindo de uma oportunidade), entra automaticamente
-    // com a conta recém-criada e volta para a oportunidade original.
     try {
+      await mutation.mutateAsync({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        role: data.role,
+      });
+
+      // A conta recém-criada já entra na plataforma. Quando veio de uma
+      // oportunidade, volta para ela; caso contrário, vai ao dashboard.
       const session = await loginMutation.mutateAsync({
         email: data.email,
         password: data.password,
       });
 
       login(session);
-      navigate(returnTo, { replace: true });
+      navigate(returnTo ?? "/dashboard", { replace: true });
     } catch {
-      navigate(`/login?returnTo=${encodeURIComponent(returnTo)}`, {
-        replace: true,
-      });
+      // O hook de registro já exibe a mensagem de erro da API.
     }
   }
 

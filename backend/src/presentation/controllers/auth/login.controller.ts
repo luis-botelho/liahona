@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { LoginUseCase } from '../../../application/use-cases/auth/login.use-case.js';
@@ -16,27 +17,19 @@ export async function loginController(
   const useCase = new LoginUseCase();
 
   try {
-    const user = await useCase.execute({
-      email,
-      password,
-    });
+    const user = await useCase.execute({ email, password });
 
-    const token = await reply.jwtSign(
-      {
-        sub: user.id,
-        email: user.email,
-      },
-      {
-        expiresIn: process.env.JWT_EXPIRES_IN,
-      },
-    );
+    const token = await reply.jwtSign({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+      tokenVersion: user.tokenVersion,
+      jti: randomUUID(),
+    });
 
     return reply.status(200).send({
       success: true,
-      data: {
-        token,
-        user,
-      },
+      data: { token, user },
     });
   } catch (error) {
     if (error instanceof Error && error.message === 'Invalid credentials') {

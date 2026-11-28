@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
@@ -33,8 +33,14 @@ function NavItem({
 
 export function PublicLayout() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const isRecruiter = user?.role === "RECRUITER";
+
+  async function handleLogout() {
+    await logout();
+    navigate("/", { replace: true });
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -54,7 +60,7 @@ export function PublicLayout() {
                 {isRecruiter && (
                   <NavItem to="/opportunities/new" label="Publicar" />
                 )}
-                <Button variant="ghost" size="sm" onClick={logout}>
+                <Button variant="ghost" size="sm" onClick={handleLogout}>
                   Sair
                 </Button>
               </>

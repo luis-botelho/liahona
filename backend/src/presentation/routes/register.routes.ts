@@ -6,6 +6,27 @@ const registerUserUseCase = new RegisterUserUseCase();
 
 const controller = new RegisterController(registerUserUseCase);
 
+const registerSchema = {
+  body: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['name', 'email', 'password', 'role'],
+    properties: {
+      name: { type: 'string', minLength: 2, maxLength: 120 },
+      email: {
+        type: 'string',
+        pattern: '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$',
+        maxLength: 254,
+      },
+      password: {
+        type: 'string',
+        pattern: '^(?=.*[A-Za-z])(?=.*\\d).{8,72}$',
+      },
+      role: { type: 'string', enum: ['WORKER', 'RECRUITER'] },
+    },
+  },
+} as const;
+
 export async function registerRoutes(app: FastifyInstance) {
-  app.post('/register', controller.handle.bind(controller));
+  app.post('/register', { schema: registerSchema }, controller.handle.bind(controller));
 }

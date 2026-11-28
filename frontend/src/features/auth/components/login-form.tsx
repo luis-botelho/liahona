@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useLoginMutation } from "../hooks/use-login-mutation";
 
@@ -16,6 +16,7 @@ import {
 } from "../schemas/login.schema";
 
 import { useAuth } from "../hooks/use-auth";
+import { getApiErrorMessage } from "@/lib/api-error";
 
 interface LoginFormProps {
     returnTo?: string | null;
@@ -39,8 +40,8 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             login(response)
             toast.success("Login realizado com sucesso!");
             navigate(returnTo ?? "/dashboard", { replace: true });
-        } catch {
-            toast.error("E-mail ou senha inválidos.");
+        } catch (error) {
+            toast.error(getApiErrorMessage(error, "E-mail ou senha inválidos."));
         }
     }
     return (
@@ -93,6 +94,13 @@ export function LoginForm({ returnTo }: LoginFormProps) {
             >
                 {loginMutation.isPending ? "Entrando..." : "Entrar"}
             </Button>
+
+            <Link
+                to="/forgot-password"
+                className="block text-center text-sm text-muted-foreground underline-offset-4 hover:underline"
+            >
+                Esqueci minha senha
+            </Link>
         </form>
 
     );

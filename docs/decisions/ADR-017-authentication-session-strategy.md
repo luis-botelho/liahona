@@ -12,7 +12,7 @@ last-reviewed: 2026-07-18
 
 ## Status
 
-✅ Aprovada
+⚠️ **Superseded by [ADR-019](ADR-019-session-strategy-revision.md)** — a estratégia de cookies HTTP-only não foi adotada no MVP; a decisão vigente usa Bearer JWT com revogação server-side.
 
 ---
 

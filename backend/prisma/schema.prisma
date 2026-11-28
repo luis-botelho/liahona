@@ -17,6 +17,9 @@ model User {
 
   password String
 
+  /// Incrementado quando a credencial muda; tokens antigos deixam de ser válidos.
+  tokenVersion Int @default(0)
+
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt
@@ -27,6 +30,8 @@ model User {
   applications     Application[]
   enrollments      CourseEnrollment[]
   certificates     Certificate[]
+  revokedTokens    RevokedToken[]
+  passwordResets   PasswordResetToken[]
 
   @@index([email])
 }
@@ -34,6 +39,31 @@ model User {
 enum UserRole {
   WORKER
   RECRUITER
+}
+
+/// JWTs revogados explicitamente (logout, troca de senha, exclusão de conta).
+model RevokedToken {
+  jti       String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Tokens de recuperação de senha são armazenados apenas como hash SHA-256.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }
 
 enum OpportunityType {

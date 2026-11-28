@@ -8,15 +8,15 @@ priority: critical
 last-reviewed: 2026-07-19
 ---
 
-# TASK-004 — Gerenciamento de Sessão (HTTP Only Cookies)
+# TASK-004 — Gerenciamento de Sessão (revisado: ADR-019)
 
 > **User Story:** US-002 — Login de Usuário
 >
 > **Epic:** EPIC-001 — Gestão de Contas e Autenticação
 >
-> **Status:** Aguardando implementação
+> **Status:** ✅ Concluída em 2026-11-27 com a revisão registrada na ADR-019 (Bearer + revogação, em vez de cookies HTTP-only)
 >
-> **Dependências:** US-001 concluída, ADR-017 aprovada
+> **Dependências:** US-001 concluída, ADR-019 aceita (substitui ADR-017)
 
 ---
 

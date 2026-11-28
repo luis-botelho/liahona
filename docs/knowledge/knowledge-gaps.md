@@ -71,14 +71,11 @@ Este documento registra todas as decisões técnicas que ainda não foram tomada
 
 ## 5. Conflito ADR-017 vs. Código Real (Auth Strategy)
 
-**Status:** DECISÃO PENDENTE — Executive Board
+**Status:** RESOLVIDO — [ADR-019](../decisions/ADR-019-session-strategy-revision.md)
 
-- **ADR-017 (aprovada):** Define HTTP Only Cookies como estratégia de persistência de sessão. O JWT deve ser enviado via `Set-Cookie` pelo backend, e o frontend deve usar `credentials: "include"`.
-- **Código real:** Usa `localStorage` (chave `@lia:token`) + header `Authorization: Bearer`. O backend retorna o token no body da response JSON.
-- **Impacto:** A implementação atual não segue a ADR aprovada. Existem duas opções:
-  1. Implementar a ADR-017 (HTTP Only Cookies) — mais seguro.
-  2. Criar uma nova ADR substituindo a ADR-017 com a estratégia atual (localStorage).
-- **Próximo passo:** Executive Board deve decidir qual estratégia seguir. Ver também #14 (Development Worker Blockers).
+- **Decisão vigente:** Bearer JWT em `localStorage` com revogação server-side (`jti` + `tokenVersion`), `exp` validado no frontend e `GET /auth/me` no bootstrap.
+- **Risco aceito:** exposição a XSS; migração futura para cookies HTTP-only com domínio único e proteção CSRF.
+- **Evidência:** endpoints `/auth/me`, `/auth/logout`, recuperação de senha e testes de sessão no frontend.
 
 ---
 

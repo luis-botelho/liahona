@@ -240,8 +240,12 @@ Referência rápida dos endpoints implementados no MVP.
 
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
-| POST | `/register` | público | Cria usuário e retorna o usuário criado |
-| POST | `/login` | público | Retorna `{ token, user }` |
+| POST | `/register` | público | Cria usuário (senha com 8–72 caracteres, letra e número) |
+| POST | `/login` | público | Retorna `{ token, user }`; token com `jti`, `iss`, `aud` e `exp` |
+| GET | `/auth/me` | autenticado | Valida a sessão e retorna os dados do usuário |
+| POST | `/auth/logout` | autenticado | Revoga o `jti` do token atual |
+| POST | `/auth/forgot-password` | público | Emite token opaco de 30 min (hash SHA-256 no banco) |
+| POST | `/auth/reset-password` | público | Redefine a senha e incrementa `tokenVersion` |
 
 ## Opportunities
 
