@@ -73,10 +73,10 @@ export function AppLayout() {
         ]
       : user.role === "RECRUITER"
         ? [
-            { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
+            { to: "/recruiter", label: "Visão geral", icon: LayoutDashboard, end: true },
             { to: "/opportunities/new", label: "Publicar oportunidade", icon: Plus, end: true },
             { to: "/search", label: "Buscar profissionais", icon: Search },
-            { to: "/profile", label: "Perfil da empresa", icon: Settings, end: true },
+            { to: "/recruiter/profile", label: "Perfil da empresa", icon: Settings, end: true },
           ]
         : [
             { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
@@ -97,11 +97,11 @@ export function AppLayout() {
         ]
       : user.role === "RECRUITER"
         ? [
-            { to: "/dashboard", label: "Início", icon: LayoutDashboard, end: true },
+            { to: "/recruiter", label: "Início", icon: LayoutDashboard, end: true },
             { to: "/opportunities/new", label: "Publicar", icon: Plus, end: true },
             { to: "/search", label: "Buscar", icon: Search },
             { to: "/notifications", label: "Avisos", icon: Bell, end: true },
-            { to: "/profile", label: "Perfil", icon: UserRound, end: true },
+            { to: "/recruiter/profile", label: "Perfil", icon: UserRound, end: true },
           ]
         : [
             { to: "/dashboard", label: "Início", icon: LayoutDashboard, end: true },

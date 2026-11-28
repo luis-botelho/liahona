@@ -3386,6 +3386,12 @@
           "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
         },
         {
+          "id": "docs-status#formato-mobile-e-telas-adicionais",
+          "level": 2,
+          "heading": "Formato mobile e telas adicionais",
+          "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
+        },
+        {
           "id": "docs-status#handoff-para-a-proxima-ia",
           "level": 2,
           "heading": "Handoff para a próxima IA",
@@ -7062,7 +7068,7 @@
           "id": "docs-frontdofront-readme#aderencia-e-pendencias-para-a-proxima-ia",
           "level": 2,
           "heading": "Aderência e pendências (para a próxima IA)",
-          "excerpt": "A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento"
+          "excerpt": "A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,"
         },
         {
           "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
@@ -11583,6 +11589,14 @@
       "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
     },
     {
+      "id": "docs-status#formato-mobile-e-telas-adicionais",
+      "documentId": "docs-status",
+      "path": "docs/STATUS.md",
+      "heading": "Formato mobile e telas adicionais",
+      "level": 2,
+      "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
+    },
+    {
       "id": "docs-status#handoff-para-a-proxima-ia",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
@@ -14356,7 +14370,7 @@
       "path": "docs/frontDoFront/README.md",
       "heading": "Aderência e pendências (para a próxima IA)",
       "level": 2,
-      "excerpt": "A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento"
+      "excerpt": "A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,"
     },
     {
       "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
@@ -15345,7 +15359,7 @@
   ],
   "stats": {
     "documents": 137,
-    "sections": 896,
+    "sections": 897,
     "implemented": 10,
     "planned": 0
   }

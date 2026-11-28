@@ -3440,7 +3440,15 @@ Regras de uso:
 - Mobile-first: 16 px de margem no celular, 24 px no tablet e no máximo
   1240 px no mural/1170 px no workspace; sem largura fixa.
 - Área de toque mínima de 48 px nos botões principais e 40 px nos compactos;
-  alvos de ícone mantêm dimensão confortável no celular.
+  alvos de ícone mantêm dimensão confortável no celular. A navegação inferior
+  usa alvos de 48 px e `env(safe-area-inset-bottom)`.
+- Em telas até 760 px, usa `100dvh` quando disponível, campos com fonte de
+  16 px (evita zoom automático no iOS) e filtros com rolagem horizontal que
+  ficam fixos no topo durante a rolagem; breakpoints adicionais em 480 e 320 px
+  ajustam tipografia e espaçamento.
+- Prévia de oportunidade no mural mobile usa bottom sheet com altura máxima de
+  `min(82dvh, 720px)`, handle, botão de fechar de 44 px e foco inicial no
+  botão de fechar; o fluxo de interesse permanece na página de detalhe.
 - Um `<h1>` por página; títulos em Arial com peso alto e destaques em Georgia.
 - Sentence case em títulos, botões, badges e navegação; “Emprego” e “Serviço”
   na UI, nunca `JOB`/`SERVICE`.
@@ -4664,6 +4672,17 @@ Sempre que aplicável.
 - **Security:** nenhum dado, contador, fluxo simulado ou texto “demonstrativo” do protótipo foi copiado para o frontend real; consentimento de WhatsApp, LGPD, papéis, guards, query keys e mutations permanecem inalterados.
 - **Documentação:** `docs/STATUS.md`, `docs/08-design-system.md`, `docs/frontend-brief.md` e `docs/frontDoFront/README.md` passam a apontar o CSS do site novo como identidade vigente e registram as travas `[BLOQUEIO]`/`[ALERTA]` existentes.
 - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes de `watch()` no React Hook Form), `npm test` (17/17) e `npm run build` OK no frontend.
+
+ ### Formato mobile e telas adicionais (28/11) — branch `feature/mobile-flow`
+
+ - **Added:** navegação inferior também nas páginas públicas (Início, Buscar, Privacidade e Entrar/Para você/Perfil conforme a sessão), com `safe-area` e alvos de 48 px.
+ - **Added:** prévia de oportunidade em bottom sheet no mural mobile, carregada por `GET /opportunities/:id`, com loading/erro, foco inicial, `Escape`, link para o detalhe e apenas leitura de dados reais.
+ - **Changed:** `/privacy` deixa de ser alias e vira página pública sobre dados e consentimento; com sessão, reaproveita o painel LGPD real de exportação/exclusão.
+ - **Changed:** `/recruiter` e `/recruiter/profile` viram rotas protegidas para `RECRUITER`, usando dashboard e perfil existentes; nenhuma empresa separada ou contrato novo foi criado.
+ - **Changed:** `site.css` adiciona `100dvh`, `safe-area` em topbar/sidebar/navegação inferior, toques de 44 px, filtros roláveis e ajustes em 480/320 px; `index.html` recebe `viewport-fit=cover` e `theme-color`.
+ - **Fixed:** busca de profissionais não quebra mais quando o nome volta vazio da API.
+ - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
+ - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
 
 ---
 
@@ -8553,6 +8572,28 @@ last-reviewed: 2026-11-28
   vs cookie HttpOnly e Tailwind vs Sass registrados em
   `docs/frontDoFront/README.md` e `docs/18-security.md`.
 
+## Formato mobile e telas adicionais
+
+- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile.
+  Na área pública existem quatro destinos (Início, Buscar, Privacidade e
+  Entrar/Para você/Perfil conforme a sessão); no workspace os destinos continuam
+  separados por papel `WORKER`/`RECRUITER`/`ADMIN`.
+- **Telas com rota real:** `/privacy` passa a ser uma página pública com
+  explicação sobre dados, consentimento de WhatsApp e as ações reais de
+  exportar/excluir quando há sessão. `/recruiter` e `/recruiter/profile` viram
+  rotas protegidas para `RECRUITER`, reaproveitando o dashboard e o perfil
+  reais; não criam entidade de empresa nem contrato novo.
+- **Mural mobile:** tocar em um card abre prévia em bottom sheet alimentada por
+  `GET /opportunities/:id`, com loading/erro/vazio e link para a página de
+  detalhe. “Tenho interesse” e WhatsApp continuam apenas no detalhe.
+- **CSS:** `site.css` passa a usar `100dvh` quando disponível, `safe-area` em
+  topbar/sidebar/navegação inferior, alvos de toque de 44 px e breakpoints
+  extras em 480/320 px. Campos usam 16 px no mobile para evitar zoom no iOS.
+- **Fora de escopo:** PWA/installável, service worker, app nativo/React Native,
+  “Minha loja”, moderação, auditoria, chat e notificação de certificado seguem
+  exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
+  esse estado.
+
 ## Handoff para a próxima IA
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
@@ -8572,14 +8613,16 @@ código + API documentada.**
   textos “demonstrativo” do protótipo. Onde o protótipo mostra número fixo, o
   frontend usa o valor do React Query; onde ele simula ação, o frontend chama a
   API real.
-- **Aliases sem contrato novo:** `/recruiter` → `/dashboard`,
-  `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. Rotas reais
-  adicionais (`/reset-password`, `/admin`, `/learning`, `/certificates/:code`,
-  `/opportunities/:id/edit`, `/403`, `*`) permanecem intactas.
-- **Ajustes visuais posteriores:** revisão responsiva final das rotas em
-  1440/1024/768/375 px e confirmação de que nenhum `LoadingState`,
-  `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido. Imagem de
-  abertura do mural só com origem/licença confirmada.
+- **Rotas do protótipo sem contrato novo:** `/recruiter` e
+  `/recruiter/profile` agora são rotas protegidas de `RECRUITER` que reusam
+  dashboard/perfil reais; `/privacy` é página pública com as ações LGPD reais
+  quando há sessão. Rotas adicionais (`/reset-password`, `/admin`, `/learning`,
+  `/certificates/:code`, `/opportunities/:id/edit`, `/403`, `*`) seguem intactas.
+- **Revisão responsiva:** conferida em 1920/1440/1024/768/375/320 px nesta
+  entrega, sem rolagem horizontal, com navegação inferior apenas até 760 px,
+  alvos de toque de 44/48 px e filtros fixos no topo durante a rolagem. Nenhum
+  `LoadingState`, `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido.
+  Imagem de abertura do mural só com origem/licença confirmada.
 - **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
   modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
   consultável, autorização/expiração/verificação de vagas externas e aviso de
@@ -12565,16 +12608,17 @@ Fonte: `frontend/src/app/router.tsx`.
 - `/users/:userId/reviews` — perfil público e avaliações
 - `/login`, `/register`, `/forgot-password`, `/reset-password`
 - `/certificates/:code` — certificado verificável
+- `/privacy` — privacidade e dados: explicação pública; ações de exportar/excluir exigem sessão
 
 ## Protegidas (layout autenticado)
 
 - `/dashboard`
+- `/recruiter`, `/recruiter/profile` — somente `RECRUITER`; reaproveitam dashboard e perfil reais
 - `/profile` — perfis de trabalhador/recrutador, avatar e privacidade
 - `/notifications` — central de notificações
 - `/opportunities/new`, `/opportunities/:id/edit`
 - `/applications`, `/opportunities/:id/applications`
 - `/learning`, `/learning/:courseId`
-- `/resume`, `/resume/:opportunityId`
 - `/admin` — somente `ADMIN` (usuários, publicações, configurações, indicadores)
 
 ## Convenções
@@ -12582,6 +12626,8 @@ Fonte: `frontend/src/app/router.tsx`.
 - `ProtectedRoute` verifica sessão; autoridade real está no backend.
 - Login/registro preservam `returnTo` para voltar à página de origem.
 - Link externo sempre com `rel="noopener noreferrer"`.
+- No mobile, o mural abre prévia em bottom sheet (`GET /opportunities/:id`) antes
+  de navegar para o detalhe; as cascas pública e workspace têm navegação inferior.
 
 ## Related Documents
 
@@ -12948,7 +12994,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-28) — perfis de trabalhador e recrutador editáveis, foto por URL validada e perfil público com avaliações e consentimento de WhatsApp preservado.
+Implemented (2026-11-28) — perfis de trabalhador e recrutador editáveis, foto por URL validada e perfil público com avaliações e consentimento de WhatsApp preservado. Em 2026-11-28, `/privacy` virou página pública de dados e `/recruiter/profile` passou a servir o perfil real de `RECRUITER`.
 
 🏁 **Milestone**
 
@@ -13125,7 +13171,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado. Redesenho visual do mural público aplicado em 2026-11-28.
+Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado. Redesenho visual do mural público aplicado em 2026-11-28; em 2026-11-28 o mural mobile passou a abrir prévia em bottom sheet com dados reais antes do detalhe.
 
 🏁 **Milestone**
 
@@ -14568,15 +14614,18 @@ autoritativa de contrato de API nem de estado do código.
 
 ## Aderência e pendências (para a próxima IA)
 
-A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento
-na branch `refactor/frontend-visual-parity`, troca casca, tokens, classes e copy
-pelo CSS do `o site novo/` sem alterar contratos de API. O que restou está
-separado abaixo para impedir que intenção de protótipo vire promessa de produto.
+A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,
+tokens, classes e copy pelo CSS do `o site novo/` sem alterar contratos de API.
+A entrega seguinte adapta esse mesmo visual ao formato mobile (navegação
+inferior pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre
+as rotas que antes eram apenas aliases. O que restou está separado abaixo para
+impedir que intenção de protótipo vire promessa de produto.
 
 | Situação | Itens | Como proceder |
 |---|---|---|
 | **Aplicado** | Feed com hero/trust strip/filtros/cards laterais, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, sidebar workspace e navegação inferior mobile, dashboards, candidaturas, notificações, perfil, interessados, admin/learning e estados 403/404/erro/vazio. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
-| **Aliases de rota** | `/recruiter` → `/dashboard`, `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. | Rotas do protótipo sem contrato próprio; o conteúdo real permanece nas rotas já existentes. |
+| **Rotas do protótipo** | `/recruiter`, `/recruiter/profile` e `/privacy` agora têm página própria. | Continuam sem contrato novo: reaproveitam dashboard, perfil de `RECRUITER` e painel LGPD reais. Não viraram “empresas separadas”. |
+| **Formato mobile** | Navegação inferior nas áreas pública e autenticada, prévia em bottom sheet no mural, `safe-area`, `dvh` e alvos de 44 px. | Mesma identidade do `o site novo/`; sem PWA, service worker ou app nativo sem ADR. |
 | **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
 | **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
 
@@ -15240,7 +15289,9 @@ O front anterior era funcional, mas visualmente genérico. A identidade vigente
   7 px/37 px; bordas sutis e sombra discreta. Sem vidro borrado.
 - **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet,
   máximo de 1240 px no mural e 1170 px no workspace; área de toque de 48 px nos
-  botões principais.
+  botões principais e na navegação inferior. No celular, o mural abre prévia em
+  bottom sheet antes da página de detalhe; `safe-area` e `dvh` preservam o
+  conteúdo atrás da barra do navegador e da barra de sistema.
 - **Voz:** sentence case, pt-BR humano, “contratante”, “Publicar oportunidade”,
   “Tenho interesse”.
 - **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.

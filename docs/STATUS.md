@@ -92,6 +92,28 @@ last-reviewed: 2026-11-28
   vs cookie HttpOnly e Tailwind vs Sass registrados em
   `docs/frontDoFront/README.md` e `docs/18-security.md`.
 
+## Formato mobile e telas adicionais
+
+- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile.
+  Na área pública existem quatro destinos (Início, Buscar, Privacidade e
+  Entrar/Para você/Perfil conforme a sessão); no workspace os destinos continuam
+  separados por papel `WORKER`/`RECRUITER`/`ADMIN`.
+- **Telas com rota real:** `/privacy` passa a ser uma página pública com
+  explicação sobre dados, consentimento de WhatsApp e as ações reais de
+  exportar/excluir quando há sessão. `/recruiter` e `/recruiter/profile` viram
+  rotas protegidas para `RECRUITER`, reaproveitando o dashboard e o perfil
+  reais; não criam entidade de empresa nem contrato novo.
+- **Mural mobile:** tocar em um card abre prévia em bottom sheet alimentada por
+  `GET /opportunities/:id`, com loading/erro/vazio e link para a página de
+  detalhe. “Tenho interesse” e WhatsApp continuam apenas no detalhe.
+- **CSS:** `site.css` passa a usar `100dvh` quando disponível, `safe-area` em
+  topbar/sidebar/navegação inferior, alvos de toque de 44 px e breakpoints
+  extras em 480/320 px. Campos usam 16 px no mobile para evitar zoom no iOS.
+- **Fora de escopo:** PWA/installável, service worker, app nativo/React Native,
+  “Minha loja”, moderação, auditoria, chat e notificação de certificado seguem
+  exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
+  esse estado.
+
 ## Handoff para a próxima IA
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
@@ -111,14 +133,16 @@ código + API documentada.**
   textos “demonstrativo” do protótipo. Onde o protótipo mostra número fixo, o
   frontend usa o valor do React Query; onde ele simula ação, o frontend chama a
   API real.
-- **Aliases sem contrato novo:** `/recruiter` → `/dashboard`,
-  `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. Rotas reais
-  adicionais (`/reset-password`, `/admin`, `/learning`, `/certificates/:code`,
-  `/opportunities/:id/edit`, `/403`, `*`) permanecem intactas.
-- **Ajustes visuais posteriores:** revisão responsiva final das rotas em
-  1440/1024/768/375 px e confirmação de que nenhum `LoadingState`,
-  `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido. Imagem de
-  abertura do mural só com origem/licença confirmada.
+- **Rotas do protótipo sem contrato novo:** `/recruiter` e
+  `/recruiter/profile` agora são rotas protegidas de `RECRUITER` que reusam
+  dashboard/perfil reais; `/privacy` é página pública com as ações LGPD reais
+  quando há sessão. Rotas adicionais (`/reset-password`, `/admin`, `/learning`,
+  `/certificates/:code`, `/opportunities/:id/edit`, `/403`, `*`) seguem intactas.
+- **Revisão responsiva:** conferida em 1920/1440/1024/768/375/320 px nesta
+  entrega, sem rolagem horizontal, com navegação inferior apenas até 760 px,
+  alvos de toque de 44/48 px e filtros fixos no topo durante a rolagem. Nenhum
+  `LoadingState`, `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido.
+  Imagem de abertura do mural só com origem/licença confirmada.
 - **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
   modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
   consultável, autorização/expiração/verificação de vagas externas e aviso de

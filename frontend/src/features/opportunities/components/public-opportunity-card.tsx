@@ -7,14 +7,18 @@ import type { Opportunity } from "../types/opportunity";
 
 interface PublicOpportunityCardProps {
   opportunity: Opportunity;
+  /** No mobile, abre a prévia em bottom sheet em vez de navegar direto. */
+  onPreview?: (opportunityId: string) => void;
 }
 
 export function PublicOpportunityCard({
   opportunity,
+  onPreview,
 }: PublicOpportunityCardProps) {
   const isJob = opportunity.type === "JOB";
   const isExternal = opportunity.source === "EXTERNAL";
   const detailHref = `/opportunities/${opportunity.id}`;
+  const openPreview = () => onPreview?.(opportunity.id);
 
   return (
     <article className="opportunity-card">
@@ -37,9 +41,19 @@ export function PublicOpportunityCard({
           </span>
         </div>
 
-        <Link className="opportunity-title" to={detailHref}>
-          {opportunity.title}
-        </Link>
+        {onPreview ? (
+          <button
+            type="button"
+            className="opportunity-title"
+            onClick={openPreview}
+          >
+            {opportunity.title}
+          </button>
+        ) : (
+          <Link className="opportunity-title" to={detailHref}>
+            {opportunity.title}
+          </Link>
+        )}
         <div className="company-name">{opportunity.author.name}</div>
 
         <div className="card-details">
@@ -68,21 +82,43 @@ export function PublicOpportunityCard({
               </span>
             ))}
           </div>
-          <Link className="details-link" to={detailHref}>
-            Ver detalhes <ArrowRight size={14} aria-hidden="true" />
-          </Link>
+          {onPreview ? (
+            <button
+              type="button"
+              className="details-link"
+              onClick={openPreview}
+            >
+              Ver detalhes <ArrowRight size={14} aria-hidden="true" />
+            </button>
+          ) : (
+            <Link className="details-link" to={detailHref}>
+              Ver detalhes <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
 
       {/* Não há API de salvar; o atalho leva ao fluxo real de interesse na página de detalhe. */}
-      <Link
-        className="save-button"
-        to={detailHref}
-        aria-label={`Tenho interesse em ${opportunity.title}`}
-        title="Tenho interesse"
-      >
-        <Bookmark size={18} aria-hidden="true" />
-      </Link>
+      {onPreview ? (
+        <button
+          type="button"
+          className="save-button"
+          onClick={openPreview}
+          aria-label={`Ver detalhes e ter interesse em ${opportunity.title}`}
+          title="Ver detalhes"
+        >
+          <Bookmark size={18} aria-hidden="true" />
+        </button>
+      ) : (
+        <Link
+          className="save-button"
+          to={detailHref}
+          aria-label={`Tenho interesse em ${opportunity.title}`}
+          title="Tenho interesse"
+        >
+          <Bookmark size={18} aria-hidden="true" />
+        </Link>
+      )}
     </article>
   );
 }

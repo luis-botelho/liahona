@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  LayoutDashboard,
+  LogIn,
+  Menu,
+  Search,
+  ShieldCheck,
+  UserRound,
+  X,
+} from "lucide-react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { BrandMark } from "@/components/layout/brand-mark";
+import { MobileTabBar, type MobileTab } from "@/components/layout/mobile-tab-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
@@ -68,6 +79,20 @@ export function PublicLayout() {
       ? `, ${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"}`
       : "";
   const closeMenu = () => setMenuOpen(false);
+
+  const tabs: MobileTab[] = user
+    ? [
+        { to: "/", label: "Início", icon: Compass, end: true },
+        { to: "/search", label: "Buscar", icon: Search },
+        { to: "/dashboard", label: "Para você", icon: LayoutDashboard, end: true },
+        { to: "/profile", label: "Perfil", icon: UserRound, end: true },
+      ]
+    : [
+        { to: "/", label: "Início", icon: Compass, end: true },
+        { to: "/search", label: "Buscar", icon: Search },
+        { to: "/privacy", label: "Privacidade", icon: ShieldCheck, end: true },
+        { to: "/login?returnTo=%2F", label: "Entrar", icon: LogIn, end: true },
+      ];
 
   const sessionLinks: ReactNode = user ? (
     <>
@@ -164,6 +189,7 @@ export function PublicLayout() {
       </main>
 
       <SiteFooter />
+      <MobileTabBar tabs={tabs} className="public-bottom-nav" />
     </div>
   );
 }

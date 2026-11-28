@@ -140,6 +140,17 @@ Sempre que aplicável.
 - **Documentação:** `docs/STATUS.md`, `docs/08-design-system.md`, `docs/frontend-brief.md` e `docs/frontDoFront/README.md` passam a apontar o CSS do site novo como identidade vigente e registram as travas `[BLOQUEIO]`/`[ALERTA]` existentes.
 - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes de `watch()` no React Hook Form), `npm test` (17/17) e `npm run build` OK no frontend.
 
+ ### Formato mobile e telas adicionais (28/11) — branch `feature/mobile-flow`
+
+ - **Added:** navegação inferior também nas páginas públicas (Início, Buscar, Privacidade e Entrar/Para você/Perfil conforme a sessão), com `safe-area` e alvos de 48 px.
+ - **Added:** prévia de oportunidade em bottom sheet no mural mobile, carregada por `GET /opportunities/:id`, com loading/erro, foco inicial, `Escape`, link para o detalhe e apenas leitura de dados reais.
+ - **Changed:** `/privacy` deixa de ser alias e vira página pública sobre dados e consentimento; com sessão, reaproveita o painel LGPD real de exportação/exclusão.
+ - **Changed:** `/recruiter` e `/recruiter/profile` viram rotas protegidas para `RECRUITER`, usando dashboard e perfil existentes; nenhuma empresa separada ou contrato novo foi criado.
+ - **Changed:** `site.css` adiciona `100dvh`, `safe-area` em topbar/sidebar/navegação inferior, toques de 44 px, filtros roláveis e ajustes em 480/320 px; `index.html` recebe `viewport-fit=cover` e `theme-color`.
+ - **Fixed:** busca de profissionais não quebra mais quando o nome volta vazio da API.
+ - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
+ - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
+
 ---
 
 # [0.1.2] - 2026-07-11
