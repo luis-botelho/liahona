@@ -104,21 +104,24 @@ Dona Maria tem pouco tempo. O Pedro precisa ver avaliação antes de contato.
 
 ## 6. Direção visual vigente
 
-O front anterior era funcional, mas visualmente genérico. A identidade agora é
-definida pelo material entregue em
-`docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`:
-**“Praça Digital”** — acolhedora, confiável, comunitária, prática e direta.
+O front anterior era funcional, mas visualmente genérico. A identidade vigente
+é a do `docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,
+`components/`), portada para `frontend/src/styles/site.css`. O material
+“Praça Digital” em `stitch_powerhouse_workspace_ready/` ficou como histórico e
+é superado onde conflita.
 
-- **Paleta:** superfície areia `#FBF9F5`; azul-petróleo `#003441` para
-  confiança; terracota `#97472E` para calor comunitário; verde-lagoa `#003630`
-  para progresso e confirmação.
-- **Tipografia:** Instrument Serif em títulos de impacto, Instrument Sans para
-  leitura funcional e ações, Spline Sans Mono em códigos/identificadores.
-- **Forma:** cards em 16 px, botões e campos em 12 px, badges em `full`; bordas
-  sutis e sombra quase imperceptível. Sem vidro borrado.
-- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet e
-  máximo de 1200 px no desktop; áreas de toque de 44 px.
-- **Voz:** sentence case, pt-BR humano, “Emprego”/“Serviço”, “Tenho interesse”.
+- **Paleta:** superfície areia `#FBF9F5`; tinta `#173237`; azul-petróleo
+  `#003441` para confiança; terracota `#97472E` para calor comunitário; verde
+  `#1E7A6E` para progresso e confirmação.
+- **Tipografia:** Arial/Helvetica na leitura funcional e ações; Georgia em
+  destaques editoriais (`em` de título, citações e notas).
+- **Forma:** cards em 9–16 px, botões em 9 px e 48 px de altura, campos em
+  7 px/37 px; bordas sutis e sombra discreta. Sem vidro borrado.
+- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet,
+  máximo de 1240 px no mural e 1170 px no workspace; área de toque de 48 px nos
+  botões principais.
+- **Voz:** sentence case, pt-BR humano, “contratante”, “Publicar oportunidade”,
+  “Tenho interesse”.
 - **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.
 - **Estados vivos:** loading, erro com retry e vazio com ação clara, com
   `role="status"`/`role="alert"`.

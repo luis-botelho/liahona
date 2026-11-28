@@ -34,6 +34,7 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthShell
+      eyebrow="RECUPERE SEU ACESSO"
       title="Recuperar senha"
       description="Informe seu e-mail para receber um link de redefinição. A resposta não revela se a conta existe."
     >

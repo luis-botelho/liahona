@@ -1,26 +1,29 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import { Button } from "@/components/ui/button";
 
 import { OpportunityForm } from "../components/opportunity-form";
 
 export function NewOpportunityPage() {
   return (
-    <div className="px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Publicar oportunidade
-        </h1>
-        <p className="mb-8 text-muted-foreground">
-          Compartilhe uma vaga ou serviço com a comunidade.
-        </p>
-        <Card>
-          <CardHeader>
-            <CardTitle as="h2">Detalhes da oportunidade</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <OpportunityForm />
-          </CardContent>
-        </Card>
+    <>
+      <div className="screen-heading">
+        <div>
+          <span className="screen-eyebrow">NOVA PUBLICAÇÃO</span>
+          <h1>Conte sobre a oportunidade</h1>
+          <p>
+            Informações claras ajudam pessoas da comunidade a entender se a
+            vaga combina com elas.
+          </p>
+        </div>
+        <Button variant="outline" render={<Link to="/dashboard" />}>
+          <ArrowLeft size={14} aria-hidden="true" />
+          Cancelar
+        </Button>
       </div>
-    </div>
+
+      <OpportunityForm />
+    </>
   );
 }

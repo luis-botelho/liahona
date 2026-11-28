@@ -1,13 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { ChevronRight, MapPin, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
+import { opportunityMark, opportunityTone } from "../lib/visual-marks";
 import type { RecommendedOpportunity } from "../types/opportunity";
 
 interface RecommendedOpportunityCardProps {
@@ -17,59 +11,58 @@ interface RecommendedOpportunityCardProps {
 export function RecommendedOpportunityCard({
   item,
 }: RecommendedOpportunityCardProps) {
-  const navigate = useNavigate();
   const { opportunity, matchScore, matchReasons } = item;
+  const detailHref = `/opportunities/${opportunity.id}`;
 
   return (
-    <Card className="text-left">
-      <CardHeader>
-        <CardTitle className="text-lg">{opportunity.title}</CardTitle>
-        <div className="flex flex-wrap items-center gap-2">
+    <article className="mini-opportunity">
+      <span
+        aria-hidden="true"
+        className={`company-mark ${opportunityTone(opportunity)}`}
+      >
+        {opportunityMark(opportunity)}
+      </span>
+
+      <div className="mini-opportunity-copy">
+        <div className="mini-card-meta">
+          <span>{opportunity.type === "JOB" ? "Emprego" : "Serviço"}</span>
+          {opportunity.category && <span>· {opportunity.category}</span>}
           {matchScore > 0 && (
-            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <span className="match-label">
+              <Sparkles size={11} aria-hidden="true" />
               {matchScore}% compatível
             </span>
           )}
-          {opportunity.category && (
-            <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-              {opportunity.category}
-            </span>
-          )}
-          <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-            {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
-          </span>
         </div>
-        <p className="text-sm text-muted-foreground">
-          {opportunity.author.name}
-          {opportunity.location ? ` · ${opportunity.location}` : ""}
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="line-clamp-2 text-sm leading-relaxed text-foreground/80">
-          {opportunity.description}
-        </p>
+
+        <Link className="mini-opportunity-title" to={detailHref}>
+          {opportunity.title}
+        </Link>
+        <span className="mini-company">{opportunity.author.name}</span>
+        {opportunity.location && (
+          <span className="mini-location">
+            <MapPin size={13} aria-hidden="true" />
+            {opportunity.location}
+          </span>
+        )}
         {matchReasons.length > 0 && (
-          <div className="space-y-1 rounded-2xl bg-secondary/40 px-4 py-3">
-            <p className="text-xs font-medium text-muted-foreground">
-              Por que combina com você:
-            </p>
-            <ul className="space-y-1">
-              {matchReasons.map((reason) => (
-                <li key={reason} className="text-sm text-foreground/80">
-                  {reason}
-                </li>
-              ))}
-            </ul>
+          <div className="tag-list">
+            {matchReasons.map((reason) => (
+              <span className="skill-tag" key={reason}>
+                {reason}
+              </span>
+            ))}
           </div>
         )}
-        <Button
-          className="w-full"
-          variant="outline"
-          onClick={() => navigate(`/opportunities/${opportunity.id}`)}
-        >
-          Ver oportunidade
-        </Button>
-      </CardContent>
-    </Card>
+      </div>
+
+      <Link
+        className="mini-arrow"
+        to={detailHref}
+        aria-label={`Ver ${opportunity.title}`}
+      >
+        <ChevronRight size={17} aria-hidden="true" />
+      </Link>
+    </article>
   );
 }

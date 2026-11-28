@@ -137,33 +137,33 @@ Os tokens abaixo vivem em `frontend/src/index.css` e são mapeados para o
 Tailwind em `@theme inline`. Os nomes são estáveis; altere os valores, não os
 nomes, ao ajustar a identidade visual.
 
-Fonte visual: `docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`.
-Os nomes dos tokens abaixo são os consumidos pelo Tailwind/shadcn; os valores
-seguem o design system “Praça Digital”.
+Fonte visual vigente: `docs/frontDoFront/o site novo/` (`app/globals.css` e
+`app/lia-pages.css`), portada para `frontend/src/styles/site.css` e importada
+depois de `index.css`. Os nomes de token em `frontend/src/index.css` são o
+contrato consumido pelo Tailwind/shadcn; os valores aplicados em `site.css`
+sobrescrevem os antigos valores “Praça Digital” em caso de conflito.
 
-| Token | Uso | Valor/direção atual |
+| Token | Uso | Valor vigente (`site.css`) |
 |---|---|---|
-| `--background` / `--foreground` | fundo e texto | areia `#FBF9F5` / `#1B1C1A` |
-| `--card` / `--card-foreground` | superfícies | branco com borda suave e sombra discreta |
-| `--primary` / `--primary-foreground` | marca, navegação ativa, CTA principal | azul-petróleo `#003441` / branco |
-| `--secondary` / `--secondary-foreground` | acento comunitário e CTA secundário | terracota `#97472E` / branco |
-| `--tertiary` / `--tertiary-container` | progresso e confirmação | verde-lagoa `#003630` / `#004F46` |
-| `--success` / `--success-foreground` | interesse, compatibilidade, confirmação | `#1E7A6E` / branco |
-| `--warning` / `--warning-container` | atenção e origem externa | `#B45309` / `#FFEDD5` |
-| `--muted` / `--muted-foreground` | texto de apoio e estados vazios | `#EFEEEA` / `#40484B` |
+| `--sand` / `--surface` | fundo e superfície | areia `#FBF9F5` / branco |
+| `--ink` / `--deep` / `--deep-soft` | texto, marca e apoio | `#173237` / `#003441` / `#164C53` |
+| `--primary` / `--primary-foreground` | marca, navegação ativa, CTA principal | `#003441` / branco |
+| `--secondary` / `--secondary-foreground` | acento comunitário e CTA secundário | `#F5F1EA` / `#173237` |
+| `--green` / `--terra` | progresso/confirmação e acento quente | `#1E7A6E` / `#97472E` |
+| `--accent` / `--accent-foreground` | destaque suave | `#EDF4F0` / `#174B45` |
+| `--muted` / `--muted-foreground` | texto de apoio e estados vazios | `#F2F0EB` / `#718083` |
 | `--destructive` | erros e exclusões | `#BA1A1A` / branco |
-| `--border` / `--input` / `--ring` | contornos, campos, foco | `#C0C8CB` / `#C0C8CB` / `#003441` |
-| `--radius` | raio-base | `0.75rem`; campos/botões `0.75rem`, cards `1rem`, badges `9999px` |
-| `--font-display` / `--font-headline` | títulos de impacto | Instrument Serif |
-| `--font-title` / `--font-body` / `--font-label` | leitura funcional e ações | Instrument Sans |
-| `--font-mono` | códigos e identificadores técnicos | Spline Sans Mono |
+| `--border` / `--input` / `--ring` | contornos, campos, foco | `#E9E7E1` / `#E9E7E1` / `#4E9290` |
+| `--radius` | raio-base | `0.75rem`; botões `9px`, cards `9–16px`, badges `9999px` |
+| Tipografia | leitura funcional e destaques | Arial/Helvetica; Georgia apenas em `em` de título, citações e notas |
 
 Regras de uso:
 
 - Mobile-first: 16 px de margem no celular, 24 px no tablet e no máximo
-  1200 px no desktop; sem largura fixa.
-- Área de toque mínima de 44 px em todos os controles interativos.
-- Um `<h1>` por página; títulos em serif e texto funcional em sans.
+  1240 px no mural/1170 px no workspace; sem largura fixa.
+- Área de toque mínima de 48 px nos botões principais e 40 px nos compactos;
+  alvos de ícone mantêm dimensão confortável no celular.
+- Um `<h1>` por página; títulos em Arial com peso alto e destaques em Georgia.
 - Sentence case em títulos, botões, badges e navegação; “Emprego” e “Serviço”
   na UI, nunca `JOB`/`SERVICE`.
 - Identifique oportunidades de fonte externa e nunca exponha WhatsApp sem

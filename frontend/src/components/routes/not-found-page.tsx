@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Compass } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -7,22 +8,21 @@ export function NotFoundPage() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-4 px-4 py-16 text-center"
+      className="empty-screen mx-auto my-16 max-w-2xl"
     >
-      <span
-        aria-hidden="true"
-        className="grid size-14 place-items-center rounded-lg bg-primary/10 font-mono text-mono-sm font-semibold text-primary"
-      >
-        404
+      <span className="empty-icon" aria-hidden="true">
+        <Compass size={20} />
       </span>
       <h1>Página ou vaga não encontrada</h1>
-      <p className="font-body text-body-md text-muted-foreground">
+      <p>
         O endereço acessado não existe ou a oportunidade não está mais
         disponível.
       </p>
-      <Button render={<Link to="/" />} variant="outline">
-        Explorar mural de oportunidades
-      </Button>
+      <div className="mt-4 flex justify-center">
+        <Button render={<Link to="/" />} variant="outline">
+          Explorar mural de oportunidades
+        </Button>
+      </div>
     </main>
   );
 }

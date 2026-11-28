@@ -5,13 +5,18 @@ import {
   type ApplicationStatus,
 } from "../types/application";
 
-const STATUS_STYLES: Record<ApplicationStatus, string> = {
-  APPLIED: "bg-secondary text-secondary-foreground",
-  REVIEWING: "bg-blue-100 text-blue-800",
-  INTERVIEW: "bg-violet-100 text-violet-800",
-  APPROVED: "bg-green-100 text-green-800",
-  REJECTED: "bg-red-100 text-red-800",
-  WITHDRAWN: "bg-muted text-muted-foreground",
+const STATUS_CLASSES: Record<ApplicationStatus, string> = {
+  APPLIED: "status-enviada",
+  REVIEWING: "status-em-análise",
+  INTERVIEW: "status-em-análise",
+  APPROVED: "status-visualizada",
+  REJECTED: "",
+  WITHDRAWN: "",
+};
+
+const STATUS_DOT_COLORS: Partial<Record<ApplicationStatus, string>> = {
+  REJECTED: "#b05b52",
+  WITHDRAWN: "#a5aaa2",
 };
 
 interface ApplicationStatusBadgeProps {
@@ -25,12 +30,16 @@ export function ApplicationStatusBadge({
 }: ApplicationStatusBadgeProps) {
   return (
     <span
-      className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium",
-        STATUS_STYLES[status],
-        className,
-      )}
+      className={cn("application-status", STATUS_CLASSES[status], className)}
     >
+      <i
+        aria-hidden="true"
+        style={
+          STATUS_DOT_COLORS[status]
+            ? { background: STATUS_DOT_COLORS[status] }
+            : undefined
+        }
+      />
       {APPLICATION_STATUS_LABELS[status]}
     </span>
   );

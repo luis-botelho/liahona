@@ -55,7 +55,7 @@ export function CourseDetailPage() {
 
   if (course.isLoading) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-3xl">
         <p role="status" className="text-sm text-muted-foreground">
           Carregando curso...
         </p>
@@ -65,7 +65,7 @@ export function CourseDetailPage() {
 
   if (course.isError || !data) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-3xl">
         <p role="alert" className="text-sm text-destructive">
           Não foi possível carregar o curso.
         </p>
@@ -88,7 +88,7 @@ export function CourseDetailPage() {
   const isCompleted = data.enrollment?.status === "COMPLETED";
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl">
       <Link
         to="/learning"
         className="text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -113,7 +113,7 @@ export function CourseDetailPage() {
           )}
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight">{data.title}</h1>
+        <h1>{data.title}</h1>
 
         <p className="text-sm text-muted-foreground">
           {data.provider}

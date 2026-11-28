@@ -1,27 +1,58 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { toast } from "sonner";
-import { ArrowLeft02Icon, CheckmarkCircle02Icon, Location01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  BriefcaseBusiness,
+  CalendarDays,
+  Check,
+  Clock3,
+  ExternalLink,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Star,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useReviewsQuery } from "@/features/reviews/hooks/use-reviews";
+import { safeExternalHref } from "@/lib/safe-url";
+
+import { InterestModal } from "../components/interest-modal";
+import { MyOpportunityActions } from "../components/my-opportunity-actions";
 import { useApplyToOpportunityMutation } from "../hooks/use-apply-to-opportunity-mutation";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 import { useDownloadResumeMutation } from "@/features/profiles/hooks/use-download-resume";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
-import { safeExternalHref } from "@/lib/safe-url";
-import { InterestModal } from "../components/interest-modal";
-import { MyOpportunityActions } from "../components/my-opportunity-actions";
-import { useReviewsQuery } from "@/features/reviews/hooks/use-reviews";
+
+const MARK_TONES = ["peach", "sage", "blue", "lilac", "rose"] as const;
+
+function markTone(seed: string) {
+  let hash = 0;
+  for (const character of seed) hash += character.charCodeAt(0);
+  return MARK_TONES[hash % MARK_TONES.length];
+}
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function formatDate(iso: string) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(iso));
+}
 
 export function OpportunityDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -32,6 +63,7 @@ export function OpportunityDetailPage() {
   const downloadResume = useDownloadResumeMutation();
   const [interestModalOpen, setInterestModalOpen] = useState(false);
   const [appliedAtRuntime, setAppliedAtRuntime] = useState(false);
+  const [saved, setSaved] = useState(false);
   const authorReviews = useReviewsQuery(query.data?.author.id);
 
   const opportunity = query.data;
@@ -103,17 +135,11 @@ export function OpportunityDetailPage() {
   }
 
   return (
-    <div className="page-shell">
-      <div className="mx-auto max-w-5xl">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={goBack}
-          className="-ml-3 mb-5"
-        >
-          <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden="true" className="size-5" />
-          Voltar
-        </Button>
+    <>
+      <div className="workspace-content">
+        <button type="button" className="back-to-results" onClick={goBack}>
+          <ArrowLeft size={15} aria-hidden="true" /> Voltar aos resultados
+        </button>
 
         {query.isPending && (
           <LoadingState>Carregando oportunidade...</LoadingState>
@@ -126,193 +152,260 @@ export function OpportunityDetailPage() {
         )}
 
         {opportunity && (
-          <>
-            <header className="mb-8">
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <Badge tone={opportunity.type === "JOB" ? "primary" : "success"}>
+          <div className="detail-layout">
+            <article className="detail-main">
+              <div className="detail-company-row">
+                <span
+                  className={`company-mark detail-company-mark ${markTone(opportunity.author.name)}`}
+                  aria-hidden="true"
+                >
+                  {initials(opportunity.author.name)}
+                </span>
+                <div>
+                  <strong>{opportunity.author.name}</strong>
+                  <span>
+                    {isExternal
+                      ? (opportunity.sourceName ?? "Fonte externa")
+                      : "Publicada no LIA"}
+                    {opportunity.location ? ` · ${opportunity.location}` : ""}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className={`detail-save ${saved ? "detail-save-active" : ""}`}
+                  aria-pressed={saved}
+                  aria-label={
+                    saved
+                      ? "Remover dos salvos nesta sessão"
+                      : "Salvar oportunidade nesta sessão"
+                  }
+                  onClick={() => setSaved((current) => !current)}
+                >
+                  <Bookmark
+                    size={14}
+                    fill={saved ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
+                  {saved ? "Salvo" : "Salvar"}
+                </button>
+              </div>
+
+              <div className="detail-type-row">
+                <span
+                  className={`type-label ${opportunity.type === "JOB" ? "type-job" : "type-service"}`}
+                >
                   {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
-                </Badge>
-                <Badge tone={isExternal ? "external" : "success"}>
+                </span>
+                <span className="detail-posted">
+                  <Clock3 size={13} aria-hidden="true" />
+                  Publicada em {formatDate(opportunity.createdAt)}
+                </span>
+                {authorReviews.data && (
+                  <span className="detail-posted">
+                    <Star size={12} fill="currentColor" aria-hidden="true" />
+                    {authorReviews.data.summary.average.toFixed(1)} (
+                    {authorReviews.data.summary.count}) ·{" "}
+                    <Link to={`/users/${opportunity.author.id}/reviews`}>
+                      ver avaliações
+                    </Link>
+                  </span>
+                )}
+              </div>
+
+              <h1 className="detail-title">{opportunity.title}</h1>
+
+              <div className="detail-facts">
+                <span>
+                  <MapPin size={15} aria-hidden="true" />
+                  <strong>Local</strong>
+                  {opportunity.location ?? "Não informado"}
+                </span>
+                <span>
+                  <BriefcaseBusiness size={15} aria-hidden="true" />
+                  <strong>Tipo</strong>
+                  {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
+                </span>
+                <span>
+                  <Clock3 size={15} aria-hidden="true" />
+                  <strong>Categoria</strong>
+                  {opportunity.category ?? "Não informada"}
+                </span>
+              </div>
+
+              <div className="detail-content-block">
+                <h2>Sobre esta oportunidade</h2>
+                <p className="whitespace-pre-line">{opportunity.description}</p>
+              </div>
+
+              <div className="detail-content-block">
+                <h2>Habilidades valorizadas</h2>
+                {opportunity.tags.length > 0 ? (
+                  <div className="candidate-skills">
+                    {opportunity.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p>Nenhuma habilidade informada para esta oportunidade.</p>
+                )}
+              </div>
+
+              <section className="detail-safety-note">
+                <ShieldCheck size={18} aria-hidden="true" />
+                <div>
+                  <strong>Cuide das suas informações</strong>
+                  <p>
+                    Não envie documentos, códigos ou pagamentos antecipados.
+                    Combine os detalhes diretamente após confirmar a
+                    oportunidade.
+                  </p>
+                </div>
+              </section>
+
+              {isExternal && (
+                <div className="source-disclaimer">
+                  Esta publicação é identificada como fonte externa e ainda não
+                  foi verificada pelo LIA.
+                </div>
+              )}
+            </article>
+
+            <aside className="detail-aside" aria-label="Como se candidatar">
+              <div className="apply-card">
+                <span className="apply-status">
+                  <i aria-hidden="true" />
+                  {opportunity.status === "ACTIVE"
+                    ? "Oportunidade ativa"
+                    : "Oportunidade encerrada"}
+                </span>
+                <h2>Um próximo passo, no seu tempo.</h2>
+                <p>
+                  {isExternal
+                    ? "Esta oportunidade foi publicada em outra fonte. Você será levado ao anúncio original."
+                    : "Registre seu interesse para que o contratante possa ver seus dados."}
+                </p>
+
+                {isExternal && (
+                  <Button
+                    className="apply-button"
+                    render={
+                      <a
+                        href={externalHref ?? undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                  >
+                    Ver oportunidade original
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </Button>
+                )}
+
+                {canShowInterest && !applied && (
+                  <Button
+                    className="apply-button"
+                    onClick={() => setInterestModalOpen(true)}
+                    disabled={applyMutation.isPending}
+                  >
+                    Tenho interesse
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Button>
+                )}
+
+                {applied && (
+                  <div
+                    className="interest-success"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <Check size={17} aria-hidden="true" />
+                    <span>
+                      Interesse registrado no LIA. O contratante desta
+                      oportunidade já pode ver sua candidatura.
+                    </span>
+                  </div>
+                )}
+
+                {!isExternal && !canShowInterest && !isOwnerRecruiter && (
+                  <Button
+                    variant="outline"
+                    className="apply-button"
+                    render={
+                      <Link
+                        to={`/login?returnTo=${encodeURIComponent(`/opportunities/${opportunity.id}`)}`}
+                      />
+                    }
+                  >
+                    Entrar para me candidatar
+                  </Button>
+                )}
+
+                {user?.role === "WORKER" && (
+                  <Button
+                    variant="outline"
+                    className="apply-button"
+                    disabled={downloadResume.isPending}
+                    onClick={handleTargetedResume}
+                  >
+                    {downloadResume.isPending
+                      ? "Gerando..."
+                      : "Baixar currículo para esta vaga"}
+                  </Button>
+                )}
+
+                <p className="apply-disclaimer">
+                  O interesse registrado no LIA é compartilhado somente com o
+                  contratante desta oportunidade. O contato pelo WhatsApp
+                  depende da autorização do contratante.
+                </p>
+
+                <div className="apply-divider" />
+
+                <span className="apply-meta">
+                  <CalendarDays size={14} aria-hidden="true" />
+                  Publicada em {formatDate(opportunity.createdAt)}
+                </span>
+                <span className="apply-meta">
+                  <MapPin size={14} aria-hidden="true" />
+                  {opportunity.location ?? "Local não informado"} ·{" "}
+                  {opportunity.category ?? "Categoria não informada"}
+                </span>
+                <span className="apply-meta">
+                  <strong>Origem:</strong>{" "}
                   {isExternal
                     ? (opportunity.sourceName ?? "Fonte externa")
                     : "Publicada no LIA"}
-                </Badge>
-                <Badge tone={opportunity.status === "ACTIVE" ? "success" : "neutral"}>
-                  {opportunity.status === "ACTIVE" ? "Ativa" : "Encerrada"}
-                </Badge>
-              </div>
+                </span>
+                <span className="apply-meta">
+                  <strong>Contato:</strong>{" "}
+                  {whatsappHref
+                    ? "Somente com consentimento do contratante"
+                    : "Somente pelo LIA"}
+                </span>
 
-              <h1 className="text-headline-lg-mobile sm:text-headline-lg">
-                {opportunity.title}
-              </h1>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-md text-muted-foreground">
-                <span>Por {opportunity.author.name}</span>
-                {opportunity.location && (
-                  <span className="inline-flex items-center gap-1">
-                    <HugeiconsIcon icon={Location01Icon} aria-hidden="true" className="size-4" />
-                    {opportunity.location}
-                  </span>
+                {isOwnerRecruiter && (
+                  <>
+                    <div className="apply-divider" />
+                    <MyOpportunityActions
+                      opportunity={opportunity}
+                      showApplications={user?.role === "RECRUITER"}
+                    />
+                  </>
                 )}
-                <time dateTime={opportunity.createdAt}>
-                  Publicada em{" "}
-                  {new Intl.DateTimeFormat("pt-BR", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  }).format(new Date(opportunity.createdAt))}
-                </time>
               </div>
 
-              {authorReviews.data && (
-                <p className="mt-3 font-body text-body-md text-muted-foreground">
-                  <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden="true" className="mr-1 inline size-4 text-[#1E7A6E]" />
-                  {authorReviews.data.summary.average.toFixed(1)} (
-                  {authorReviews.data.summary.count}) ·{" "}
-                  <Link
-                    to={`/users/${opportunity.author.id}/reviews`}
-                    className="font-semibold text-primary underline-offset-4 hover:underline"
-                  >
-                    ver avaliações
-                  </Link>
+              <div className="detail-tip">
+                <Sparkles size={16} aria-hidden="true" />
+                <p>
+                  Um perfil atualizado ajuda a mostrar suas experiências e
+                  habilidades.
                 </p>
-              )}
-            </header>
-
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-              <div className="space-y-5">
-                <Card>
-                  <CardHeader>
-                    <CardTitle as="h2">Sobre a oportunidade</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-5">
-                    <p className="whitespace-pre-wrap font-body text-body-lg leading-relaxed text-foreground/85">
-                      {opportunity.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 border-t border-border/60 pt-4">
-                      {(opportunity.tags ?? []).map((tag) => (
-                        <Badge key={tag} tone="neutral">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {opportunity.category && (
-                  <Card size="sm">
-                    <CardContent className="py-4">
-                      <p className="font-label text-label-md font-semibold text-muted-foreground">
-                        Categoria
-                      </p>
-                      <p className="mt-1 font-title text-title-md font-semibold text-foreground">
-                        {opportunity.category}
-                      </p>
-                    </CardContent>
-                  </Card>
-                )}
+                <Link to="/profile">
+                  Completar perfil <ArrowRight size={13} aria-hidden="true" />
+                </Link>
               </div>
-
-              <aside aria-label="Como se candidatar" className="space-y-5">
-                <Card>
-                  <CardHeader>
-                    <CardTitle as="h2">
-                      {isExternal ? "Ver no site de origem" : "Tenho interesse"}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <p className="font-body text-body-md text-muted-foreground">
-                      {isExternal
-                        ? "Esta oportunidade foi publicada em outra fonte. Você será levado ao anúncio original."
-                        : "Registre seu interesse para que o contratante possa ver seus dados."}
-                    </p>
-
-                    {isExternal && (
-                      <Button
-                        render={
-                          <a
-                            href={externalHref ?? undefined}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          />
-                        }
-                        className="w-full"
-                      >
-                        Ver oportunidade original
-                      </Button>
-                    )}
-
-                    {canShowInterest && (
-                      <Button
-                        variant={applied ? "outline" : "success"}
-                        className="w-full"
-                        onClick={() => setInterestModalOpen(true)}
-                        disabled={applied || applyMutation.isPending}
-                      >
-                        {applied
-                          ? "Candidatura enviada"
-                          : "Tenho interesse"}
-                      </Button>
-                    )}
-
-                    {!isExternal && !canShowInterest && !isOwnerRecruiter && (
-                      <Button
-                        render={<Link to={`/login?returnTo=${encodeURIComponent(`/opportunities/${opportunity.id}`)}`} />}
-                        variant="outline"
-                        className="w-full"
-                      >
-                        Entrar para me candidatar
-                      </Button>
-                    )}
-
-                    {user?.role === "WORKER" && (
-                      <Button
-                        variant="outline"
-                        className="w-full"
-                        disabled={downloadResume.isPending}
-                        onClick={handleTargetedResume}
-                      >
-                        {downloadResume.isPending
-                          ? "Gerando..."
-                          : "Baixar currículo para esta vaga"}
-                      </Button>
-                    )}
-
-                    {isOwnerRecruiter && (
-                      <div className="border-t border-border/60 pt-3">
-                        <MyOpportunityActions
-                          opportunity={opportunity}
-                          showApplications={user?.role === "RECRUITER"}
-                        />
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-
-                <Card size="sm">
-                  <CardContent className="space-y-2 py-4 font-body text-body-md text-muted-foreground">
-                    <p>
-                      <strong className="font-label font-semibold text-foreground">
-                        Origem:
-                      </strong>{" "}
-                      {isExternal
-                        ? (opportunity.sourceName ?? "Fonte externa")
-                        : "Publicada no LIA"}
-                    </p>
-                    <p>
-                      <strong className="font-label font-semibold text-foreground">
-                        Contato:
-                      </strong>{" "}
-                      {whatsappHref
-                        ? "Somente com consentimento do contratante"
-                        : "Somente pelo LIA"}
-                    </p>
-                  </CardContent>
-                </Card>
-              </aside>
-            </div>
-          </>
+            </aside>
+          </div>
         )}
       </div>
 
@@ -326,6 +419,6 @@ export function OpportunityDetailPage() {
           onClose={() => setInterestModalOpen(false)}
         />
       )}
-    </div>
+    </>
   );
 }

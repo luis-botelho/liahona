@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { Star } from "lucide-react";
 import { toast } from "sonner";
 
 import { useCreateReviewMutation } from "../hooks/use-reviews";
@@ -50,17 +49,15 @@ export function ReviewForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-2xl border bg-muted/30 p-4"
-      noValidate
-    >
-      <p className="text-sm font-medium">
-        Avaliar experiência com {targetName}
-      </p>
-      <p className="mt-1 text-xs text-muted-foreground">{opportunityTitle}</p>
+    <form onSubmit={handleSubmit} className="screen-panel" noValidate>
+      <div className="panel-heading">
+        <div>
+          <h2>Avaliar experiência com {targetName}</h2>
+          <p>{opportunityTitle}</p>
+        </div>
+      </div>
 
-      <div className="mt-3 flex gap-1" role="group" aria-label="Nota de 1 a 5">
+      <div className="review-stars small-stars" role="group" aria-label="Nota de 1 a 5">
         {[1, 2, 3, 4, 5].map((value) => (
           <button
             key={value}
@@ -68,19 +65,25 @@ export function ReviewForm({
             aria-label={`${value} estrela${value > 1 ? "s" : ""}`}
             aria-pressed={rating === value}
             onClick={() => setRating(value)}
-            className={`text-2xl leading-none transition-colors ${
-              value <= rating
-                ? "text-amber-600 dark:text-amber-400"
-                : "text-muted-foreground/40"
-            }`}
+            style={{
+              border: 0,
+              padding: 0,
+              background: "transparent",
+              color: "inherit",
+              opacity: value <= rating ? 1 : 0.35,
+            }}
           >
-            ★
+            <Star
+              size={16}
+              fill={value <= rating ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
           </button>
         ))}
       </div>
 
-      <div className="mt-3 space-y-2">
-        <Label htmlFor="review-comment">Comentário</Label>
+      <label className="field" htmlFor="review-comment">
+        <span>Comentário</span>
         <textarea
           id="review-comment"
           value={comment}
@@ -93,27 +96,26 @@ export function ReviewForm({
           placeholder="Conte como foi a experiência (mínimo 3 caracteres)"
           aria-invalid={Boolean(commentError)}
           aria-describedby={commentError ? "review-comment-error" : undefined}
-          className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-ring"
         />
-        {commentError && (
-          <p
-            id="review-comment-error"
-            role="alert"
-            className="text-sm text-destructive"
-          >
-            {commentError}
-          </p>
-        )}
-      </div>
+      </label>
+      {commentError && (
+        <p
+          id="review-comment-error"
+          role="alert"
+          style={{ color: "#ba1a1a", fontSize: "9px", marginTop: "6px" }}
+        >
+          {commentError}
+        </p>
+      )}
 
-      <Button
+      <button
+        className="button button-dark button-small"
         type="submit"
-        size="sm"
-        className="mt-3"
         disabled={mutation.isPending}
+        style={{ marginTop: "12px" }}
       >
         {mutation.isPending ? "Enviando..." : "Enviar avaliação"}
-      </Button>
+      </button>
     </form>
   );
 }

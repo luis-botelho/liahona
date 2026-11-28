@@ -1,26 +1,35 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
-  Add01Icon,
-  Briefcase01Icon,
-  Cancel01Icon,
-  Compass01Icon,
-  Home01Icon,
-  Menu01Icon,
-  Notification01Icon,
-  Search01Icon,
-  Shield01Icon,
-  User02Icon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+  Bell,
+  BriefcaseBusiness,
+  Compass,
+  FileText,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Plus,
+  Search,
+  Settings,
+  Shield,
+  UserRound,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { MobileTabBar, type MobileTab } from "@/components/layout/mobile-tab-bar";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
 import { cn } from "@/lib/utils";
+
+interface NavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  end?: boolean;
+}
 
 export function AppLayout() {
   const { user, logout } = useAuth();
@@ -55,50 +64,51 @@ export function AppLayout() {
     return <Navigate to="/login" replace />;
   }
 
-  const navItems =
+  const navItems: NavItem[] =
     user.role === "ADMIN"
       ? [
-          { to: "/dashboard", label: "Início", end: true },
-          { to: "/admin", label: "Governança", end: true },
-          { to: "/profile", label: "Meu perfil", end: true },
+          { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
+          { to: "/admin", label: "Governança", icon: Shield, end: true },
+          { to: "/profile", label: "Meu perfil", icon: UserRound, end: true },
         ]
       : user.role === "RECRUITER"
         ? [
-            { to: "/dashboard", label: "Início", end: true },
-            { to: "/opportunities/new", label: "Publicar oportunidade", end: true },
-            { to: "/search", label: "Buscar profissionais", end: false },
-            { to: "/profile", label: "Meu perfil", end: true },
+            { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
+            { to: "/opportunities/new", label: "Publicar oportunidade", icon: Plus, end: true },
+            { to: "/search", label: "Buscar profissionais", icon: Search },
+            { to: "/profile", label: "Perfil da empresa", icon: Settings, end: true },
           ]
         : [
-            { to: "/dashboard", label: "Início", end: true },
-            { to: "/", label: "Explorar oportunidades", end: true },
-            { to: "/applications", label: "Candidaturas", end: true },
-            { to: "/learning", label: "Aprender", end: true },
-            { to: "/profile", label: "Meu perfil", end: true },
+            { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
+            { to: "/", label: "Explorar oportunidades", icon: Compass, end: true },
+            { to: "/search", label: "Buscar oportunidades", icon: Search },
+            { to: "/applications", label: "Minhas candidaturas", icon: FileText, end: true },
+            { to: "/learning", label: "Aprender", icon: GraduationCap, end: true },
+            { to: "/profile", label: "Meu perfil", icon: UserRound, end: true },
           ];
 
   const tabs: MobileTab[] =
     user.role === "ADMIN"
       ? [
-          { to: "/dashboard", label: "Início", icon: Home01Icon, end: true },
-          { to: "/admin", label: "Governança", icon: Shield01Icon, end: true },
-          { to: "/notifications", label: "Avisos", icon: Notification01Icon, end: true },
-          { to: "/profile", label: "Perfil", icon: User02Icon, end: true },
+          { to: "/dashboard", label: "Início", icon: LayoutDashboard, end: true },
+          { to: "/admin", label: "Governança", icon: Shield, end: true },
+          { to: "/notifications", label: "Avisos", icon: Bell, end: true },
+          { to: "/profile", label: "Perfil", icon: UserRound, end: true },
         ]
       : user.role === "RECRUITER"
         ? [
-            { to: "/dashboard", label: "Início", icon: Home01Icon, end: true },
-            { to: "/opportunities/new", label: "Publicar", icon: Add01Icon, end: true },
-            { to: "/search", label: "Buscar", icon: Search01Icon },
-            { to: "/notifications", label: "Avisos", icon: Notification01Icon, end: true },
-            { to: "/profile", label: "Perfil", icon: User02Icon, end: true },
+            { to: "/dashboard", label: "Início", icon: LayoutDashboard, end: true },
+            { to: "/opportunities/new", label: "Publicar", icon: Plus, end: true },
+            { to: "/search", label: "Buscar", icon: Search },
+            { to: "/notifications", label: "Avisos", icon: Bell, end: true },
+            { to: "/profile", label: "Perfil", icon: UserRound, end: true },
           ]
         : [
-            { to: "/dashboard", label: "Início", icon: Home01Icon, end: true },
-            { to: "/", label: "Explorar", icon: Compass01Icon, end: true },
-            { to: "/applications", label: "Candidaturas", icon: Briefcase01Icon, end: true },
-            { to: "/notifications", label: "Avisos", icon: Notification01Icon, end: true },
-            { to: "/profile", label: "Perfil", icon: User02Icon, end: true },
+            { to: "/dashboard", label: "Início", icon: LayoutDashboard, end: true },
+            { to: "/", label: "Explorar", icon: Compass, end: true },
+            { to: "/applications", label: "Candidaturas", icon: BriefcaseBusiness, end: true },
+            { to: "/notifications", label: "Avisos", icon: Bell, end: true },
+            { to: "/profile", label: "Perfil", icon: UserRound, end: true },
           ];
 
   const unreadLabel =
@@ -106,48 +116,54 @@ export function AppLayout() {
       ? `, ${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"}`
       : "";
   const closeMenu = () => setMenuOpen(false);
+  const initials = user.name
+    .split(" ")
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+  const currentLabel =
+    navItems.find((item) =>
+      item.end
+        ? location.pathname === item.to
+        : location.pathname.startsWith(item.to),
+    )?.label ?? (location.pathname.startsWith("/notifications") ? "Notificações" : "LIA");
 
-  function linkClass(isActive: boolean) {
-    return cn(
-      "inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-label font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-      isActive
-        ? "bg-primary text-primary-foreground"
-        : "text-foreground hover:bg-accent",
-    );
-  }
-
-  const links = (
+  const sidebarLinks = (
     <>
-      {navItems.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          end={item.end}
-          onClick={closeMenu}
-          className={({ isActive }) => linkClass(isActive)}
-        >
-          {item.label}
-        </NavLink>
-      ))}
+      {navItems.map((item) => {
+        const Icon = item.icon;
+        return (
+          <NavLink
+            key={item.label}
+            to={item.to}
+            onClick={closeMenu}
+            className={({ isActive }) =>
+              cn("workspace-nav-link", isActive && "workspace-nav-active")
+            }
+          >
+            <Icon size={16} aria-hidden="true" />
+            {item.label}
+          </NavLink>
+        );
+      })}
       <NavLink
         to="/notifications"
         end
         aria-label={`Notificações${unreadLabel}`}
         onClick={closeMenu}
-        className={({ isActive }) => linkClass(isActive)}
+        className={({ isActive }) =>
+          cn("workspace-nav-link", isActive && "workspace-nav-active")
+        }
       >
+        <Bell size={16} aria-hidden="true" />
         Notificações
-        {unreadCount > 0 && (
-          <span className="ml-1 rounded-full bg-destructive px-1.5 py-0.5 font-label font-bold text-destructive-foreground">
-            {unreadCount}
-          </span>
-        )}
+        {unreadCount > 0 && <span className="nav-badge">{unreadCount}</span>}
       </NavLink>
     </>
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-background pb-16 lg:pb-0">
+    <div className="lia-workspace">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-label focus:text-primary-foreground"
@@ -155,63 +171,87 @@ export function AppLayout() {
         Pular para o conteúdo
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-border/70 bg-background/95">
-        <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <BrandMark
-            to="/dashboard"
-            subtitle="Seu espaço no LIA"
-            onClick={closeMenu}
-          />
+      {menuOpen && (
+        <button
+          type="button"
+          className="sidebar-scrim"
+          aria-label="Fechar menu"
+          onClick={closeMenu}
+        />
+      )}
 
-          <nav
-            aria-label="Navegação principal"
-            className="ml-auto hidden flex-wrap items-center gap-1 lg:flex"
-          >
-            {links}
-            <Button variant="ghost" size="sm" onClick={handleLogout}>
-              Sair
-            </Button>
-          </nav>
+      <aside
+        className={cn("lia-sidebar", menuOpen && "lia-sidebar-open")}
+        aria-label="Navegação do espaço"
+      >
+        <div className="workspace-brand">
+          <BrandMark to="/dashboard" subtitle="Seu espaço no LIA" onClick={closeMenu} />
+        </div>
+        <div className="workspace-label">SEU ESPAÇO</div>
+        <nav className="workspace-nav" aria-label="Navegação principal">
+          {sidebarLinks}
+        </nav>
+        <div className="sidebar-spacer" />
+        <div className="sidebar-help">
+          <span aria-hidden="true">✳</span>
+          <strong>Precisa de uma mão?</strong>
+          <p>Veja como o LIA cuida dos seus dados e das suas oportunidades.</p>
+          <Link to="/privacy" onClick={closeMenu}>
+            Entender a privacidade <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <button type="button" className="button button-outline sidebar-logout" onClick={handleLogout}>
+          <LogOut size={14} aria-hidden="true" /> Sair
+        </button>
+        <div className="sidebar-user">
+          <span className="user-avatar" aria-hidden="true">{initials}</span>
+          <span>
+            <strong>{user.name}</strong>
+            <small>{user.email}</small>
+          </span>
+          <span aria-hidden="true">✳</span>
+        </div>
+      </aside>
 
+      <div className="lia-main-area">
+        <header className="workspace-topbar">
           <button
             type="button"
+            className="workspace-menu-button"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={menuOpen}
-            aria-controls="app-mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 font-label font-semibold text-foreground hover:bg-accent lg:hidden"
           >
-            <HugeiconsIcon
-              icon={menuOpen ? Cancel01Icon : Menu01Icon}
-              aria-hidden="true"
-              className="size-5"
-            />
-            {menuOpen ? "Fechar" : "Menu"}
+            {menuOpen ? <X size={17} /> : <Menu size={17} />}
           </button>
-        </div>
-
-        {menuOpen && (
-          <nav
-            id="app-mobile-menu"
-            aria-label="Navegação principal (mobile)"
-            className="flex flex-col gap-1 border-t border-border/70 bg-card px-4 py-3 lg:hidden"
-          >
-            {links}
-            <Button
-              variant="ghost"
-              className="w-full justify-start"
-              onClick={handleLogout}
+          <div className="breadcrumb" aria-label="Localização atual">
+            <Link to="/dashboard" onClick={closeMenu}>LIA</Link>
+            <span aria-hidden="true">/</span>
+            <span>{currentLabel}</span>
+          </div>
+          <div className="workspace-top-actions">
+            <span className="demo-pill">
+              <span aria-hidden="true" /> Área da comunidade
+            </span>
+            <Link
+              to="/notifications"
+              className="top-notification"
+              aria-label={`Notificações${unreadLabel}`}
             >
-              Sair
-            </Button>
-          </nav>
-        )}
-      </header>
+              <Bell size={17} aria-hidden="true" />
+              {unreadCount > 0 && <span className="nav-badge">{unreadCount}</span>}
+            </Link>
+            <span className="top-user">
+              <span className="user-avatar" aria-hidden="true">{initials}</span>
+            </span>
+          </div>
+        </header>
 
-      <main id="main-content" ref={mainRef} tabIndex={-1} className="flex-1">
-        <Outlet />
-      </main>
+        <main id="main-content" ref={mainRef} tabIndex={-1} className="workspace-content">
+          <Outlet />
+        </main>
+      </div>
 
-      <SiteFooter className="mt-auto" />
       <MobileTabBar tabs={tabs} />
     </div>
   );

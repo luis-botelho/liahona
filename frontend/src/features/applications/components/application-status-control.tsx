@@ -20,6 +20,9 @@ export function ApplicationStatusControl({
 }: ApplicationStatusControlProps) {
   const mutation = useUpdateApplicationStatusMutation();
   const options = RECRUITER_TRANSITIONS[currentStatus];
+  const label = workerName
+    ? `Status da candidatura de ${workerName}`
+    : "Status da candidatura";
 
   async function handleChange(status: ApplicationStatus) {
     try {
@@ -34,24 +37,20 @@ export function ApplicationStatusControl({
 
   if (options.length === 0) {
     return (
-      <span className="text-sm text-muted-foreground">
+      <span className="application-status">
         Status: {APPLICATION_STATUS_LABELS[currentStatus]}
       </span>
     );
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <label className="field">
+      <span className="sr-only">{label}</span>
       <select
-        value={currentStatus}
-        aria-label={
-          workerName
-            ? `Status da candidatura de ${workerName}`
-            : "Status da candidatura"
-        }
+        aria-label={label}
         disabled={mutation.isPending}
         onChange={(event) => handleChange(event.target.value as ApplicationStatus)}
-        className="rounded-xl border border-input bg-input/30 px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
+        value={currentStatus}
       >
         <option value={currentStatus}>
           {APPLICATION_STATUS_LABELS[currentStatus]}
@@ -62,6 +61,9 @@ export function ApplicationStatusControl({
           </option>
         ))}
       </select>
-    </div>
+      <span className="sr-only" role="status" aria-live="polite">
+        {mutation.isPending ? "Atualizando status..." : ""}
+      </span>
+    </label>
   );
 }

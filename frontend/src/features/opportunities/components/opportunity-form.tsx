@@ -1,11 +1,18 @@
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Check,
+  Clock3,
+  FileText,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 
 import { useCreateOpportunityMutation } from "../hooks/use-create-opportunity-mutation";
@@ -20,17 +27,26 @@ interface OpportunityFormProps {
   opportunity?: Opportunity;
 }
 
+interface CompletedState {
+  id: string;
+  title: string;
+  editing: boolean;
+}
+
 export function OpportunityForm({ opportunity }: OpportunityFormProps) {
-  const navigate = useNavigate();
   const { user } = useAuth();
+  const isWorker = user?.role === "WORKER";
   const isEditing = Boolean(opportunity);
   const createMutation = useCreateOpportunityMutation();
   const updateMutation = useUpdateOpportunityMutation(opportunity?.id ?? "");
   const mutation = isEditing ? updateMutation : createMutation;
+  const [confirmed, setConfirmed] = useState(false);
+  const [completed, setCompleted] = useState<CompletedState | null>(null);
 
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<OpportunityFormData>({
     resolver: zodResolver(opportunitySchema),
@@ -43,8 +59,15 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
           tagsText: opportunity.tags.join(", "),
           location: opportunity.location ?? "",
         }
-      : { type: user?.role === "WORKER" ? "SERVICE" : "JOB", category: "", tagsText: "", location: "" },
+      : {
+          type: isWorker ? "SERVICE" : "JOB",
+          category: "",
+          tagsText: "",
+          location: "",
+        },
   });
+
+  const selectedType = watch("type");
 
   function errorProps(field: keyof OpportunityFormData) {
     return {
@@ -53,24 +76,40 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
     };
   }
 
+  function fieldError(field: keyof OpportunityFormData) {
+    return errors[field] ? (
+      <p id={`${field}-error`} role="alert" className="text-destructive">
+        {errors[field]?.message}
+      </p>
+    ) : null;
+  }
+
   async function onSubmit(data: OpportunityFormData) {
     const input = {
       title: data.title,
       description: data.description,
       type: data.type,
       category: data.category,
-      tags: data.tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
+      tags: data.tagsText
+        .split(",")
+        .map((tag) => tag.trim())
+        .filter(Boolean),
       location: data.location || undefined,
     };
 
     try {
-      if (opportunity) {
-        await updateMutation.mutateAsync(input);
-        navigate(`/opportunities/${opportunity.id}`);
-      } else {
-        await createMutation.mutateAsync(input);
+      const saved = opportunity
+        ? await updateMutation.mutateAsync(input)
+        : await createMutation.mutateAsync(input);
+
+      setCompleted({
+        id: saved.id,
+        title: saved.title,
+        editing: Boolean(opportunity),
+      });
+
+      if (!opportunity) {
         toast.success("Oportunidade publicada com sucesso!");
-        navigate("/dashboard");
       }
     } catch {
       toast.error(
@@ -81,119 +120,191 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
     }
   }
 
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-      <div className="space-y-2">
-        <Label htmlFor="title">Título</Label>
-        <Input
-          id="title"
-          placeholder="Ex.: Desenvolvedor React"
-          {...errorProps("title")}
-          {...register("title")}
-        />
-        {errors.title && (
-          <p id="title-error" role="alert" className="text-sm text-destructive">
-            {errors.title.message}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="description">Descrição</Label>
-        <textarea
-          id="description"
-          rows={6}
-          placeholder="Conte os detalhes da oportunidade"
-          className="w-full rounded-2xl border border-input bg-input/30 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          {...errorProps("description")}
-          {...register("description")}
-        />
-        {errors.description && (
-          <p id="description-error" role="alert" className="text-sm text-destructive">
-            {errors.description.message}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="type">Tipo</Label>
-        <select
-          id="type"
-          className="h-9 w-full rounded-4xl border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          {...errorProps("type")}
-          {...register("type")}
-        >
-          <option value="SERVICE">Serviço</option>
-          {user?.role !== "WORKER" && <option value="JOB">Emprego</option>}
-        </select>
-        {errors.type && (
-          <p id="type-error" role="alert" className="text-sm text-destructive">
-            {errors.type.message}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="category">Categoria</Label>
-        <Input
-          id="category"
-          placeholder='Ex.: "Atendimento"'
-          {...errorProps("category")}
-          {...register("category")}
-        />
-        {errors.category && (
-          <p id="category-error" role="alert" className="text-sm text-destructive">
-            {errors.category.message}
-          </p>
-        )}
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="tagsText">Tags / habilidades desejadas</Label>
-        <Input
-          id="tagsText"
-          placeholder='Ex.: "atendimento, caixa, vendas"'
-          aria-invalid={Boolean(errors.tagsText)}
-          aria-describedby={errors.tagsText ? "tagsText-error" : "tagsText-hint"}
-          {...register("tagsText")}
-        />
-        <p id="tagsText-hint" className="text-xs text-muted-foreground">
-          Separe por vírgulas. Ex.: atendimento, caixa, vendas
+  if (completed) {
+    return (
+      <section className="form-success" aria-live="polite">
+        <span className="success-icon">
+          <Check size={22} aria-hidden="true" />
+        </span>
+        <span className="screen-eyebrow">
+          {completed.editing ? "ALTERAÇÕES SALVAS" : "PUBLICAÇÃO CONCLUÍDA"}
+        </span>
+        <h2>
+          {completed.editing
+            ? "Alterações salvas."
+            : "Oportunidade publicada no mural."}
+        </h2>
+        <p>
+          {completed.title} {completed.editing ? "foi atualizada" : "já está disponível"}{" "}
+          para a comunidade. Acompanhe os interessados pelo seu painel.
         </p>
-        {errors.tagsText && (
-          <p id="tagsText-error" role="alert" className="text-sm text-destructive">
-            {errors.tagsText.message}
-          </p>
-        )}
-      </div>
+        <div>
+          <Button variant="outline" render={<Link to="/dashboard" />}>
+            Voltar ao painel
+          </Button>
+          <Button render={<Link to={`/opportunities/${completed.id}`} />}>
+            Ver oportunidade
+            <ArrowRight size={15} aria-hidden="true" />
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
-      <div className="space-y-2">
-        <Label htmlFor="location">Localização (opcional)</Label>
-        <Input
-          id="location"
-          placeholder="Ex.: São Paulo, SP ou Remoto"
-          {...errorProps("location")}
-          {...register("location")}
-        />
-        {errors.location && (
-          <p id="location-error" role="alert" className="text-sm text-destructive">
-            {errors.location.message}
-          </p>
-        )}
-      </div>
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="opportunity-form" noValidate>
+      <section className="screen-panel">
+        <div className="panel-heading">
+          <div>
+            <h2>O que você precisa?</h2>
+            <p>Escolha o tipo de oportunidade que quer apresentar.</p>
+          </div>
+          <span className="panel-step" aria-hidden="true">
+            <BriefcaseBusiness size={14} />
+          </span>
+        </div>
 
-      <div className="flex justify-end gap-3 pt-2">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => navigate(opportunity ? `/opportunities/${opportunity.id}` : "/dashboard")}
-        >
-          Cancelar
-        </Button>
-        <Button type="submit" disabled={mutation.isPending}>
+        <div className="choice-cards" role="radiogroup" aria-label="Tipo de oportunidade">
+          <label
+            className={`choice-card ${selectedType === "JOB" ? "choice-card-selected" : ""}`}
+            aria-disabled={isWorker || undefined}
+          >
+            <input
+              type="radio"
+              value="JOB"
+              disabled={isWorker}
+              {...errorProps("type")}
+              {...register("type")}
+            />
+            <BriefcaseBusiness size={18} aria-hidden="true" />
+            <strong>Vaga de emprego</strong>
+            <small>
+              {isWorker
+                ? "Disponível para empresas cadastradas."
+                : "Oportunidade de trabalho com processo seletivo."}
+            </small>
+          </label>
+          <label
+            className={`choice-card ${selectedType === "SERVICE" ? "choice-card-selected" : ""}`}
+          >
+            <input type="radio" value="SERVICE" {...register("type")} />
+            <Clock3 size={18} aria-hidden="true" />
+            <strong>Serviço pontual</strong>
+            <small>Uma atividade ou trabalho com escopo definido.</small>
+          </label>
+        </div>
+        {fieldError("type")}
+
+        <div className="form-grid">
+          <label className="field field-full">
+            <span>Título da oportunidade</span>
+            <Input
+              placeholder="Ex.: Auxiliar de estoque"
+              {...errorProps("title")}
+              {...register("title")}
+            />
+            {fieldError("title")}
+          </label>
+
+          <label className="field">
+            <span>Categoria</span>
+            <Input
+              placeholder="Ex.: Comércio, Alimentação, Serviços gerais"
+              {...errorProps("category")}
+              {...register("category")}
+            />
+            {fieldError("category")}
+          </label>
+
+          <label className="field">
+            <span>Local de realização</span>
+            <Input
+              placeholder="Bairro, região ou remoto"
+              {...errorProps("location")}
+              {...register("location")}
+            />
+            {fieldError("location")}
+          </label>
+
+          <label className="field field-full">
+            <span>
+              Habilidades desejadas <small>separe por vírgulas</small>
+            </span>
+            <Input
+              placeholder="Ex.: atendimento, organização"
+              {...errorProps("tagsText")}
+              {...register("tagsText")}
+            />
+            {fieldError("tagsText")}
+          </label>
+        </div>
+      </section>
+
+      <section className="screen-panel">
+        <div className="panel-heading">
+          <div>
+            <h2>Descrição e requisitos</h2>
+            <p>Seja específico sobre as atividades e o que é necessário.</p>
+          </div>
+          <span className="panel-step" aria-hidden="true">
+            <FileText size={14} />
+          </span>
+        </div>
+        <label className="field field-full">
+          <span>Sobre a oportunidade</span>
+          <textarea
+            rows={6}
+            placeholder="Conte sobre as atividades, a rotina e o que é importante para esta oportunidade."
+            {...errorProps("description")}
+            {...register("description")}
+          />
+          <small>
+            Não inclua telefone, documentos, informações sensíveis ou critérios
+            discriminatórios.
+          </small>
+          {fieldError("description")}
+        </label>
+      </section>
+
+      <section className="screen-panel">
+        <div className="panel-heading">
+          <div>
+            <h2>Contato e revisão</h2>
+            <p>Confira as informações antes de continuar.</p>
+          </div>
+          <span className="panel-step" aria-hidden="true">
+            <Check size={14} />
+          </span>
+        </div>
+        <label className="consent-check">
+          <input
+            type="checkbox"
+            checked={confirmed}
+            onChange={(event) => setConfirmed(event.target.checked)}
+            required
+          />
+          <span>
+            Confirmo que as informações são corretas e que esta oportunidade
+            respeita a legislação aplicável.
+          </span>
+        </label>
+      </section>
+
+      <div className="form-submit-row">
+        <span>
+          {isEditing
+            ? "As alterações serão aplicadas à publicação existente."
+            : "A publicação ficará visível para a comunidade."}
+        </span>
+        <Button type="submit" disabled={mutation.isPending || !confirmed}>
           {mutation.isPending
-            ? isEditing ? "Salvando..." : "Publicando..."
-            : isEditing ? "Salvar alterações" : "Publicar no mural"}
+            ? isEditing
+              ? "Salvando..."
+              : "Publicando..."
+            : isEditing
+              ? "Salvar alterações"
+              : "Publicar oportunidade"}
+          <ArrowRight size={15} aria-hidden="true" />
         </Button>
       </div>
     </form>

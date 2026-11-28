@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { ArrowRight, MessageCircle, ShieldCheck, Sparkles, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -55,7 +56,7 @@ export function InterestModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
+      className="modal-backdrop"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -66,58 +67,74 @@ export function InterestModal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="w-full max-w-md rounded-lg bg-card p-6 shadow-lg"
+        className="detail-modal"
       >
-        <h2 id={titleId} className="font-headline">
-          Como você quer continuar?
-        </h2>
-        <p id={descriptionId} className="mt-1 font-body text-body-md text-muted-foreground">
+        <span className="modal-mark" aria-hidden="true">
+          <span className="company-mark peach">
+            <Sparkles size={18} />
+          </span>
+        </span>
+        <span className="screen-eyebrow">PRÓXIMO PASSO</span>
+        <h2 id={titleId}>Como você quer continuar?</h2>
+        <p id={descriptionId} className="modal-company">
           {opportunityTitle}
         </p>
 
-        <div className="mt-6 grid gap-3">
+        <div className="modal-rule" />
+
+        <h3>Opções de contato</h3>
+        <p className="modal-description">
+          Escolha falar diretamente com o contratante, quando houver
+          consentimento, ou registrar seu interesse no LIA.
+        </p>
+
+        <div className="modal-tags">
           {whatsappHref ? (
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onWhatsApp}
-              className="min-h-16 rounded-md border border-border p-4 text-left transition-colors hover:bg-accent"
+              className="button button-outline"
             >
-              <strong className="block font-title text-title-md font-semibold text-foreground">
-                Chamar no WhatsApp
-              </strong>
-              <span className="mt-1 block font-body text-body-md text-muted-foreground">
-                Fale diretamente com o contratante. Você não precisa criar uma
-                conta.
-              </span>
+              <MessageCircle size={15} aria-hidden="true" />
+              Chamar no WhatsApp
             </a>
           ) : (
-            <p className="rounded-md border border-border p-4 font-body text-body-md text-muted-foreground">
+            <p className="modal-disclaimer">
               Contato pelo WhatsApp não disponível para esta oportunidade.
             </p>
           )}
 
-          <button
-            type="button"
-            onClick={onLia}
-            className="min-h-16 rounded-md border border-border p-4 text-left transition-colors hover:bg-accent"
-          >
-            <strong className="block font-title text-title-md font-semibold text-foreground">
-              {isAuthenticated ? "Candidatar-se pelo LIA" : "Entrar ou criar conta"}
-            </strong>
-            <span className="mt-1 block font-body text-body-md text-muted-foreground">
-              Use seu perfil profissional, acompanhe sua candidatura e receba
-              oportunidades compatíveis.
-            </span>
-          </button>
-        </div>
-
-        <div className="mt-6 flex justify-end">
-          <Button variant="ghost" size="sm" onClick={onClose}>
-            Fechar
+          <Button className="modal-cta" onClick={onLia}>
+            {isAuthenticated ? "Candidatar-se pelo LIA" : "Entrar ou criar conta"}
+            <ArrowRight size={15} aria-hidden="true" />
           </Button>
         </div>
+
+        <p className="modal-description">
+          {isAuthenticated
+            ? "Use seu perfil profissional, acompanhe sua candidatura e receba oportunidades compatíveis."
+            : "Entre ou crie sua conta para usar seu perfil profissional e acompanhar sua candidatura."}
+        </p>
+
+        <div className="modal-rule" />
+
+        <p className="modal-disclaimer">
+          <ShieldCheck size={13} aria-hidden="true" /> O WhatsApp é exibido
+          somente quando o contratante autorizou esse contato. Os dados de
+          quem se candidata são compartilhados apenas com o contratante desta
+          oportunidade.
+        </p>
+
+        <button
+          type="button"
+          className="modal-close"
+          aria-label="Fechar"
+          onClick={onClose}
+        >
+          <X size={17} aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

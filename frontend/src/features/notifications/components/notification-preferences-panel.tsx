@@ -1,7 +1,6 @@
 import { useState } from "react";
+import { Check } from "lucide-react";
 import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
 
 import {
   useNotificationPreferencesQuery,
@@ -20,19 +19,17 @@ function ToggleRow({
   onChange: (value: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl bg-secondary/40 px-4 py-3">
+    <label className="toggle-setting">
       <span>
-        <span className="block text-sm font-medium">{label}</span>
-        <span className="mt-1 block text-xs text-muted-foreground">
-          {description}
-        </span>
+        <strong>{label}</strong>
+        <small>{description}</small>
       </span>
       <input
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 h-4 w-4 accent-primary"
       />
+      <i aria-hidden="true" />
     </label>
   );
 }
@@ -64,8 +61,38 @@ export function NotificationPreferencesPanel() {
         saved.notifyByWhatsapp !== notifyByWhatsapp),
   );
 
+  if (preferences.isPending) {
+    return (
+      <div className="empty-screen" role="status">
+        Carregando preferências de notificação...
+      </div>
+    );
+  }
+
+  if (preferences.isError) {
+    return (
+      <div className="empty-screen" role="alert">
+        <h3>Não foi possível carregar suas preferências.</h3>
+        <p>Sua conexão oscilou ou o servidor demorou para responder.</p>
+        <button
+          type="button"
+          className="button button-outline"
+          onClick={() => preferences.refetch()}
+        >
+          Tentar novamente
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-3">
+    <section className="screen-panel">
+      <div className="panel-heading">
+        <div>
+          <h2>Preferências de notificação</h2>
+          <p>Escolha como você quer receber os avisos do LIA.</p>
+        </div>
+      </div>
       <ToggleRow
         label="Notificações por e-mail"
         description="Receba atualizações importantes no seu e-mail cadastrado."
@@ -78,13 +105,24 @@ export function NotificationPreferencesPanel() {
         checked={notifyByWhatsapp}
         onChange={setWhatsappOverride}
       />
-      <Button
-        size="sm"
-        disabled={update.isPending || !changed || preferences.isPending}
-        onClick={handleSave}
-      >
-        {update.isPending ? "Salvando..." : "Salvar preferências"}
-      </Button>
-    </div>
+      <div className="profile-save-row">
+        <span aria-live="polite">
+          {update.isPending
+            ? "Salvando preferências..."
+            : changed
+              ? "Você tem alterações não salvas."
+              : "Preferências salvas."}
+        </span>
+        <button
+          type="button"
+          className="button button-dark"
+          disabled={update.isPending || !changed}
+          onClick={handleSave}
+        >
+          {update.isPending ? "Salvando..." : "Salvar preferências"}
+          <Check size={14} aria-hidden="true" />
+        </button>
+      </div>
+    </section>
   );
 }

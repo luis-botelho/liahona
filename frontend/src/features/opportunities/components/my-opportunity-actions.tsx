@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
@@ -48,7 +49,11 @@ export function MyOpportunityActions({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div
+      className="candidate-actions"
+      role="group"
+      aria-label="Ações da sua oportunidade"
+    >
       {showApplications && opportunity.status === "ACTIVE" && (
         <Button
           size="xs"
@@ -58,6 +63,7 @@ export function MyOpportunityActions({
           }
         >
           Interessados
+          <ArrowRight size={13} aria-hidden="true" />
         </Button>
       )}
       <Button

@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { Check, ImagePlus } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -10,9 +11,27 @@ import { useUpdateAvatarMutation } from "../hooks/use-avatar";
 interface AvatarPanelProps {
   avatarUrl?: string | null;
   onUpdated: () => Promise<void>;
+  name?: string;
+  company?: boolean;
 }
 
-export function AvatarPanel({ avatarUrl, onUpdated }: AvatarPanelProps) {
+function getInitials(name?: string) {
+  return (
+    name
+      ?.split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "LIA"
+  );
+}
+
+export function AvatarPanel({
+  avatarUrl,
+  onUpdated,
+  name,
+  company = false,
+}: AvatarPanelProps) {
   const mutation = useUpdateAvatarMutation();
   const [draft, setDraft] = useState<string>();
   const [feedback, setFeedback] = useState<{
@@ -23,8 +42,9 @@ export function AvatarPanel({ avatarUrl, onUpdated }: AvatarPanelProps) {
   const changed = draft !== undefined && draft.trim() !== (avatarUrl ?? "");
   const previewUrl = safeHttpUrl(value);
 
-  async function handleSave(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSave() {
+    if (!changed || mutation.isPending) return;
+
     const normalized = value.trim();
 
     if (normalized && !safeHttpUrl(normalized)) {
@@ -54,62 +74,89 @@ export function AvatarPanel({ avatarUrl, onUpdated }: AvatarPanelProps) {
   }
 
   return (
-    <form
-      onSubmit={handleSave}
-      className="flex flex-wrap items-center gap-4 rounded-2xl border bg-secondary/40 p-4"
-    >
-      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-semibold text-primary">
-        {previewUrl ? (
-          <img
-            src={previewUrl}
-            alt="Prévia da foto de perfil"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          "LIA"
-        )}
+    <div>
+      <div className="profile-identity">
+        <div
+          className={`profile-avatar-large${company ? " avatar-company" : ""}`}
+        >
+          {previewUrl ? (
+            <img
+              src={previewUrl}
+              alt="Prévia da foto de perfil"
+              style={{ width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover" }}
+            />
+          ) : (
+            <span aria-hidden="true">{getInitials(name)}</span>
+          )}
+        </div>
+        <div>
+          <strong>{company ? "Identidade da empresa" : "Sua identidade"}</strong>
+          <span>
+            {company
+              ? "A imagem aparece ao lado das informações do seu negócio."
+              : "Seu nome e sua foto aparecem para contratantes quando você demonstra interesse."}
+          </span>
+        </div>
       </div>
-      <div className="min-w-0 flex-1 space-y-2">
-        <label htmlFor="avatarUrl" className="text-sm font-medium">
-          Foto de perfil
+
+      <div className="field">
+        <label htmlFor="avatarUrl">
+          Foto de perfil <small>opcional</small>
         </label>
-        <div className="flex gap-2">
+        <div className="auth-input">
+          <ImagePlus size={16} aria-hidden="true" />
           <Input
             id="avatarUrl"
             type="url"
             placeholder="https://exemplo.com/minha-foto.jpg"
             value={value}
             aria-invalid={feedback?.type === "error"}
-            aria-describedby="avatarUrl-hint"
+            aria-describedby={feedback ? "avatarUrl-feedback" : "avatarUrl-hint"}
             onChange={(event) => {
               setDraft(event.target.value);
               if (feedback) setFeedback(null);
             }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                void handleSave();
+              }
+            }}
           />
-          <Button
-            type="submit"
-            size="sm"
-            disabled={mutation.isPending || !changed}
-          >
-            {mutation.isPending ? "Salvando..." : "Salvar"}
-          </Button>
         </div>
-        <p id="avatarUrl-hint" className="text-xs text-muted-foreground">
+        <small id="avatarUrl-hint">
           Informe a URL de uma imagem http(s). Deixe em branco para remover.
-        </p>
-        {feedback && (
-          <p
-            role={feedback.type === "success" ? "status" : "alert"}
-            className={
-              feedback.type === "success"
-                ? "text-sm text-emerald-600 dark:text-emerald-400"
-                : "text-sm text-destructive"
-            }
-          >
-            {feedback.message}
-          </p>
-        )}
+        </small>
       </div>
-    </form>
+
+      {feedback && (
+        <div
+          id="avatarUrl-feedback"
+          role={feedback.type === "success" ? "status" : "alert"}
+          aria-live={feedback.type === "success" ? "polite" : "assertive"}
+          className={feedback.type === "success" ? "form-feedback" : "text-sm text-destructive"}
+        >
+          {feedback.type === "success" && <Check size={15} aria-hidden="true" />}
+          {feedback.message}
+        </div>
+      )}
+
+      <div className="form-submit-row">
+        <span>
+          {mutation.isPending
+            ? "Atualizando imagem..."
+            : changed
+              ? "Revise a URL antes de salvar."
+              : "Nenhuma alteração pendente."}
+        </span>
+        <Button
+          type="button"
+          disabled={mutation.isPending || !changed}
+          onClick={() => void handleSave()}
+        >
+          {mutation.isPending ? "Salvando..." : "Salvar foto"}
+        </Button>
+      </div>
+    </div>
   );
 }

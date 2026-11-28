@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 
 import "./index.css";
+import "./styles/site.css";
 
 import { router } from "./app/router";
 import { AppProviders

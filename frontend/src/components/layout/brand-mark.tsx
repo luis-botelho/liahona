@@ -1,10 +1,9 @@
-import { Compass01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { cn } from "@/lib/utils";
 
-/** Marca LIA: uma bússola discreta, sem conotação religiosa. */
+/** Marca LIA: bússola em azul-petróleo, conforme o site novo. */
 export function BrandMark({
   to = "/",
   subtitle,
@@ -20,26 +19,14 @@ export function BrandMark({
     <Link
       to={to}
       onClick={onClick}
-      className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-md px-1 focus-visible:ring-2 focus-visible:ring-ring",
-        className,
-      )}
+      aria-label={subtitle ? `LIA — ${subtitle}` : "LIA, início"}
+      className={cn("brand", className)}
     >
-      <span
-        aria-hidden="true"
-        className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
-      >
-        <HugeiconsIcon icon={Compass01Icon} className="size-5" strokeWidth={2} />
+      <span className="brand-symbol" aria-hidden="true">
+        <Compass size={19} strokeWidth={2.4} />
       </span>
-      <span className="flex flex-col leading-tight">
-        <strong className="font-title text-title-lg font-bold tracking-tight text-primary">
-          LIA
-        </strong>
-        {subtitle && (
-          <span className="hidden font-body text-label-sm text-muted-foreground sm:block">
-            {subtitle}
-          </span>
-        )}
+      <span className="brand-word" aria-hidden="true">
+        lia<span>.</span>
       </span>
     </Link>
   );

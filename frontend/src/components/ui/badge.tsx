@@ -11,12 +11,12 @@ type BadgeTone =
   | "external";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "bg-accent text-foreground ring-border/70",
-  primary: "bg-[#0F4C5C] text-white ring-[#0F4C5C]/20",
-  secondary: "bg-[#FE997A] text-[#772F18] ring-[#97472E]/15",
-  success: "bg-tertiary-container text-on-tertiary-container ring-[#004F46]/20",
-  warning: "bg-warning-container text-[#772F18] ring-[#B45309]/20",
-  external: "bg-accent text-muted-foreground ring-border/70",
+  neutral: "bg-[#f4f3ee] text-[#788482] ring-[#e9e7e1]",
+  primary: "bg-[#003441] text-white ring-[#003441]/15",
+  secondary: "bg-[#f6eee4] text-[#9b6547] ring-[#e8d9c9]",
+  success: "bg-[#e8f1eb] text-[#3f756d] ring-[#d9e8dc]",
+  warning: "bg-[#f6eee4] text-[#a06b40] ring-[#e8d9c9]",
+  external: "bg-[#edf4f0] text-[#174b45] ring-[#d9e8dc]",
 };
 
 /** Badge curto e legível em listas densas: nunca substitui um heading. */

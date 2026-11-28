@@ -20,9 +20,11 @@ last-reviewed: 2026-11-28
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
-- **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
-  Design system “Praça Digital” aplicado, com fontes locais e correções de
-  UX/acessibilidade validadas.
+- **Frontend:** React + Vite + React Query; **17 testes**, lint sem erros e build
+  OK. O redesenho para paridade visual com o `o site novo/` foi concluído na
+  branch `refactor/frontend-visual-parity` e será integrado via PR contra
+  `develop`. Restam apenas 3 avisos preexistentes do React Compiler em
+  `watch()` do React Hook Form.
 - **Última entrega integrada em `develop`:** PR #65 —
   `feat(frontend): redesign praça digital e stack local (#65)`.
 - **State:** PRs #61 a #65 mergeados em `develop`. A linha de base do MVP
@@ -95,21 +97,29 @@ last-reviewed: 2026-11-28
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
 `docs/frontDoFront/README.md`, `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e
-`docs/10-api.md`. Os 27 HTMLs em `docs/frontDoFront/` são referência visual;
-**contrato é o código + API documentada**.
+`docs/10-api.md`. A identidade visual vigente está em
+`docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,
+`components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
+código + API documentada.**
 
-- **Já entregue na #65:** tokens e fontes “Praça Digital”, feed/herói com busca
-  e filtros rápidos, detalhe com “Tenho interesse” e consentimento de WhatsApp,
-  modal “Como você quer continuar?”, telas de auth com casca compartilhada,
-  navegação inferior no mobile, estados 403/404/erro/vazio e copy pt-BR
-  (“contratante”, “Publicar no mural”, “Central de notificações”, “Seus dados
-  (LGPD)”, “Aprender e evoluir”, “Ver mural geral”).
-- **Ajustes visuais que cabem nos contratos atuais (sem backend novo):** copy
-  “Criar conta grátis” no login; títulos “Meu perfil profissional”,
-  “Informações básicas”, “Habilidades e interesses” e “WhatsApp e privacidade”
-  no perfil; ação “Ver interessados” na lista do recrutador; passar os 9
-  mockups desktop por uma revisão responsiva. Imagem de abertura do mural só
-  com origem/licença confirmada.
+- **Base da entrega atual:** a #65 entregou o primeiro redesenho. A branch
+  `refactor/frontend-visual-parity` substitui shells, tokens, classes e copy
+  pelo CSS/copy do `o site novo/`, mantendo rotas, hooks, mutations, guards e
+  estados reais. O CSS portado está em `frontend/src/styles/site.css` e é
+  importado depois de `index.css` em `main.tsx`.
+- **Regras de conversão:** nunca trazer dados de demonstração, contadores
+  (`03`, `65%`, `02/08/36`, `4,8/12`), estados “salvo/interesse registrado” ou
+  textos “demonstrativo” do protótipo. Onde o protótipo mostra número fixo, o
+  frontend usa o valor do React Query; onde ele simula ação, o frontend chama a
+  API real.
+- **Aliases sem contrato novo:** `/recruiter` → `/dashboard`,
+  `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. Rotas reais
+  adicionais (`/reset-password`, `/admin`, `/learning`, `/certificates/:code`,
+  `/opportunities/:id/edit`, `/403`, `*`) permanecem intactas.
+- **Ajustes visuais posteriores:** revisão responsiva final das rotas em
+  1440/1024/768/375 px e confirmação de que nenhum `LoadingState`,
+  `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido. Imagem de
+  abertura do mural só com origem/licença confirmada.
 - **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
   modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
   consultável, autorização/expiração/verificação de vagas externas e aviso de

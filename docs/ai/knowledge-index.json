@@ -1821,6 +1821,12 @@
           "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
         },
         {
+          "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-branch-refactor-frontend-visual-parity",
+          "level": 3,
+          "heading": "Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`",
+          "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
+        },
+        {
           "id": "docs-12-changelog#added",
           "level": 3,
           "heading": "Added",
@@ -7044,7 +7050,7 @@
           "id": "docs-frontdofront-readme#como-usar",
           "level": 2,
           "heading": "Como usar",
-          "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+          "excerpt": "- Em conflito de **contrato**, prevalecem `docs/STATUS.md`, o código em"
         },
         {
           "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
@@ -7056,7 +7062,7 @@
           "id": "docs-frontdofront-readme#aderencia-e-pendencias-para-a-proxima-ia",
           "level": 2,
           "heading": "Aderência e pendências (para a próxima IA)",
-          "excerpt": "A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos"
+          "excerpt": "A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento"
         },
         {
           "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
@@ -7330,7 +7336,7 @@
           "id": "docs-frontend-brief#6-direcao-visual-vigente",
           "level": 2,
           "heading": "6. Direção visual vigente",
-          "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade agora é"
+          "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade vigente"
         },
         {
           "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
@@ -9951,6 +9957,14 @@
       "heading": "Reformulação do front e stack local (28/11) — PR #65",
       "level": 3,
       "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
+    },
+    {
+      "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-branch-refactor-frontend-visual-parity",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`",
+      "level": 3,
+      "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
     },
     {
       "id": "docs-12-changelog#added",
@@ -14326,7 +14340,7 @@
       "path": "docs/frontDoFront/README.md",
       "heading": "Como usar",
       "level": 2,
-      "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+      "excerpt": "- Em conflito de **contrato**, prevalecem `docs/STATUS.md`, o código em"
     },
     {
       "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
@@ -14342,7 +14356,7 @@
       "path": "docs/frontDoFront/README.md",
       "heading": "Aderência e pendências (para a próxima IA)",
       "level": 2,
-      "excerpt": "A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos"
+      "excerpt": "A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento"
     },
     {
       "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
@@ -14622,7 +14636,7 @@
       "path": "docs/frontend-brief.md",
       "heading": "6. Direção visual vigente",
       "level": 2,
-      "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade agora é"
+      "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade vigente"
     },
     {
       "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
@@ -15331,7 +15345,7 @@
   ],
   "stats": {
     "documents": 137,
-    "sections": 895,
+    "sections": 896,
     "implemented": 10,
     "planned": 0
   }

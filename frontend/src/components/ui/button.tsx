@@ -4,49 +4,31 @@ import { isValidElement } from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Botões do site novo: 48px, raio 9px e hover com leve elevação. */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding font-label font-semibold whitespace-nowrap transition-colors duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          "min-h-11 bg-primary px-5 py-2.5 text-primary-foreground hover:bg-[#0F4C5C]",
-
-        success:
-          "min-h-11 bg-success px-5 py-2.5 text-success-foreground hover:bg-[#175F56]",
-
-        secondary:
-          "min-h-11 bg-secondary px-5 py-2.5 text-secondary-foreground hover:bg-[#7F3B26]",
-
-        outline:
-          "min-h-11 border-border bg-card px-5 py-2.5 text-foreground hover:bg-accent",
-
-        ghost:
-          "min-h-11 px-4 py-2.5 text-foreground hover:bg-accent",
-
-        destructive:
-          "min-h-11 bg-destructive px-5 py-2.5 text-destructive-foreground hover:bg-destructive/90",
-
-        link:
-          "min-h-11 px-2 text-primary underline-offset-4 hover:underline",
+        default: "button-dark",
+        success: "bg-[#1e7a6e] px-5 text-white hover:bg-[#175f56]",
+        secondary: "bg-[#97472e] px-5 text-white hover:bg-[#7f3b26]",
+        outline: "button-outline",
+        ghost: "min-h-10 px-3 text-[#294349] hover:bg-[#f5f1ea]",
+        destructive: "bg-[#ba1a1a] px-5 text-white hover:bg-[#9d1616]",
+        link: "min-h-10 px-1 text-[#34636a] underline-offset-4 hover:underline",
       },
-
       size: {
         default: "",
-
-        xs: "min-h-11 gap-1 px-3 py-2 text-label-md",
-
-        sm: "min-h-11 px-4 py-2 text-label-md",
-
-        lg: "min-h-12 px-6 py-3 text-label-lg",
-
-        icon: "size-11 p-0",
-        "icon-xs": "size-11 p-0",
-        "icon-sm": "size-11 p-0",
-        "icon-lg": "size-12 p-0",
+        xs: "button-small",
+        sm: "button-small",
+        lg: "min-h-[54px] px-6 text-[14px]",
+        icon: "size-10 p-0",
+        "icon-xs": "size-8 p-0",
+        "icon-sm": "size-9 p-0",
+        "icon-lg": "size-11 p-0",
       },
     },
-
     defaultVariants: {
       variant: "default",
       size: "default",
@@ -75,13 +57,7 @@ function Button({
       data-slot="button"
       nativeButton={nativeButton}
       render={render}
-      className={cn(
-        buttonVariants({
-          variant,
-          size,
-          className,
-        }),
-      )}
+      className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
   );

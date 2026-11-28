@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  ArrowLeft,
+  Bell,
+  BriefcaseBusiness,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  Star,
+  type LucideIcon,
+} from "lucide-react";
 import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { ErrorState, LoadingState } from "@/components/ui/query-state";
 
 import {
   useDeleteNotificationMutation,
@@ -12,6 +19,14 @@ import {
   useMarkNotificationReadMutation,
   useNotificationsQuery,
 } from "../hooks/use-notifications";
+import type { NotificationType } from "../types/notification";
+
+const NOTIFICATION_ICONS: Record<NotificationType, LucideIcon> = {
+  REVIEW_RECEIVED: Star,
+  APPLICATION_STATUS: BriefcaseBusiness,
+  NEW_OPPORTUNITY: Sparkles,
+  SYSTEM: Bell,
+};
 
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat("pt-BR", {
@@ -37,141 +52,170 @@ export function NotificationsPage() {
 
   const meta = notifications.data?.meta;
   const unreadCount = meta?.unread ?? 0;
+  const items = notifications.data?.data ?? [];
 
   return (
-    <div className="page-shell">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1>Central de notificações</h1>
-            <p className="font-body text-body-md text-muted-foreground">
-              {unreadCount === 1
-                ? "1 não lida"
-                : `${unreadCount} não lidas`}
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            disabled={markAll.isPending || unreadCount === 0}
-            onClick={() =>
-              runAction(
-                () => markAll.mutateAsync(),
-                "Não foi possível marcar todas como lidas.",
-              )
-            }
-          >
-            Marcar todas como lidas
-          </Button>
-        </div>
-
-        {notifications.isPending && (
-          <LoadingState>Carregando notificações...</LoadingState>
-        )}
-
-        {notifications.isError && (
-          <ErrorState onRetry={() => notifications.refetch()}>
-            Não foi possível carregar as notificações.
-          </ErrorState>
-        )}
-
-        {notifications.isSuccess && notifications.data.data.length === 0 && (
-          <p className="rounded-2xl border p-8 text-center text-sm text-muted-foreground">
-            Você ainda não tem notificações.
+    <>
+      <div className="screen-heading">
+        <div>
+          <span className="screen-eyebrow">CENTRAL DE AVISOS</span>
+          <h1>Notificações</h1>
+          <p aria-live="polite">
+            {unreadCount === 1
+              ? "1 não lida"
+              : `${unreadCount} não lidas`}
           </p>
-        )}
-
-        <div className="space-y-3">
-          {notifications.data?.data.map((notification) => (
-            <Card
-              key={notification.id}
-              className={notification.readAt ? "" : "border-primary/40"}
-            >
-              <CardContent className="flex flex-wrap items-start justify-between gap-3 pt-6">
-                <div>
-                  <p className="font-medium">{notification.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {notification.body}
-                  </p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {formatDate(notification.createdAt)}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {!notification.readAt && (
-                    <Button
-                      size="xs"
-                      variant="outline"
-                      disabled={markRead.isPending}
-                      onClick={() =>
-                        runAction(
-                          () => markRead.mutateAsync(notification.id),
-                          "Não foi possível marcar como lida.",
-                        )
-                      }
-                    >
-                      Marcar como lida
-                    </Button>
-                  )}
-                  <Button
-                    size="xs"
-                    variant="ghost"
-                    disabled={remove.isPending}
-                    onClick={() => {
-                      if (
-                        !window.confirm(
-                          `Excluir a notificação "${notification.title}"?`,
-                        )
-                      ) {
-                        return;
-                      }
-
-                      void runAction(
-                        () => remove.mutateAsync(notification.id),
-                        "Não foi possível excluir a notificação.",
-                      );
-                    }}
-                  >
-                    Excluir
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
         </div>
-
-        {meta && meta.totalPages > 1 && (
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page <= 1}
-              onClick={() => setPage((current) => current - 1)}
-            >
-              Anterior
-            </Button>
-            <span className="text-sm text-muted-foreground">
-              {page} / {meta.totalPages}
-            </span>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={page >= meta.totalPages}
-              onClick={() => setPage((current) => current + 1)}
-            >
-              Próxima
-            </Button>
-          </div>
-        )}
-
-        <div className="mt-8">
-          <Link
-            to="/profile"
-            className="text-sm text-primary underline-offset-4 hover:underline"
-          >
-            ← Voltar para o perfil
-          </Link>
-        </div>
+        <button
+          type="button"
+          className="button button-outline"
+          disabled={markAll.isPending || unreadCount === 0}
+          onClick={() =>
+            runAction(
+              () => markAll.mutateAsync(),
+              "Não foi possível marcar todas como lidas.",
+            )
+          }
+        >
+          Marcar todas como lidas <Check size={14} aria-hidden="true" />
+        </button>
       </div>
-    </div>
+
+      {notifications.isPending && (
+        <div className="empty-screen" role="status">
+          <Bell size={21} aria-hidden="true" />
+          <h3>Carregando notificações...</h3>
+          <p>Buscando seus avisos mais recentes.</p>
+        </div>
+      )}
+
+      {notifications.isError && (
+        <div className="empty-screen" role="alert">
+          <Bell size={21} aria-hidden="true" />
+          <h3>Não foi possível carregar as notificações.</h3>
+          <p>Sua conexão oscilou ou o servidor demorou para responder.</p>
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={() => notifications.refetch()}
+          >
+            Tentar novamente
+          </button>
+        </div>
+      )}
+
+      {notifications.isSuccess && items.length === 0 && (
+        <div className="empty-screen">
+          <Bell size={21} aria-hidden="true" />
+          <h3>Você ainda não tem notificações.</h3>
+          <p>Novidades sobre suas candidaturas aparecem aqui.</p>
+        </div>
+      )}
+
+      {items.length > 0 && (
+        <div className="notification-list">
+          {items.map((notification) => {
+            const Icon = NOTIFICATION_ICONS[notification.type];
+            const isUnread = !notification.readAt;
+
+            return (
+              <article
+                className={`notification-card ${isUnread ? "notification-unread" : ""}`}
+                key={notification.id}
+              >
+                <span className="notification-icon" aria-hidden="true">
+                  <Icon size={17} />
+                </span>
+                <div>
+                  <strong>{notification.title}</strong>
+                  <p>{notification.body}</p>
+                  <small>{formatDate(notification.createdAt)}</small>
+                  <div className="mini-card-meta">
+                    {isUnread && (
+                      <button
+                        type="button"
+                        className="text-action"
+                        disabled={markRead.isPending}
+                        onClick={() =>
+                          runAction(
+                            () => markRead.mutateAsync(notification.id),
+                            "Não foi possível marcar como lida.",
+                          )
+                        }
+                      >
+                        Marcar como lida <Check size={13} aria-hidden="true" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="text-action"
+                      style={{ color: "var(--terra)" }}
+                      disabled={remove.isPending}
+                      onClick={() => {
+                        if (
+                          !window.confirm(
+                            `Excluir a notificação "${notification.title}"?`,
+                          )
+                        ) {
+                          return;
+                        }
+
+                        void runAction(
+                          () => remove.mutateAsync(notification.id),
+                          "Não foi possível excluir a notificação.",
+                        );
+                      }}
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+                {isUnread && <span className="notification-dot" aria-label="Não lida" role="img" />}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {meta && meta.totalPages > 1 && (
+        <div
+          className="mini-card-meta"
+          role="group"
+          aria-label="Paginação de notificações"
+        >
+          <button
+            type="button"
+            className="button button-outline button-small"
+            disabled={page <= 1}
+            onClick={() => setPage((current) => current - 1)}
+          >
+            <ChevronLeft size={14} aria-hidden="true" /> Anterior
+          </button>
+          <span className="results-count" aria-live="polite">
+            {page} / {meta.totalPages}
+          </span>
+          <button
+            type="button"
+            className="button button-outline button-small"
+            disabled={page >= meta.totalPages}
+            onClick={() => setPage((current) => current + 1)}
+          >
+            Próxima <ChevronRight size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      <div className="inline-information">
+        <span aria-hidden="true">
+          <Bell size={15} />
+        </span>
+        <p>
+          Ajuste seus avisos no perfil.{" "}
+          <Link className="section-link" to="/profile">
+            <ArrowLeft size={13} aria-hidden="true" /> Voltar para o perfil
+          </Link>
+        </p>
+      </div>
+    </>
   );
 }

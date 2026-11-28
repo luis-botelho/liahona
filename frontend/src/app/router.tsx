@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import { AppLayout } from "@/components/layout/app-layout";
 import { PublicLayout } from "@/components/layout/public-layout";
@@ -51,6 +51,18 @@ export const router = createBrowserRouter([
       {
         path: "/403",
         element: <ForbiddenPage />,
+      },
+      {
+        path: "/recruiter",
+        element: <Navigate to="/dashboard" replace />,
+      },
+      {
+        path: "/recruiter/profile",
+        element: <Navigate to="/profile" replace />,
+      },
+      {
+        path: "/privacy",
+        element: <Navigate to="/profile" replace />,
       },
     ],
   },

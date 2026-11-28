@@ -2,15 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Fontes locais do design system "Praça Digital" — nada é buscado na rede. */
-@import "@fontsource/instrument-sans/latin-400.css";
-@import "@fontsource/instrument-sans/latin-500.css";
-@import "@fontsource/instrument-sans/latin-600.css";
-@import "@fontsource/instrument-sans/latin-700.css";
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
-@import "@fontsource/spline-sans-mono/latin-500.css";
-
+/*
+ * Tokens shadcn compatíveis; os VALORES visuais vigentes vêm de
+ * `styles/site.css`, portados de docs/frontDoFront/o site novo.
+ * Esta folha mantém apenas o contrato de nomes consumido pelos componentes.
+ */
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -141,14 +137,14 @@
 }
 
 @theme inline {
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-headline: "Instrument Serif", Georgia, serif;
-  --font-title: "Instrument Sans", system-ui, sans-serif;
-  --font-heading: "Instrument Sans", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, sans-serif;
-  --font-label: "Instrument Sans", system-ui, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-headline: Arial, Helvetica, sans-serif;
+  --font-title: Arial, Helvetica, sans-serif;
+  --font-heading: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-label: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
 
   --text-display-lg: 2.75rem;
   --text-display-lg--line-height: 3rem;

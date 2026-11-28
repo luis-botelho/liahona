@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Download, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useWorkerProfileQuery } from "@/features/profiles/hooks/use-worker-profile";
@@ -15,23 +15,27 @@ import {
 
 function ConsentRow({
   label,
+  hint,
   enabled,
 }: {
   label: string;
+  hint: string;
   enabled: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl bg-secondary/40 px-4 py-3">
-      <span className="text-sm text-foreground/80">{label}</span>
-      <span
-        className={
-          enabled
-            ? "text-sm font-medium text-emerald-600 dark:text-emerald-400"
-            : "text-sm font-medium text-muted-foreground"
-        }
-      >
-        {enabled ? "Ativo" : "Desativado"}
+    <div className="toggle-setting">
+      <span>
+        <strong>{label}</strong>
+        <small>{hint}</small>
       </span>
+      <input
+        type="checkbox"
+        checked={enabled}
+        readOnly
+        disabled
+        aria-label={`${label}: ${enabled ? "ativo" : "desativado"}`}
+      />
+      <i aria-hidden="true" />
     </div>
   );
 }
@@ -81,107 +85,106 @@ export function PrivacyPanel() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle as="h2">Seus dados (LGPD)</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Você controla os seus dados. Consulte, exporte ou apague tudo de
-          forma direta — sem pedir para terceiros.
+    <section className="screen-panel" id="privacy-lgpd">
+      <div className="panel-heading">
+        <div>
+          <h2>Seus dados (LGPD)</h2>
+          <p>Você controla os seus dados, sem pedir para terceiros.</p>
+        </div>
+        <span className="privacy-icon"><ShieldCheck size={17} aria-hidden="true" /></span>
+      </div>
+
+      <div className="inline-information">
+        <span><ShieldCheck size={15} aria-hidden="true" /></span>
+        <p>
+          Consulte, exporte ou apague tudo de forma direta. Suas permissões
+          podem ser alteradas a qualquer momento no seu perfil.
         </p>
+      </div>
 
-        {isWorker && consents && (
-          <div className="space-y-2">
-            <p className="text-sm font-medium">Consentimentos</p>
-            <ConsentRow
-              label="Receber o Radar de oportunidades por WhatsApp"
-              enabled={Boolean(consents.whatsappOptIn)}
-            />
-            <ConsentRow
-              label="Permitir que recrutadores encontrem meu perfil"
-              enabled={Boolean(consents.discoverableByRecruiters)}
-            />
-            <p className="text-xs text-muted-foreground">
-              Você pode alterar esses consentimentos a qualquer momento nas
-              permissões do seu perfil.
-            </p>
-          </div>
-        )}
+      {isWorker && consents && (
+        <div style={{ marginTop: 13 }}>
+          <h3 style={{ margin: "0 0 6px", color: "#365652", fontSize: 12 }}>Consentimentos</h3>
+          <ConsentRow
+            label="Receber o Radar de oportunidades por WhatsApp"
+            hint="Depende da sua autorização no perfil e da preferência de avisos."
+            enabled={Boolean(consents.whatsappOptIn)}
+          />
+          <ConsentRow
+            label="Permitir que recrutadores encontrem meu perfil"
+            hint="Seus dados só aparecem conforme a sua escolha."
+            enabled={Boolean(consents.discoverableByRecruiters)}
+          />
+        </div>
+      )}
 
-        <div className="space-y-4">
-          <p className="text-sm font-medium">Consulta e portabilidade</p>
-          <p className="text-sm text-muted-foreground">
-            Baixe uma cópia em JSON com o seu perfil, suas candidaturas e, se
-            houver, seus cursos e certificados.
-          </p>
-          <Button
-            variant="outline"
-            disabled={exportData.isPending}
-            onClick={handleExport}
-          >
+      <div style={{ marginTop: 13 }}>
+        <h3 style={{ margin: "0 0 6px", color: "#365652", fontSize: 12 }}>
+          Consulta e portabilidade
+        </h3>
+        <p style={{ margin: "0 0 10px", color: "#7e8a83", fontSize: 8, lineHeight: 1.65 }}>
+          Baixe uma cópia em JSON com o seu perfil, suas candidaturas e, se
+          houver, seus cursos e certificados.
+        </p>
+        <div className="form-submit-row">
+          <span aria-live="polite">
+            {exportData.isPending ? "Preparando download..." : "Download em JSON."}
+          </span>
+          <Button variant="outline" disabled={exportData.isPending} onClick={handleExport}>
+            <Download size={14} aria-hidden="true" />
             {exportData.isPending ? "Preparando..." : "Exportar meus dados"}
           </Button>
         </div>
+      </div>
 
-        <div className="space-y-4 rounded-2xl border border-destructive/20 p-5">
-          <div>
-            <p className="text-sm font-medium text-destructive">
-              Excluir minha conta
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Remove definitivamente sua conta, perfil, candidaturas e, se você
-              for recrutador, as oportunidades publicadas. Fora do sistema,
-              eliminamos o que pudermos dos seus registros segundo a LGPD.
-            </p>
-          </div>
+      <div style={{ marginTop: 13 }}>
+        <h3 style={{ margin: "0 0 6px", color: "#ba1a1a", fontSize: 12 }}>
+          Excluir minha conta
+        </h3>
+        <p style={{ margin: "0 0 10px", color: "#7e8a83", fontSize: 8, lineHeight: 1.65 }}>
+          Remove definitivamente sua conta, perfil, candidaturas e, se você for
+          recrutador, as oportunidades publicadas. Fora do sistema, eliminamos
+          o que pudermos dos seus registros segundo a LGPD.
+        </p>
 
-          {!confirmOpen ? (
-            <Button
-              variant="outline"
-              onClick={() => setConfirmOpen(true)}
-            >
-              Solicitar exclusão da conta
-            </Button>
-          ) : (
-            <div className="space-y-3">
-              <label htmlFor="deleteConfirm" className="text-sm font-medium">
-                Confirme digitando EXCLUIR
-              </label>
-              <Input
-                id="deleteConfirm"
-                value={confirmText}
-                aria-invalid={Boolean(confirmError)}
-                aria-describedby={
-                  confirmError ? "deleteConfirm-error" : "deleteConfirm-hint"
-                }
-                onChange={(event) => {
-                  setConfirmText(event.target.value);
-                  if (confirmError) setConfirmError(null);
-                }}
-                placeholder="Digite EXCLUIR para confirmar"
-              />
-              <p id="deleteConfirm-hint" className="text-xs text-muted-foreground">
-                Esta ação é permanente e não pode ser desfeita.
+        {!confirmOpen ? (
+          <Button variant="outline" onClick={() => setConfirmOpen(true)}>
+            <Trash2 size={14} aria-hidden="true" />
+            Solicitar exclusão da conta
+          </Button>
+        ) : (
+          <div className="field">
+            <label htmlFor="deleteConfirm">Confirme digitando EXCLUIR</label>
+            <Input
+              id="deleteConfirm"
+              value={confirmText}
+              aria-invalid={Boolean(confirmError)}
+              aria-describedby={
+                confirmError ? "deleteConfirm-error" : "deleteConfirm-hint"
+              }
+              onChange={(event) => {
+                setConfirmText(event.target.value);
+                if (confirmError) setConfirmError(null);
+              }}
+              placeholder="Digite EXCLUIR para confirmar"
+            />
+            <small id="deleteConfirm-hint">Esta ação é permanente e não pode ser desfeita.</small>
+            {confirmError && (
+              <p id="deleteConfirm-error" role="alert" className="text-sm text-destructive">
+                {confirmError}
               </p>
-              {confirmError && (
-                <p
-                  id="deleteConfirm-error"
-                  role="alert"
-                  className="text-sm text-destructive"
-                >
-                  {confirmError}
-                </p>
-              )}
-              <div className="flex flex-wrap gap-3">
+            )}
+            <div className="form-submit-row">
+              <span aria-live="polite">
+                {deleteAccount.isPending ? "Excluindo seus dados..." : "Confirme para continuar."}
+              </span>
+              <div style={{ display: "flex", gap: 9 }}>
                 <Button
                   variant="destructive"
                   disabled={deleteAccount.isPending}
                   onClick={handleDelete}
                 >
-                  {deleteAccount.isPending
-                    ? "Excluindo..."
-                    : "Excluir definitivamente"}
+                  {deleteAccount.isPending ? "Excluindo..." : "Excluir definitivamente"}
                 </Button>
                 <Button
                   variant="ghost"
@@ -195,9 +198,9 @@ export function PrivacyPanel() {
                 </Button>
               </div>
             </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
