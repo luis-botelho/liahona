@@ -170,7 +170,7 @@ Sempre que aplicável.
 - **Changed:** README, runbook, guias, ADR-025, CI e documentação de arquitetura/API atualizados para a nova porta padrão; `PORT`/`VITE_API_URL` seguem configuráveis se `3344` estiver ocupada.
 - **Security:** nenhum token, segredo ou valor de `.env.local` foi versionado; contratos de API, papéis, ADR-019 e auth permanecem intactos.
 
-### Dinâmica híbrida de busca e publicação (28/11)
+### Dinâmica híbrida de busca e publicação (28/11) — PR #71
 
 - **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e riscos.
 - **Changed:** `docs/README.md`, `docs/STATUS.md`, `docs/frontDoFront/README.md` e o índice RAG passam a apontar a especificação como guia vigente; o material original de frontDoFront continua como referência visual, não contrato.

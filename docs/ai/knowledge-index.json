@@ -1839,9 +1839,9 @@
           "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
         },
         {
-          "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11",
+          "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11-pr-71",
           "level": 3,
-          "heading": "Dinâmica híbrida de busca e publicação (28/11)",
+          "heading": "Dinâmica híbrida de busca e publicação (28/11) — PR #71",
           "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
         },
         {
@@ -10323,10 +10323,10 @@
       "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
     },
     {
-      "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11",
+      "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11-pr-71",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
-      "heading": "Dinâmica híbrida de busca e publicação (28/11)",
+      "heading": "Dinâmica híbrida de busca e publicação (28/11) — PR #71",
       "level": 3,
       "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
     },
