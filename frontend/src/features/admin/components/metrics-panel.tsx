@@ -6,12 +6,10 @@ import type { MonthlyPoint } from "../types/metrics";
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <Card>
-      <CardContent className="pt-6">
-        <p className="text-2xl font-semibold">{value}</p>
-        <p className="text-xs text-muted-foreground">{label}</p>
-      </CardContent>
-    </Card>
+    <div className="side-stat-card">
+      <p className="stat-number">{value}</p>
+      <p>{label}</p>
+    </div>
   );
 }
 

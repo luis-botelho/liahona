@@ -1,12 +1,23 @@
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
-import { Briefcase01Icon, Search01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+    ArrowRight,
+    BriefcaseBusiness,
+    Check,
+    Eye,
+    EyeOff,
+    LockKeyhole,
+    Mail,
+    Search,
+    UserRound,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { getApiErrorMessage } from "@/lib/api-error";
+import { buildReturnToHref } from "@/lib/return-to";
 
 import {
   registerSchema,
@@ -21,9 +32,15 @@ interface RegisterFormProps {
 }
 
 export function RegisterForm({ returnTo }: RegisterFormProps) {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [confirmation, setConfirmation] = useState<string | null>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
+    watch,
     reset,
     formState: { errors },
   } = useForm<RegisterSchema>({
@@ -31,12 +48,16 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
     defaultValues: { role: "WORKER" },
   });
 
+  const selectedRole = watch("role");
   const mutation = useRegisterMutation(() => reset());
   const loginMutation = useLoginMutation();
   const { login } = useAuth();
   const navigate = useNavigate();
 
   async function onSubmit(data: RegisterSchema) {
+    setConfirmation(null);
+    setApiError(null);
+
     try {
       await mutation.mutateAsync({
         name: data.name,
@@ -53,155 +74,201 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
       });
 
       login(session);
+      setConfirmation("Conta criada. Entrando no LIA...");
       navigate(returnTo ?? "/dashboard", { replace: true });
-    } catch {
+    } catch (error) {
+      const message = getApiErrorMessage(error, "Não foi possível criar sua conta.");
+      setApiError(message);
       // O hook de registro já exibe a mensagem de erro da API.
     }
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div>
-        <Label htmlFor="name">Nome</Label>
-
-        <Input
-          id="name"
-          autoComplete="name"
-          placeholder="Seu nome"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "name-error" : undefined}
-          {...register("name")}
-        />
-
-        {errors.name && (
-          <p id="name-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
-            {errors.name.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <Label htmlFor="email">E-mail</Label>
-
-        <Input
-          id="email"
-          type="email"
-          autoComplete="email"
-          placeholder="voce@email.com"
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "email-error" : undefined}
-          {...register("email")}
-        />
-
-        {errors.email && (
-          <p id="email-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
-            {errors.email.message}
-          </p>
-        )}
-      </div>
-
-      <fieldset>
-        <legend className="mb-2 font-label text-label-lg font-semibold text-foreground">
-          O que você quer fazer no LIA?
-        </legend>
-        <div className="grid gap-3">
-          <label className="flex min-h-16 cursor-pointer gap-3 rounded-md border border-border p-4 text-left transition-colors has-checked:border-primary has-checked:bg-accent">
-            <input
-              type="radio"
-              value="WORKER"
-              className="mt-1 size-5 accent-[#003441]"
-              aria-invalid={Boolean(errors.role)}
-              aria-describedby={errors.role ? "role-error" : undefined}
-              {...register("role")}
-            />
-            <span>
-              <strong className="flex items-center gap-2 font-title text-title-md font-semibold text-foreground">
-                <HugeiconsIcon icon={Search01Icon} aria-hidden="true" className="size-5 text-[#97472E]" />
-                Encontrar trabalho e oportunidades
-              </strong>
-              <span className="mt-1 block font-body text-body-md text-muted-foreground">
-                Quero encontrar vagas, bicos e oportunidades na região.
-              </span>
-            </span>
-          </label>
-          <label className="flex min-h-16 cursor-pointer gap-3 rounded-md border border-border p-4 text-left transition-colors has-checked:border-primary has-checked:bg-accent">
-            <input
-              type="radio"
-              value="RECRUITER"
-              className="mt-1 size-5 accent-[#003441]"
-              aria-invalid={Boolean(errors.role)}
-              aria-describedby={errors.role ? "role-error" : undefined}
-              {...register("role")}
-            />
-            <span>
-              <strong className="flex items-center gap-2 font-title text-title-md font-semibold text-foreground">
-                <HugeiconsIcon icon={Briefcase01Icon} aria-hidden="true" className="size-5 text-[#97472E]" />
-                Contratar pessoas
-              </strong>
-              <span className="mt-1 block font-body text-body-md text-muted-foreground">
-                Quero publicar oportunidades e encontrar pessoas para trabalhar.
-              </span>
-            </span>
-          </label>
+    <>
+      {confirmation && (
+        <div className="form-feedback" role="status" aria-live="polite">
+          <Check size={15} aria-hidden="true" />
+          {confirmation}
         </div>
-        {errors.role && (
-          <p id="role-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
-            {errors.role.message}
+      )}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="auth-form" noValidate>
+        {apiError && (
+          <p role="alert" aria-live="assertive" className="text-sm text-destructive">
+            {apiError}
           </p>
         )}
-      </fieldset>
 
-      <div>
-        <Label htmlFor="password">Senha</Label>
+        <label className="field" htmlFor="name">
+          <span>Seu nome</span>
+          <div className="auth-input">
+            <UserRound size={16} aria-hidden="true" />
+            <Input
+              id="name"
+              autoComplete="name"
+              placeholder="Como podemos chamar você?"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "name-error" : undefined}
+              {...register("name")}
+            />
+          </div>
+          {errors.name && (
+            <p id="name-error" role="alert" className="text-sm text-destructive">
+              {errors.name.message}
+            </p>
+          )}
+        </label>
 
-        <Input
-          id="password"
-          type="password"
-          autoComplete="new-password"
-          placeholder="********"
-          aria-invalid={Boolean(errors.password)}
-          aria-describedby={errors.password ? "password-error" : undefined}
-          {...register("password")}
-        />
+        <label className="field" htmlFor="email">
+          <span>E-mail</span>
+          <div className="auth-input">
+            <Mail size={16} aria-hidden="true" />
+            <Input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="voce@email.com"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              {...register("email")}
+            />
+          </div>
+          {errors.email && (
+            <p id="email-error" role="alert" className="text-sm text-destructive">
+              {errors.email.message}
+            </p>
+          )}
+        </label>
 
-        {errors.password && (
-          <p id="password-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
-            {errors.password.message}
-          </p>
-        )}
-      </div>
+        <fieldset>
+          <legend className="screen-eyebrow">O que você quer fazer no LIA?</legend>
+          <div className="choice-cards">
+            <label
+              className={`choice-card${selectedRole === "WORKER" ? " choice-card-selected" : ""}`}
+            >
+              <input
+                type="radio"
+                value="WORKER"
+                aria-invalid={Boolean(errors.role)}
+                aria-describedby={errors.role ? "role-error" : undefined}
+                {...register("role")}
+              />
+              <Search size={18} aria-hidden="true" />
+              <strong>Encontrar trabalho</strong>
+              <small>Vagas, bicos e oportunidades perto de você.</small>
+            </label>
+            <label
+              className={`choice-card${selectedRole === "RECRUITER" ? " choice-card-selected" : ""}`}
+            >
+              <input
+                type="radio"
+                value="RECRUITER"
+                aria-invalid={Boolean(errors.role)}
+                aria-describedby={errors.role ? "role-error" : undefined}
+                {...register("role")}
+              />
+              <BriefcaseBusiness size={18} aria-hidden="true" />
+              <strong>Contratar pessoas</strong>
+              <small>Publique oportunidades e encontre pessoas para trabalhar.</small>
+            </label>
+          </div>
+          {errors.role && (
+            <p id="role-error" role="alert" className="text-sm text-destructive">
+              {errors.role.message}
+            </p>
+          )}
+        </fieldset>
 
-      <div>
-        <Label htmlFor="confirmPassword">Confirmar senha</Label>
+        <label className="field" htmlFor="password">
+          <span>Crie uma senha</span>
+          <div className="auth-input">
+            <LockKeyhole size={16} aria-hidden="true" />
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="Pelo menos 8 caracteres"
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password ? "password-error" : undefined}
+              {...register("password")}
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+              onClick={() => setShowPassword((current) => !current)}
+            >
+              {showPassword ? (
+                <EyeOff size={16} aria-hidden="true" />
+              ) : (
+                <Eye size={16} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          {errors.password && (
+            <p id="password-error" role="alert" className="text-sm text-destructive">
+              {errors.password.message}
+            </p>
+          )}
+        </label>
 
-        <Input
-          id="confirmPassword"
-          type="password"
-          autoComplete="new-password"
-          placeholder="********"
-          aria-invalid={Boolean(errors.confirmPassword)}
-          aria-describedby={
-            errors.confirmPassword ? "confirmPassword-error" : undefined
-          }
-          {...register("confirmPassword")}
-        />
+        <label className="field" htmlFor="confirmPassword">
+          <span>Confirmar senha</span>
+          <div className="auth-input">
+            <LockKeyhole size={16} aria-hidden="true" />
+            <Input
+              id="confirmPassword"
+              type={showConfirmPassword ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="Repita sua senha"
+              aria-invalid={Boolean(errors.confirmPassword)}
+              aria-describedby={
+                errors.confirmPassword ? "confirmPassword-error" : undefined
+              }
+              {...register("confirmPassword")}
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              aria-label={showConfirmPassword ? "Ocultar confirmação" : "Mostrar confirmação"}
+              onClick={() => setShowConfirmPassword((current) => !current)}
+            >
+              {showConfirmPassword ? (
+                <EyeOff size={16} aria-hidden="true" />
+              ) : (
+                <Eye size={16} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          {errors.confirmPassword && (
+            <p id="confirmPassword-error" role="alert" className="text-sm text-destructive">
+              {errors.confirmPassword.message}
+            </p>
+          )}
+        </label>
 
-        {errors.confirmPassword && (
-          <p id="confirmPassword-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
-            {errors.confirmPassword.message}
-          </p>
-        )}
-      </div>
+        <p className="remember-option consent-auth">
+          Ao criar sua conta, você concorda com a{" "}
+          <Link to="/privacy">política de privacidade</Link> do LIA.
+        </p>
 
-      <Button
-        className="w-full"
-        type="submit"
-        disabled={mutation.isPending || loginMutation.isPending}
-      >
-        {mutation.isPending || loginMutation.isPending
-          ? "Criando conta..."
-          : "Criar conta"}
-      </Button>
-    </form>
+        <Button
+          className="auth-submit"
+          type="submit"
+          disabled={mutation.isPending || loginMutation.isPending}
+        >
+          {mutation.isPending || loginMutation.isPending
+            ? "Criando conta..."
+            : "Criar minha conta"}
+          <ArrowRight size={15} aria-hidden="true" />
+        </Button>
+      </form>
+
+      <div className="auth-separator"><span>ou</span></div>
+      <p className="auth-switch">
+        Já tem uma conta?{" "}
+        <Link to={buildReturnToHref("/login", returnTo)}>Entrar</Link>
+      </p>
+    </>
   );
 }

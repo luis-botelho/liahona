@@ -1,8 +1,10 @@
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+
 import { OpportunityForm } from "../components/opportunity-form";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 
@@ -13,26 +15,20 @@ export function EditOpportunityPage() {
   const { user } = useAuth();
 
   if (query.isPending) {
-    return (
-      <LoadingState className="px-4 py-10 text-center">
-        Carregando oportunidade...
-      </LoadingState>
-    );
+    return <LoadingState>Carregando oportunidade...</LoadingState>;
   }
 
   if (query.isError || !query.data) {
     return (
-      <div className="px-4 py-10 text-center">
-        <p role="alert" className="text-destructive">
-          Oportunidade não encontrada.
-        </p>
-        <button
-          type="button"
-          onClick={() => navigate("/dashboard")}
-          className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
-        >
-          Voltar ao início
-        </button>
+      <div className="empty-screen" role="alert">
+        <h3>Oportunidade não encontrada.</h3>
+        <p>Não foi possível carregar os detalhes para edição.</p>
+        <div>
+          <Button onClick={() => query.refetch()}>Tentar novamente</Button>
+          <Button variant="outline" onClick={() => navigate("/dashboard")}>
+            Voltar ao início
+          </Button>
+        </div>
       </div>
     );
   }
@@ -42,23 +38,23 @@ export function EditOpportunityPage() {
   }
 
   return (
-    <div className="px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Editar oportunidade
-        </h1>
-        <p className="mb-8 text-muted-foreground">
-          Atualize os detalhes da sua publicação.
-        </p>
-        <Card>
-          <CardHeader>
-            <CardTitle as="h2">Detalhes da oportunidade</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <OpportunityForm opportunity={query.data} />
-          </CardContent>
-        </Card>
+    <>
+      <div className="screen-heading">
+        <div>
+          <span className="screen-eyebrow">EDIÇÃO</span>
+          <h1>Editar oportunidade</h1>
+          <p>Atualize os detalhes da sua publicação.</p>
+        </div>
+        <Button
+          variant="outline"
+          render={<Link to={`/opportunities/${query.data.id}`} />}
+        >
+          <ArrowLeft size={14} aria-hidden="true" />
+          Cancelar
+        </Button>
       </div>
-    </div>
+
+      <OpportunityForm opportunity={query.data} />
+    </>
   );
 }

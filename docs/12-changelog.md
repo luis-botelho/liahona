@@ -129,6 +129,17 @@ Sempre que aplicável.
 - **Changed:** riscos de LGPD, menores, moderação, `localStorage` vs cookie HttpOnly e Tailwind vs Sass registrados como `[ALERTA]`/`[BLOQUEIO]`; cursos, certificados e “Minha loja” permanecem fora desta entrega por falta de contrato.
 - **Security:** auditoria de segredos no histórico completo sem achados de alta confiança; `.gitignore` endurecido; `JWT_SECRET` do CI gerado em tempo de execução; nenhum segredo local versionado.
 
+### Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`
+
+- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones.
+- **Changed:** shells públicas, workspace e auth reconstruídas com `.topbar`, `.lia-workspace`, `.lia-sidebar`, `.mobile-bottom-nav` e `.auth-page`; botões, campos, badges e estados de carregamento/erro/vazio alinhados ao site novo.
+- **Changed:** mural, busca, detalhe de oportunidade, candidaturas, dashboards, notificações, perfil, interessados, avaliações, admin, aprendizado e páginas 403/404 convertidos para as classes e a copy do protótipo, preservando dados reais e pt-BR.
+- **Added:** aliases de rota sem contrato novo (`/recruiter`, `/recruiter/profile`, `/privacy`) redirecionando para equivalentes reais; rotas administrativas e de recuperação de senha permanecem intactas.
+- **Fixed:** títulos pedidos no perfil (“Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”) e ação “Criar conta grátis” no login.
+- **Security:** nenhum dado, contador, fluxo simulado ou texto “demonstrativo” do protótipo foi copiado para o frontend real; consentimento de WhatsApp, LGPD, papéis, guards, query keys e mutations permanecem inalterados.
+- **Documentação:** `docs/STATUS.md`, `docs/08-design-system.md`, `docs/frontend-brief.md` e `docs/frontDoFront/README.md` passam a apontar o CSS do site novo como identidade vigente e registram as travas `[BLOQUEIO]`/`[ALERTA]` existentes.
+- **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes de `watch()` no React Hook Form), `npm test` (17/17) e `npm run build` OK no frontend.
+
 ---
 
 # [0.1.2] - 2026-07-11

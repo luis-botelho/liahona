@@ -52,21 +52,23 @@ autoritativa de contrato de API nem de estado do código.
 - Acesso público às oportunidades: feed, busca, detalhe e avaliações sem login.
 - Mobile-first, cards com respiro, contraste real e estados de carregamento,
   erro e vazio.
-- Design system “Praça Digital”: areia `#FBF9F5`, azul-petróleo `#003441`,
-  terracota `#97472E`, verde-lagoa `#003630`, Instrument Serif/Sans e
-  Spline Sans Mono; raios de 12/16 px e área de toque de 44 px.
+- Identidade vigente do `o site novo/`: areia `#FBF9F5`, azul-petróleo
+  `#003441`, terracota `#97472E`, verde `#1E7A6E`, tinta `#173237`, Arial e
+  Georgia para destaques; raios de 9–16 px e área de toque de 48 px. Esse CSS
+  substitui o design system “Praça Digital” anterior onde há conflito.
 - Metáfora sutil de orientação (bússola/caminho), sem iconografia religiosa.
 
 ## Aderência e pendências (para a próxima IA)
 
-A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos
-mockups sem alterar contratos de API. O que restou está separado abaixo para
-evitar retrabalho e para impedir que intenção de protótipo vire promessa de produto.
+A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento
+na branch `refactor/frontend-visual-parity`, troca casca, tokens, classes e copy
+pelo CSS do `o site novo/` sem alterar contratos de API. O que restou está
+separado abaixo para impedir que intenção de protótipo vire promessa de produto.
 
 | Situação | Itens | Como proceder |
 |---|---|---|
-| **Aplicado** | Tokens/fontes, feed com busca e filtros rápidos, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, navegação inferior mobile, estados 403/404/erro/vazio, títulos de notificações/learning/privacidade, “Ver mural geral”, “Publicar no mural”. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
-| **Pendente, sem contrato novo** | “Criar conta grátis” no login; cabeçalhos “Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”; ação “Ver interessados” na lista do recrutador; revisão responsiva dos 9 mockups desktop. | Ajustes de copy/layout nas rotas já existentes, mantendo `docs/10-api.md`. |
+| **Aplicado** | Feed com hero/trust strip/filtros/cards laterais, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, sidebar workspace e navegação inferior mobile, dashboards, candidaturas, notificações, perfil, interessados, admin/learning e estados 403/404/erro/vazio. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
+| **Aliases de rota** | `/recruiter` → `/dashboard`, `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. | Rotas do protótipo sem contrato próprio; o conteúdo real permanece nas rotas já existentes. |
 | **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
 | **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
 

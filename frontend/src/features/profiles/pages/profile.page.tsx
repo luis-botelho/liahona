@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
+import { ArrowRight, Check, Compass, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { AvatarPanel } from "@/features/account/components/avatar-panel";
@@ -12,6 +13,141 @@ import { WorkerProfileForm } from "../components/worker-profile-form";
 import { useRecruiterProfileQuery } from "../hooks/use-recruiter-profile";
 import { useWorkerProfileQuery } from "../hooks/use-worker-profile";
 
+interface WorkerProfileData {
+  professionalTitle?: string | null;
+  city?: string | null;
+  skills?: string[];
+  desiredRoles?: string[];
+  whatsapp?: string | null;
+}
+
+interface RecruiterProfileData {
+  organizationName?: string | null;
+  city?: string | null;
+  neighborhood?: string | null;
+  description?: string | null;
+  whatsapp?: string | null;
+}
+
+const WORKER_LABELS: Record<string, string> = {
+  professionalTitle: "cargo ou área de atuação",
+  city: "cidade",
+  skills: "habilidades",
+  desiredRoles: "cargos desejados",
+  whatsapp: "WhatsApp",
+};
+
+const RECRUITER_LABELS: Record<string, string> = {
+  organizationName: "nome da empresa",
+  city: "cidade",
+  neighborhood: "bairro",
+  description: "apresentação do negócio",
+  whatsapp: "WhatsApp",
+};
+
+function workerChecks(profile: WorkerProfileData | null) {
+  return {
+    professionalTitle: Boolean(profile?.professionalTitle?.trim()),
+    city: Boolean(profile?.city?.trim()),
+    skills: Boolean(profile?.skills?.length),
+    desiredRoles: Boolean(profile?.desiredRoles?.length),
+    whatsapp: Boolean(profile?.whatsapp?.trim()),
+  };
+}
+
+function recruiterChecks(profile: RecruiterProfileData | null) {
+  return {
+    organizationName: Boolean(profile?.organizationName?.trim()),
+    city: Boolean(profile?.city?.trim()),
+    neighborhood: Boolean(profile?.neighborhood?.trim()),
+    description: Boolean(profile?.description?.trim()),
+    whatsapp: Boolean(profile?.whatsapp?.trim()),
+  };
+}
+
+function getCompletion(
+  checks: Record<string, boolean>,
+  labels: Record<string, string>,
+) {
+  const fields = Object.keys(checks);
+  const missing = fields.filter((field) => !checks[field]);
+
+  return {
+    percentage: Math.round(((fields.length - missing.length) / fields.length) * 100),
+    missing: missing.map((field) => labels[field] ?? field),
+  };
+}
+
+function CompletionCard({
+  percentage,
+  missing,
+}: {
+  percentage: number;
+  missing: string[];
+}) {
+  const value = Math.max(0, Math.min(100, Math.round(percentage)));
+  const complete = value === 100 && missing.length === 0;
+
+  return (
+    <section className="profile-completion" aria-live="polite">
+      <div className="completion-label">
+        <span>COMPLETUDE DO PERFIL</span>
+        <strong>{value}%</strong>
+      </div>
+      <div className="completion-bar">
+        <i style={{ width: `${value}%` }} />
+      </div>
+      <h3>
+        {complete ? "Seu perfil está completo." : "Seu perfil está tomando forma."}
+      </h3>
+      <p>
+        {complete
+          ? "Todas as informações essenciais estão preenchidas."
+          : missing.length === 1
+            ? `Falta: ${missing[0]}.`
+            : `Faltam: ${missing.join(", ")}.`}
+      </p>
+      <span className="completion-note">
+        <Check size={14} aria-hidden="true" />
+        {complete
+          ? "Informações essenciais preenchidas"
+          : `${100 - value}% para concluir`}
+      </span>
+    </section>
+  );
+}
+
+function NotificationsPanel({ step }: { step: string }) {
+  return (
+    <section className="screen-panel">
+      <div className="panel-heading">
+        <div>
+          <h2>Preferências de notificação</h2>
+          <p>Escolha como você prefere receber os avisos do LIA.</p>
+        </div>
+        <span className="panel-step">{step}</span>
+      </div>
+      <NotificationPreferencesPanel />
+    </section>
+  );
+}
+
+function PrivacyAside() {
+  return (
+    <section className="privacy-card">
+      <span className="privacy-icon"><UserRound size={17} aria-hidden="true" /></span>
+      <h3>Você no controle</h3>
+      <p>
+        Seu perfil não é público na internet. Contratantes só veem informações
+        relevantes quando você demonstra interesse numa oportunidade.
+      </p>
+      <a href="#privacy-lgpd">
+        Entenda seus dados <ArrowRight size={13} aria-hidden="true" />
+      </a>
+    </section>
+  );
+}
+
 export function ProfilePage() {
   const { user, refreshUser } = useAuth();
 
@@ -19,62 +155,45 @@ export function ProfilePage() {
 
   const isWorker = user.role === "WORKER";
 
+  const identitySlot = (
+    <AvatarPanel
+      avatarUrl={user.avatarUrl}
+      name={user.name}
+      company={!isWorker}
+      onUpdated={() => refreshUser()}
+    />
+  );
+
   return (
-    <div className="px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Meu perfil
-        </h1>
-        <p className="mb-8 text-muted-foreground">
-          {isWorker
-            ? "Conte onde você mora, o que sabe fazer e o que procura. Assim o LIA encontra as oportunidades certas para você."
-            : "Cadastre os dados do seu comércio para publicar oportunidades e receber interessados."}
-        </p>
-        <div className="mb-6">
-          <AvatarPanel
-            avatarUrl={user.avatarUrl}
-            onUpdated={() => refreshUser()}
-          />
+    <>
+      <div className="screen-heading">
+        <div>
+          <span className="screen-eyebrow">
+            {isWorker ? "MEU ESPAÇO" : "ESPAÇO DA EMPRESA"}
+          </span>
+          <h1>{isWorker ? "Meu perfil profissional" : "Perfil da empresa"}</h1>
+          <p>
+            {isWorker
+              ? "Conte sua história profissional. Você decide o que compartilhar com contratantes."
+              : "Apresente seu negócio e ajude a comunidade a conhecer as oportunidades."}
+          </p>
         </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle as="h2">
-              {isWorker ? "Perfil de trabalhador" : "Perfil de recrutador"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {isWorker ? (
-              <WorkerProfileFormShell />
-            ) : (
-              <RecruiterProfileFormShell />
-            )}
-          </CardContent>
-        </Card>
-
-        <div className="mt-6">
-          <Link
-            to={`/users/${user.id}/reviews`}
-            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Ver minhas avaliações →
-          </Link>
-        </div>
-
-        <div className="mt-8 space-y-2">
-          <p className="text-sm font-medium">Preferências de notificação</p>
-          <NotificationPreferencesPanel />
-        </div>
-
-        <div className="mt-8">
-          <PrivacyPanel />
-        </div>
+        <Link className="button button-outline" to={isWorker ? "/" : "/opportunities/new"}>
+          {isWorker ? "Ver oportunidades" : "Publicar oportunidade"}
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
       </div>
-    </div>
+
+      {isWorker ? (
+        <WorkerProfileSection identitySlot={identitySlot} />
+      ) : (
+        <RecruiterProfileSection identitySlot={identitySlot} />
+      )}
+    </>
   );
 }
 
-function WorkerProfileFormShell() {
+function WorkerProfileSection({ identitySlot }: { identitySlot: ReactNode }) {
   const query = useWorkerProfileQuery();
 
   if (query.isPending) {
@@ -89,10 +208,32 @@ function WorkerProfileFormShell() {
     );
   }
 
-  return <WorkerProfileForm profile={query.data?.profile} />;
+  const profile = query.data?.profile ?? null;
+  const apiCompletion = query.data?.completion;
+  const localCompletion = getCompletion(workerChecks(profile), WORKER_LABELS);
+  const percentage = apiCompletion
+    ? apiCompletion.completionPercentage
+    : localCompletion.percentage;
+  const missing = apiCompletion
+    ? apiCompletion.missingFields.map((field) => WORKER_LABELS[field] ?? field)
+    : localCompletion.missing;
+
+  return (
+    <div className="profile-layout">
+      <div className="profile-form-column">
+        <WorkerProfileForm profile={profile} identitySlot={identitySlot} />
+        <NotificationsPanel step="04" />
+        <PrivacyPanel />
+      </div>
+      <aside className="profile-aside">
+        <CompletionCard percentage={percentage} missing={missing} />
+        <PrivacyAside />
+      </aside>
+    </div>
+  );
 }
 
-function RecruiterProfileFormShell() {
+function RecruiterProfileSection({ identitySlot }: { identitySlot: ReactNode }) {
   const query = useRecruiterProfileQuery();
 
   if (query.isPending) {
@@ -107,5 +248,33 @@ function RecruiterProfileFormShell() {
     );
   }
 
-  return <RecruiterProfileForm profile={query.data} />;
+  const profile = query.data ?? null;
+  const completion = getCompletion(recruiterChecks(profile), RECRUITER_LABELS);
+
+  return (
+    <div className="profile-layout">
+      <div className="profile-form-column">
+        <RecruiterProfileForm profile={profile} identitySlot={identitySlot} />
+        <NotificationsPanel step="03" />
+        <PrivacyPanel />
+      </div>
+      <aside className="profile-aside">
+        <CompletionCard
+          percentage={completion.percentage}
+          missing={completion.missing}
+        />
+        <section className="privacy-card">
+          <span className="privacy-icon"><Compass size={17} aria-hidden="true" /></span>
+          <h3>Um perfil claro cria confiança.</h3>
+          <p>
+            Use uma descrição simples e formas seguras de contato. Seu WhatsApp
+            só aparece em oportunidades públicas se você autorizar.
+          </p>
+          <a href="#privacy-lgpd">
+            Entenda seus dados <ArrowRight size={13} aria-hidden="true" />
+          </a>
+        </section>
+      </aside>
+    </div>
+  );
 }

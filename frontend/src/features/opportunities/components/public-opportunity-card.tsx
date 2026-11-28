@@ -1,15 +1,7 @@
+import { ArrowRight, Bookmark, Clock3, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight02Icon, BoltIcon, Store01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { opportunityMark, opportunityTone } from "../lib/visual-marks";
 import { relativeDay } from "../lib/relative-time";
 import type { Opportunity } from "../types/opportunity";
 
@@ -22,65 +14,75 @@ export function PublicOpportunityCard({
 }: PublicOpportunityCardProps) {
   const isJob = opportunity.type === "JOB";
   const isExternal = opportunity.source === "EXTERNAL";
-  const Icon = isJob ? Store01Icon : BoltIcon;
+  const detailHref = `/opportunities/${opportunity.id}`;
 
   return (
-    <Card className="h-full justify-between transition-colors hover:ring-primary/40">
-      <CardHeader className="gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone={isJob ? "primary" : "success"}>
+    <article className="opportunity-card">
+      <span
+        aria-hidden="true"
+        className={`company-mark ${opportunityTone(opportunity)}`}
+      >
+        {opportunityMark(opportunity)}
+      </span>
+
+      <div className="opportunity-content">
+        <div className="card-meta">
+          <span className={isJob ? "type-label type-job" : "type-label type-service"}>
             {isJob ? "Emprego" : "Serviço"}
-          </Badge>
-          <Badge tone={isExternal ? "external" : "success"}>
+          </span>
+          <span className="source-label">
             {isExternal
               ? (opportunity.sourceName ?? "Fonte externa")
               : "Publicada no LIA"}
-          </Badge>
-          <time
-            dateTime={opportunity.createdAt}
-            className="ml-auto font-body text-label-md text-muted-foreground tabular-nums"
-          >
-            {relativeDay(opportunity.createdAt)}
-          </time>
+          </span>
         </div>
 
-        <div className="flex items-start gap-3 pt-1">
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-[#97472E]"
-          >
-            <HugeiconsIcon icon={Icon} className="size-5" strokeWidth={1.8} />
+        <Link className="opportunity-title" to={detailHref}>
+          {opportunity.title}
+        </Link>
+        <div className="company-name">{opportunity.author.name}</div>
+
+        <div className="card-details">
+          {opportunity.location && (
+            <>
+              <span>
+                <MapPin size={14} aria-hidden="true" />
+                {opportunity.location}
+              </span>
+              <i aria-hidden="true" />
+            </>
+          )}
+          <span>
+            <Clock3 size={14} aria-hidden="true" />
+            <time dateTime={opportunity.createdAt}>
+              {relativeDay(opportunity.createdAt)}
+            </time>
           </span>
-          <div className="min-w-0">
-            <CardTitle className="text-title-lg">{opportunity.title}</CardTitle>
-            <p className="mt-1 font-body text-body-md text-muted-foreground">
-              {opportunity.author.name}
-              {opportunity.location ? ` • ${opportunity.location}` : ""}
-            </p>
+        </div>
+
+        <div className="card-bottom">
+          <div className="tag-list">
+            {opportunity.tags.slice(0, 3).map((tag) => (
+              <span className="skill-tag" key={tag}>
+                {tag}
+              </span>
+            ))}
           </div>
+          <Link className="details-link" to={detailHref}>
+            Ver detalhes <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
-      </CardHeader>
+      </div>
 
-      <CardContent className="space-y-4">
-        <p className="line-clamp-3 font-body text-body-md text-muted-foreground">
-          {opportunity.description}
-        </p>
-
-        <div className="flex items-center justify-between gap-3 border-t border-border/60 pt-3">
-          <span className="font-label text-label-md font-semibold text-[#97472E]">
-            {opportunity.category ?? (isJob ? "Emprego" : "Serviço")}
-          </span>
-          <Button
-            render={<Link to={`/opportunities/${opportunity.id}`} />}
-            variant="link"
-            size="sm"
-            className="px-2"
-          >
-            Ver detalhes
-            <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden="true" className="size-4" />
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      {/* Não há API de salvar; o atalho leva ao fluxo real de interesse na página de detalhe. */}
+      <Link
+        className="save-button"
+        to={detailHref}
+        aria-label={`Tenho interesse em ${opportunity.title}`}
+        title="Tenho interesse"
+      >
+        <Bookmark size={18} aria-hidden="true" />
+      </Link>
+    </article>
   );
 }

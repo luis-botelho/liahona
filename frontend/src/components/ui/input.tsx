@@ -10,7 +10,7 @@ function Input({
     <InputPrimitive
       data-slot="input"
       className={cn(
-        "h-12 w-full min-w-0 rounded-md border border-input bg-card px-3.5 py-2.5 font-body text-body-lg text-foreground transition-colors outline-none placeholder:text-[#70787C] focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
+        "h-[37px] w-full min-w-0 rounded-[7px] border border-[#e5e5de] bg-[#fffefa] px-2.5 font-body text-[11px] text-[#29474b] placeholder:text-[#a2aaa3] focus-visible:border-[#9fc4b5] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9fc4b5] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
         className,
       )}
       {...props}

@@ -16,12 +16,12 @@ export function CertificatePublicPage() {
   const certificate = useCertificateQuery(code);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-secondary/30 px-4 py-12">
+    <div className="lia-app flex min-h-screen flex-col items-center justify-center px-4 py-12">
       <main className="w-full max-w-xl">
         {certificate.isError && (
           <div
             role="alert"
-            className="rounded-2xl border bg-card p-8 text-center shadow-sm"
+            className="screen-panel p-8 text-center"
           >
             <h1 className="text-xl font-semibold">Certificado não encontrado</h1>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -48,8 +48,8 @@ export function CertificatePublicPage() {
         )}
 
         {certificate.isSuccess && (
-          <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-            <div className="border-b bg-primary px-8 py-6 text-center">
+          <div className="screen-panel overflow-hidden p-0">
+            <div className="border-b border-[#e9e7e1] bg-[#0d454d] px-8 py-6 text-center">
               <p className="text-sm font-medium uppercase tracking-widest text-primary-foreground/80">
                 Certificado de conclusão
               </p>

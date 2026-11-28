@@ -3415,33 +3415,33 @@ Os tokens abaixo vivem em `frontend/src/index.css` e são mapeados para o
 Tailwind em `@theme inline`. Os nomes são estáveis; altere os valores, não os
 nomes, ao ajustar a identidade visual.
 
-Fonte visual: `docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`.
-Os nomes dos tokens abaixo são os consumidos pelo Tailwind/shadcn; os valores
-seguem o design system “Praça Digital”.
+Fonte visual vigente: `docs/frontDoFront/o site novo/` (`app/globals.css` e
+`app/lia-pages.css`), portada para `frontend/src/styles/site.css` e importada
+depois de `index.css`. Os nomes de token em `frontend/src/index.css` são o
+contrato consumido pelo Tailwind/shadcn; os valores aplicados em `site.css`
+sobrescrevem os antigos valores “Praça Digital” em caso de conflito.
 
-| Token | Uso | Valor/direção atual |
+| Token | Uso | Valor vigente (`site.css`) |
 |---|---|---|
-| `--background` / `--foreground` | fundo e texto | areia `#FBF9F5` / `#1B1C1A` |
-| `--card` / `--card-foreground` | superfícies | branco com borda suave e sombra discreta |
-| `--primary` / `--primary-foreground` | marca, navegação ativa, CTA principal | azul-petróleo `#003441` / branco |
-| `--secondary` / `--secondary-foreground` | acento comunitário e CTA secundário | terracota `#97472E` / branco |
-| `--tertiary` / `--tertiary-container` | progresso e confirmação | verde-lagoa `#003630` / `#004F46` |
-| `--success` / `--success-foreground` | interesse, compatibilidade, confirmação | `#1E7A6E` / branco |
-| `--warning` / `--warning-container` | atenção e origem externa | `#B45309` / `#FFEDD5` |
-| `--muted` / `--muted-foreground` | texto de apoio e estados vazios | `#EFEEEA` / `#40484B` |
+| `--sand` / `--surface` | fundo e superfície | areia `#FBF9F5` / branco |
+| `--ink` / `--deep` / `--deep-soft` | texto, marca e apoio | `#173237` / `#003441` / `#164C53` |
+| `--primary` / `--primary-foreground` | marca, navegação ativa, CTA principal | `#003441` / branco |
+| `--secondary` / `--secondary-foreground` | acento comunitário e CTA secundário | `#F5F1EA` / `#173237` |
+| `--green` / `--terra` | progresso/confirmação e acento quente | `#1E7A6E` / `#97472E` |
+| `--accent` / `--accent-foreground` | destaque suave | `#EDF4F0` / `#174B45` |
+| `--muted` / `--muted-foreground` | texto de apoio e estados vazios | `#F2F0EB` / `#718083` |
 | `--destructive` | erros e exclusões | `#BA1A1A` / branco |
-| `--border` / `--input` / `--ring` | contornos, campos, foco | `#C0C8CB` / `#C0C8CB` / `#003441` |
-| `--radius` | raio-base | `0.75rem`; campos/botões `0.75rem`, cards `1rem`, badges `9999px` |
-| `--font-display` / `--font-headline` | títulos de impacto | Instrument Serif |
-| `--font-title` / `--font-body` / `--font-label` | leitura funcional e ações | Instrument Sans |
-| `--font-mono` | códigos e identificadores técnicos | Spline Sans Mono |
+| `--border` / `--input` / `--ring` | contornos, campos, foco | `#E9E7E1` / `#E9E7E1` / `#4E9290` |
+| `--radius` | raio-base | `0.75rem`; botões `9px`, cards `9–16px`, badges `9999px` |
+| Tipografia | leitura funcional e destaques | Arial/Helvetica; Georgia apenas em `em` de título, citações e notas |
 
 Regras de uso:
 
 - Mobile-first: 16 px de margem no celular, 24 px no tablet e no máximo
-  1200 px no desktop; sem largura fixa.
-- Área de toque mínima de 44 px em todos os controles interativos.
-- Um `<h1>` por página; títulos em serif e texto funcional em sans.
+  1240 px no mural/1170 px no workspace; sem largura fixa.
+- Área de toque mínima de 48 px nos botões principais e 40 px nos compactos;
+  alvos de ícone mantêm dimensão confortável no celular.
+- Um `<h1>` por página; títulos em Arial com peso alto e destaques em Georgia.
 - Sentence case em títulos, botões, badges e navegação; “Emprego” e “Serviço”
   na UI, nunca `JOB`/`SERVICE`.
 - Identifique oportunidades de fonte externa e nunca exponha WhatsApp sem
@@ -4653,6 +4653,17 @@ Sempre que aplicável.
 - **Changed:** botões, campos e cards com raios de 12/16 px, áreas de toque de 44 px e estados de erro/vazio padronizados.
 - **Changed:** riscos de LGPD, menores, moderação, `localStorage` vs cookie HttpOnly e Tailwind vs Sass registrados como `[ALERTA]`/`[BLOQUEIO]`; cursos, certificados e “Minha loja” permanecem fora desta entrega por falta de contrato.
 - **Security:** auditoria de segredos no histórico completo sem achados de alta confiança; `.gitignore` endurecido; `JWT_SECRET` do CI gerado em tempo de execução; nenhum segredo local versionado.
+
+### Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`
+
+- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones.
+- **Changed:** shells públicas, workspace e auth reconstruídas com `.topbar`, `.lia-workspace`, `.lia-sidebar`, `.mobile-bottom-nav` e `.auth-page`; botões, campos, badges e estados de carregamento/erro/vazio alinhados ao site novo.
+- **Changed:** mural, busca, detalhe de oportunidade, candidaturas, dashboards, notificações, perfil, interessados, avaliações, admin, aprendizado e páginas 403/404 convertidos para as classes e a copy do protótipo, preservando dados reais e pt-BR.
+- **Added:** aliases de rota sem contrato novo (`/recruiter`, `/recruiter/profile`, `/privacy`) redirecionando para equivalentes reais; rotas administrativas e de recuperação de senha permanecem intactas.
+- **Fixed:** títulos pedidos no perfil (“Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”) e ação “Criar conta grátis” no login.
+- **Security:** nenhum dado, contador, fluxo simulado ou texto “demonstrativo” do protótipo foi copiado para o frontend real; consentimento de WhatsApp, LGPD, papéis, guards, query keys e mutations permanecem inalterados.
+- **Documentação:** `docs/STATUS.md`, `docs/08-design-system.md`, `docs/frontend-brief.md` e `docs/frontDoFront/README.md` passam a apontar o CSS do site novo como identidade vigente e registram as travas `[BLOQUEIO]`/`[ALERTA]` existentes.
+- **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes de `watch()` no React Hook Form), `npm test` (17/17) e `npm run build` OK no frontend.
 
 ---
 
@@ -8470,9 +8481,11 @@ last-reviewed: 2026-11-28
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
-- **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
-  Design system “Praça Digital” aplicado, com fontes locais e correções de
-  UX/acessibilidade validadas.
+- **Frontend:** React + Vite + React Query; **17 testes**, lint sem erros e build
+  OK. O redesenho para paridade visual com o `o site novo/` foi concluído na
+  branch `refactor/frontend-visual-parity` e será integrado via PR contra
+  `develop`. Restam apenas 3 avisos preexistentes do React Compiler em
+  `watch()` do React Hook Form.
 - **Última entrega integrada em `develop`:** PR #65 —
   `feat(frontend): redesign praça digital e stack local (#65)`.
 - **State:** PRs #61 a #65 mergeados em `develop`. A linha de base do MVP
@@ -8545,21 +8558,29 @@ last-reviewed: 2026-11-28
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
 `docs/frontDoFront/README.md`, `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e
-`docs/10-api.md`. Os 27 HTMLs em `docs/frontDoFront/` são referência visual;
-**contrato é o código + API documentada**.
+`docs/10-api.md`. A identidade visual vigente está em
+`docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,
+`components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
+código + API documentada.**
 
-- **Já entregue na #65:** tokens e fontes “Praça Digital”, feed/herói com busca
-  e filtros rápidos, detalhe com “Tenho interesse” e consentimento de WhatsApp,
-  modal “Como você quer continuar?”, telas de auth com casca compartilhada,
-  navegação inferior no mobile, estados 403/404/erro/vazio e copy pt-BR
-  (“contratante”, “Publicar no mural”, “Central de notificações”, “Seus dados
-  (LGPD)”, “Aprender e evoluir”, “Ver mural geral”).
-- **Ajustes visuais que cabem nos contratos atuais (sem backend novo):** copy
-  “Criar conta grátis” no login; títulos “Meu perfil profissional”,
-  “Informações básicas”, “Habilidades e interesses” e “WhatsApp e privacidade”
-  no perfil; ação “Ver interessados” na lista do recrutador; passar os 9
-  mockups desktop por uma revisão responsiva. Imagem de abertura do mural só
-  com origem/licença confirmada.
+- **Base da entrega atual:** a #65 entregou o primeiro redesenho. A branch
+  `refactor/frontend-visual-parity` substitui shells, tokens, classes e copy
+  pelo CSS/copy do `o site novo/`, mantendo rotas, hooks, mutations, guards e
+  estados reais. O CSS portado está em `frontend/src/styles/site.css` e é
+  importado depois de `index.css` em `main.tsx`.
+- **Regras de conversão:** nunca trazer dados de demonstração, contadores
+  (`03`, `65%`, `02/08/36`, `4,8/12`), estados “salvo/interesse registrado” ou
+  textos “demonstrativo” do protótipo. Onde o protótipo mostra número fixo, o
+  frontend usa o valor do React Query; onde ele simula ação, o frontend chama a
+  API real.
+- **Aliases sem contrato novo:** `/recruiter` → `/dashboard`,
+  `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. Rotas reais
+  adicionais (`/reset-password`, `/admin`, `/learning`, `/certificates/:code`,
+  `/opportunities/:id/edit`, `/403`, `*`) permanecem intactas.
+- **Ajustes visuais posteriores:** revisão responsiva final das rotas em
+  1440/1024/768/375 px e confirmação de que nenhum `LoadingState`,
+  `ErrorState`, `EmptyState`, toast ou `returnTo` foi removido. Imagem de
+  abertura do mural só com origem/licença confirmada.
 - **Exige decisão/contrato antes de implementar:** “Minha loja” (sem rota nem
   modelo), denúncia/moderação com fila/protocolo/responsável, auditoria
   consultável, autorização/expiração/verificação de vagas externas e aviso de
@@ -14540,21 +14561,23 @@ autoritativa de contrato de API nem de estado do código.
 - Acesso público às oportunidades: feed, busca, detalhe e avaliações sem login.
 - Mobile-first, cards com respiro, contraste real e estados de carregamento,
   erro e vazio.
-- Design system “Praça Digital”: areia `#FBF9F5`, azul-petróleo `#003441`,
-  terracota `#97472E`, verde-lagoa `#003630`, Instrument Serif/Sans e
-  Spline Sans Mono; raios de 12/16 px e área de toque de 44 px.
+- Identidade vigente do `o site novo/`: areia `#FBF9F5`, azul-petróleo
+  `#003441`, terracota `#97472E`, verde `#1E7A6E`, tinta `#173237`, Arial e
+  Georgia para destaques; raios de 9–16 px e área de toque de 48 px. Esse CSS
+  substitui o design system “Praça Digital” anterior onde há conflito.
 - Metáfora sutil de orientação (bússola/caminho), sem iconografia religiosa.
 
 ## Aderência e pendências (para a próxima IA)
 
-A reformulação entregue na PR #65 cobriu a estrutura visual e a linguagem dos
-mockups sem alterar contratos de API. O que restou está separado abaixo para
-evitar retrabalho e para impedir que intenção de protótipo vire promessa de produto.
+A PR #65 entregou a primeira reformulação visual. A entrega atual, em andamento
+na branch `refactor/frontend-visual-parity`, troca casca, tokens, classes e copy
+pelo CSS do `o site novo/` sem alterar contratos de API. O que restou está
+separado abaixo para impedir que intenção de protótipo vire promessa de produto.
 
 | Situação | Itens | Como proceder |
 |---|---|---|
-| **Aplicado** | Tokens/fontes, feed com busca e filtros rápidos, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, navegação inferior mobile, estados 403/404/erro/vazio, títulos de notificações/learning/privacidade, “Ver mural geral”, “Publicar no mural”. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
-| **Pendente, sem contrato novo** | “Criar conta grátis” no login; cabeçalhos “Meu perfil profissional”, “Informações básicas”, “Habilidades e interesses”, “WhatsApp e privacidade”; ação “Ver interessados” na lista do recrutador; revisão responsiva dos 9 mockups desktop. | Ajustes de copy/layout nas rotas já existentes, mantendo `docs/10-api.md`. |
+| **Aplicado** | Feed com hero/trust strip/filtros/cards laterais, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, sidebar workspace e navegação inferior mobile, dashboards, candidaturas, notificações, perfil, interessados, admin/learning e estados 403/404/erro/vazio. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
+| **Aliases de rota** | `/recruiter` → `/dashboard`, `/recruiter/profile` → `/profile`, `/privacy` → `/profile`. | Rotas do protótipo sem contrato próprio; o conteúdo real permanece nas rotas já existentes. |
 | **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
 | **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
 
@@ -15203,21 +15226,24 @@ Dona Maria tem pouco tempo. O Pedro precisa ver avaliação antes de contato.
 
 ## 6. Direção visual vigente
 
-O front anterior era funcional, mas visualmente genérico. A identidade agora é
-definida pelo material entregue em
-`docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`:
-**“Praça Digital”** — acolhedora, confiável, comunitária, prática e direta.
+O front anterior era funcional, mas visualmente genérico. A identidade vigente
+é a do `docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,
+`components/`), portada para `frontend/src/styles/site.css`. O material
+“Praça Digital” em `stitch_powerhouse_workspace_ready/` ficou como histórico e
+é superado onde conflita.
 
-- **Paleta:** superfície areia `#FBF9F5`; azul-petróleo `#003441` para
-  confiança; terracota `#97472E` para calor comunitário; verde-lagoa `#003630`
-  para progresso e confirmação.
-- **Tipografia:** Instrument Serif em títulos de impacto, Instrument Sans para
-  leitura funcional e ações, Spline Sans Mono em códigos/identificadores.
-- **Forma:** cards em 16 px, botões e campos em 12 px, badges em `full`; bordas
-  sutis e sombra quase imperceptível. Sem vidro borrado.
-- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet e
-  máximo de 1200 px no desktop; áreas de toque de 44 px.
-- **Voz:** sentence case, pt-BR humano, “Emprego”/“Serviço”, “Tenho interesse”.
+- **Paleta:** superfície areia `#FBF9F5`; tinta `#173237`; azul-petróleo
+  `#003441` para confiança; terracota `#97472E` para calor comunitário; verde
+  `#1E7A6E` para progresso e confirmação.
+- **Tipografia:** Arial/Helvetica na leitura funcional e ações; Georgia em
+  destaques editoriais (`em` de título, citações e notas).
+- **Forma:** cards em 9–16 px, botões em 9 px e 48 px de altura, campos em
+  7 px/37 px; bordas sutis e sombra discreta. Sem vidro borrado.
+- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet,
+  máximo de 1240 px no mural e 1170 px no workspace; área de toque de 48 px nos
+  botões principais.
+- **Voz:** sentence case, pt-BR humano, “contratante”, “Publicar oportunidade”,
+  “Tenho interesse”.
 - **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.
 - **Estados vivos:** loading, erro com retry e vazio com ação clara, com
   `role="status"`/`role="alert"`.

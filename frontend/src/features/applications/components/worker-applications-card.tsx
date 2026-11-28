@@ -1,29 +1,32 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ChevronRight, Clock3, MapPin } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { ReviewForm } from "@/features/reviews/components/review-form";
 
 import { useWithdrawApplicationMutation } from "../hooks/use-applications";
-import { ReviewForm } from "@/features/reviews/components/review-form";
-import { ApplicationStatusBadge } from "./application-status-badge";
 import type { WorkerApplication } from "../types/application";
+import { ApplicationStatusBadge } from "./application-status-badge";
 
 interface WorkerApplicationsCardProps {
   applications: WorkerApplication[];
 }
 
+const MARK_TONES = ["sage", "peach", "blue", "lilac", "rose"];
+const CAN_WITHDRAW_STATUSES = new Set(["APPLIED", "REVIEWING", "INTERVIEW"]);
+
 function formatDate(value: string): string {
   return new Date(value).toLocaleDateString("pt-BR");
 }
 
-const CAN_WITHDRAW_STATUSES = new Set(["APPLIED", "REVIEWING", "INTERVIEW"]);
+function initials(name: string): string {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
 
 export function WorkerApplicationsCard({
   applications,
@@ -41,45 +44,53 @@ export function WorkerApplicationsCard({
   }
 
   return (
-    <div className="space-y-4">
-      {applications.map((application) => (
-        <Card key={application.id} className="text-left">
-          <CardHeader className="pb-2">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <CardTitle className="text-lg">
-                <Link
-                  to={`/opportunities/${application.opportunity.id}`}
-                  className="text-primary hover:underline"
-                >
-                  {application.opportunity.title}
-                </Link>
-              </CardTitle>
-              <ApplicationStatusBadge status={application.status} />
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {application.opportunity.type === "SERVICE" ? "Serviço" : "Vaga"}
-              {" · "}
-              {application.opportunity.location ?? "Local não informado"}
-              {" · solicitado em "}
-              {formatDate(application.createdAt)}
-            </p>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              {application.opportunity.category ?? "Sem categoria"}
-              {" · publicada por "}
-              {application.opportunity.author.name}
-            </p>
-            {CAN_WITHDRAW_STATUSES.has(application.status) && (
-              <div className="mt-3 border-t pt-3">
-                <Button
-                  variant="ghost"
-                  size="sm"
+    <div className="application-list">
+      {withdrawMutation.isPending && (
+        <span className="sr-only" role="status">
+          Retirando candidatura...
+        </span>
+      )}
+
+      {applications.map((application, index) => {
+        const { opportunity } = application;
+
+        return (
+          <article className="application-card" key={application.id}>
+            <span
+              className={`company-mark ${MARK_TONES[index % MARK_TONES.length]}`}
+              aria-hidden="true"
+            >
+              {initials(opportunity.author.name)}
+            </span>
+            <div className="application-main">
+              <Link
+                to={`/opportunities/${opportunity.id}`}
+                className="mini-opportunity-title"
+              >
+                {opportunity.title}
+              </Link>
+              <span className="mini-company">{opportunity.author.name}</span>
+              <span className="mini-location">
+                <MapPin size={13} aria-hidden="true" />
+                {opportunity.type === "SERVICE" ? "Serviço" : "Vaga"}
+                {" · "}
+                {opportunity.location ?? "Local não informado"}
+                {opportunity.category ? ` · ${opportunity.category}` : ""}
+              </span>
+              <span className="application-date">
+                <Clock3 size={13} aria-hidden="true" />
+                Enviada {formatDate(application.createdAt)}
+              </span>
+
+              {CAN_WITHDRAW_STATUSES.has(application.status) && (
+                <button
+                  type="button"
+                  className="text-action"
                   disabled={withdrawMutation.isPending}
                   onClick={() => {
                     if (
                       !window.confirm(
-                        `Retirar sua candidatura para "${application.opportunity.title}"?`,
+                        `Retirar sua candidatura para "${opportunity.title}"?`,
                       )
                     ) {
                       return;
@@ -89,26 +100,33 @@ export function WorkerApplicationsCard({
                   }}
                 >
                   Retirar candidatura
-                </Button>
-              </div>
-            )}
+                </button>
+              )}
 
-            {application.status === "APPROVED" && !reviewed.has(application.id) && (
-              <div className="mt-3">
-                <ReviewForm
-                  targetId={application.opportunity.author.id}
-                  targetName={application.opportunity.author.name}
-                  opportunityId={application.opportunity.id}
-                  opportunityTitle={application.opportunity.title}
-                  onDone={() =>
-                    setReviewed((current) => new Set(current).add(application.id))
-                  }
-                />
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      ))}
+              {application.status === "APPROVED" &&
+                !reviewed.has(application.id) && (
+                  <ReviewForm
+                    targetId={opportunity.author.id}
+                    targetName={opportunity.author.name}
+                    opportunityId={opportunity.id}
+                    opportunityTitle={opportunity.title}
+                    onDone={() =>
+                      setReviewed((current) => new Set(current).add(application.id))
+                    }
+                  />
+                )}
+            </div>
+            <ApplicationStatusBadge status={application.status} />
+            <Link
+              to={`/opportunities/${opportunity.id}`}
+              className="mini-arrow"
+              aria-label={`Ver ${opportunity.title}`}
+            >
+              <ChevronRight size={17} aria-hidden="true" />
+            </Link>
+          </article>
+        );
+      })}
     </div>
   );
 }

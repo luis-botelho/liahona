@@ -104,17 +104,20 @@ export function AdminPage() {
   }
 
   return (
-    <div className="px-4 py-10 sm:px-6">
+    <>
       <div className="mx-auto max-w-5xl">
-        <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Administração
-        </h1>
-        <p className="mb-8 text-muted-foreground">
-          Gerencie usuários, publicações e configurações da plataforma.
-        </p>
+        <div className="screen-heading">
+          <div>
+            <span className="screen-eyebrow">GOVERNANÇA</span>
+            <h1>Administração</h1>
+            <p>
+              Gerencie usuários, publicações e configurações da plataforma.
+            </p>
+          </div>
+        </div>
 
         {overview.data && (
-          <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="employer-stats" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
             {[
               ["Usuários", overview.data.users],
               ["Publicações", overview.data.opportunities],
@@ -122,17 +125,15 @@ export function AdminPage() {
               ["Candidaturas", overview.data.applications],
               ["Avaliações", overview.data.reviews],
             ].map(([label, value]) => (
-              <Card key={label}>
-                <CardContent className="pt-6">
-                  <p className="text-2xl font-semibold">{value}</p>
-                  <p className="text-xs text-muted-foreground">{label}</p>
-                </CardContent>
-              </Card>
+              <div className="side-stat-card" key={label}>
+                <p className="stat-number">{value}</p>
+                <p>{label}</p>
+              </div>
             ))}
           </div>
         )}
 
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Seções da administração">
+        <div className="filter-row type-tabs" role="group" aria-label="Seções da administração">
           {(
             [
               ["users", "Usuários"],
@@ -143,8 +144,9 @@ export function AdminPage() {
           ).map(([key, label]) => (
             <Button
               key={key}
-              variant={tab === key ? "default" : "outline"}
+              variant={tab === key ? "default" : "ghost"}
               size="sm"
+              className={tab === key ? "type-tab-active" : "type-tab"}
               aria-pressed={tab === key}
               onClick={() => setTab(key)}
             >
@@ -386,7 +388,7 @@ export function AdminPage() {
 
         {tab === "metrics" && <MetricsPanel />}
       </div>
-    </div>
+    </>
   );
 }
 

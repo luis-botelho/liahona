@@ -152,3 +152,4 @@ a { color: inherit; text-decoration: none; }
 /* Adaptações do frontend real (fora da referência, sem alterar o visual base). */
 .footer-nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
 .footer-nav a:hover{color:#31575b}
+.screen-heading-p{margin:-8px 0 13px;color:#758380;font-size:11px;line-height:1.65}
