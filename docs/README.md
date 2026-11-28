@@ -20,6 +20,7 @@ Use este arquivo como ponto de entrada. O [Context Map](context-map.yaml) seleci
 | Produto | [epics/INDEX.md](epics/INDEX.md), [stories/INDEX.md](stories/INDEX.md) | Escopo e entregas |
 | Frontend | [frontend-brief.md](frontend-brief.md) | Essência do produto e briefing para redesenho da interface |
 | Produto/MVP | [24-mvp-marketplace-spec.md](24-mvp-marketplace-spec.md) | Dinâmica híbrida de busca e publicação, jornadas e lacunas de contrato |
+| Retomada | [25-ia-handoff.md](25-ia-handoff.md) | Estado exato, comandos e decisões para a próxima IA |
 | Sprints | [sprints/SPRINT-000.md](sprints/SPRINT-000.md) | Registro de fundação |
 | Workers | [agents/INDEX.md](agents/INDEX.md) | Responsabilidades e leituras obrigatórias |
 | Auditoria | [documentation-report.md](documentation-report.md) | Limitações e melhorias documentais |

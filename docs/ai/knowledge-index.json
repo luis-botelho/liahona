@@ -1845,6 +1845,12 @@
           "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
         },
         {
+          "id": "docs-12-changelog#handoff-operacional-para-a-proxima-ia-28-11-pr-72",
+          "level": 3,
+          "heading": "Handoff operacional para a próxima IA (28/11) — PR #72",
+          "excerpt": "- **Added:** `docs/25-ia-handoff.md` com commit exato do `develop`, estado dos servidores locais, comandos de retomada, leitura obrigatória, decisões vigentes, escopo bloqueado, checklist de execução, validação já feita e próximos passos."
+        },
+        {
           "id": "docs-12-changelog#added",
           "level": 3,
           "heading": "Added",
@@ -3550,6 +3556,115 @@
       ]
     },
     {
+      "id": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "title": "LIA — Handoff operacional para a próxima IA",
+      "description": "Estado exato em 28/11/2026, comandos para retomar, decisões vigentes e próximos passos executáveis",
+      "area": "workflow",
+      "tags": [
+        "handoff",
+        "status",
+        "operations",
+        "ai",
+        "development"
+      ],
+      "usedBy": [
+        "development",
+        "analysis",
+        "review",
+        "debug"
+      ],
+      "priority": "critical",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-25-ia-handoff#1-estado-exato-do-repositorio",
+          "level": 2,
+          "heading": "1. Estado exato do repositório",
+          "excerpt": "Sequência correta de entrega: branch semântica criada de `develop` atualizado →"
+        },
+        {
+          "id": "docs-25-ia-handoff#2-estado-do-ambiente-local-antes-de-fechar-o-terminal",
+          "level": 2,
+          "heading": "2. Estado do ambiente local antes de fechar o terminal",
+          "excerpt": "Estavam respondendo:"
+        },
+        {
+          "id": "docs-25-ia-handoff#3-leitura-obrigatoria-da-proxima-ia",
+          "level": 2,
+          "heading": "3. Leitura obrigatória da próxima IA",
+          "excerpt": "1. `/home/luis/Documents/GitHub/liahona/AGENTS.md`"
+        },
+        {
+          "id": "docs-25-ia-handoff#4-o-que-ja-esta-pronto-e-nao-deve-ser-refeito",
+          "level": 2,
+          "heading": "4. O que já está pronto e não deve ser refeito",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-25-ia-handoff#produto-e-api",
+          "level": 3,
+          "heading": "Produto e API",
+          "excerpt": "- Busca pública em `/` e `/search`; detalhe público em `/opportunities/:id`."
+        },
+        {
+          "id": "docs-25-ia-handoff#frontend-visual",
+          "level": 3,
+          "heading": "Frontend/visual",
+          "excerpt": "- Shell pública e workspace com navegação inferior mobile, `safe-area`, `dvh`,"
+        },
+        {
+          "id": "docs-25-ia-handoff#5-decisoes-que-continuam-vigentes",
+          "level": 2,
+          "heading": "5. Decisões que continuam vigentes",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-25-ia-handoff#6-o-que-esta-bloqueado-ou-fora-de-escopo",
+          "level": 2,
+          "heading": "6. O que está bloqueado ou fora de escopo",
+          "excerpt": "Não implementar “de fachada” sem decisão/contrato/ADR:"
+        },
+        {
+          "id": "docs-25-ia-handoff#7-como-executar-a-proxima-tarefa",
+          "level": 2,
+          "heading": "7. Como executar a próxima tarefa",
+          "excerpt": "1. Atualizar a base:"
+        },
+        {
+          "id": "docs-25-ia-handoff#8-validacao-ja-executada-neste-estado",
+          "level": 2,
+          "heading": "8. Validação já executada neste estado",
+          "excerpt": "- Backend: lint, **77/77** testes e build OK."
+        },
+        {
+          "id": "docs-25-ia-handoff#9-se-o-usuario-disser-esta-quebrado-de-novo",
+          "level": 2,
+          "heading": "9. Se o usuário disser “está quebrado” de novo",
+          "excerpt": "1. Rodar o smoke de `:5173` e `:3344`."
+        },
+        {
+          "id": "docs-25-ia-handoff#10-proximos-passos-sugeridos-em-ordem",
+          "level": 2,
+          "heading": "10. Próximos passos sugeridos, em ordem",
+          "excerpt": "1. **Nada de código novo antes do usuário confirmar o visual** nas rotas"
+        },
+        {
+          "id": "docs-25-ia-handoff#11-frase-de-status-para-responder-ao-usuario",
+          "level": 2,
+          "heading": "11. Frase de status para responder ao usuário",
+          "excerpt": "> Está salvo em `docs/25-ia-handoff.md`. O `develop` estava limpo em `2e8bd79`"
+        },
+        {
+          "id": "docs-25-ia-handoff#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [Status](../STATUS.md)"
+        }
+      ]
+    },
+    {
       "id": "docs-changelog-docs",
       "path": "docs/CHANGELOG-DOCS.md",
       "title": "Documentation Changelog",
@@ -3729,7 +3844,7 @@
           "id": "docs-status#handoff-para-a-proxima-ia",
           "level": 2,
           "heading": "Handoff para a próxima IA",
-          "excerpt": "Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,"
+          "excerpt": "Para fechar o terminal e retomar depois, use `docs/25-ia-handoff.md`: ele contém"
         },
         {
           "id": "docs-status#decisoes-vigentes",
@@ -10331,6 +10446,14 @@
       "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
     },
     {
+      "id": "docs-12-changelog#handoff-operacional-para-a-proxima-ia-28-11-pr-72",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "Handoff operacional para a próxima IA (28/11) — PR #72",
+      "level": 3,
+      "excerpt": "- **Added:** `docs/25-ia-handoff.md` com commit exato do `develop`, estado dos servidores locais, comandos de retomada, leitura obrigatória, decisões vigentes, escopo bloqueado, checklist de execução, validação já feita e próximos passos."
+    },
+    {
       "id": "docs-12-changelog#added",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
@@ -12195,6 +12318,118 @@
       "excerpt": "- [Status](../STATUS.md)"
     },
     {
+      "id": "docs-25-ia-handoff#1-estado-exato-do-repositorio",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "1. Estado exato do repositório",
+      "level": 2,
+      "excerpt": "Sequência correta de entrega: branch semântica criada de `develop` atualizado →"
+    },
+    {
+      "id": "docs-25-ia-handoff#2-estado-do-ambiente-local-antes-de-fechar-o-terminal",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "2. Estado do ambiente local antes de fechar o terminal",
+      "level": 2,
+      "excerpt": "Estavam respondendo:"
+    },
+    {
+      "id": "docs-25-ia-handoff#3-leitura-obrigatoria-da-proxima-ia",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "3. Leitura obrigatória da próxima IA",
+      "level": 2,
+      "excerpt": "1. `/home/luis/Documents/GitHub/liahona/AGENTS.md`"
+    },
+    {
+      "id": "docs-25-ia-handoff#4-o-que-ja-esta-pronto-e-nao-deve-ser-refeito",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "4. O que já está pronto e não deve ser refeito",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-25-ia-handoff#produto-e-api",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "Produto e API",
+      "level": 3,
+      "excerpt": "- Busca pública em `/` e `/search`; detalhe público em `/opportunities/:id`."
+    },
+    {
+      "id": "docs-25-ia-handoff#frontend-visual",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "Frontend/visual",
+      "level": 3,
+      "excerpt": "- Shell pública e workspace com navegação inferior mobile, `safe-area`, `dvh`,"
+    },
+    {
+      "id": "docs-25-ia-handoff#5-decisoes-que-continuam-vigentes",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "5. Decisões que continuam vigentes",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-25-ia-handoff#6-o-que-esta-bloqueado-ou-fora-de-escopo",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "6. O que está bloqueado ou fora de escopo",
+      "level": 2,
+      "excerpt": "Não implementar “de fachada” sem decisão/contrato/ADR:"
+    },
+    {
+      "id": "docs-25-ia-handoff#7-como-executar-a-proxima-tarefa",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "7. Como executar a próxima tarefa",
+      "level": 2,
+      "excerpt": "1. Atualizar a base:"
+    },
+    {
+      "id": "docs-25-ia-handoff#8-validacao-ja-executada-neste-estado",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "8. Validação já executada neste estado",
+      "level": 2,
+      "excerpt": "- Backend: lint, **77/77** testes e build OK."
+    },
+    {
+      "id": "docs-25-ia-handoff#9-se-o-usuario-disser-esta-quebrado-de-novo",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "9. Se o usuário disser “está quebrado” de novo",
+      "level": 2,
+      "excerpt": "1. Rodar o smoke de `:5173` e `:3344`."
+    },
+    {
+      "id": "docs-25-ia-handoff#10-proximos-passos-sugeridos-em-ordem",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "10. Próximos passos sugeridos, em ordem",
+      "level": 2,
+      "excerpt": "1. **Nada de código novo antes do usuário confirmar o visual** nas rotas"
+    },
+    {
+      "id": "docs-25-ia-handoff#11-frase-de-status-para-responder-ao-usuario",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "11. Frase de status para responder ao usuário",
+      "level": 2,
+      "excerpt": "> Está salvo em `docs/25-ia-handoff.md`. O `develop` estava limpo em `2e8bd79`"
+    },
+    {
+      "id": "docs-25-ia-handoff#related-documents",
+      "documentId": "docs-25-ia-handoff",
+      "path": "docs/25-ia-handoff.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [Status](../STATUS.md)"
+    },
+    {
       "id": "docs-changelog-docs#consolidacao-final-2026-07-19",
       "documentId": "docs-changelog-docs",
       "path": "docs/CHANGELOG-DOCS.md",
@@ -12344,7 +12579,7 @@
       "path": "docs/STATUS.md",
       "heading": "Handoff para a próxima IA",
       "level": 2,
-      "excerpt": "Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,"
+      "excerpt": "Para fechar o terminal e retomar depois, use `docs/25-ia-handoff.md`: ele contém"
     },
     {
       "id": "docs-status#decisoes-vigentes",
@@ -16100,8 +16335,8 @@
     }
   ],
   "stats": {
-    "documents": 138,
-    "sections": 948,
+    "documents": 139,
+    "sections": 963,
     "implemented": 10,
     "planned": 0
   }

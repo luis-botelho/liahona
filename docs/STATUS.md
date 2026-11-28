@@ -24,9 +24,9 @@ last-reviewed: 2026-11-28
   OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
   `develop` pelo PR #66 e o formato mobile pelo PR #68. Restam apenas 3 avisos
   preexistentes do React Compiler em `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #71 —
-  `docs(product): especifica dinâmica híbrida e destaca publicação (#71)`.
-- **State:** PRs #61 a #71 mergeados em `develop`. A linha de base do MVP
+- **Última entrega integrada em `develop`:** PR #72 —
+  `docs: registra handoff operacional para retomada (#72)`.
+- **State:** PRs #61 a #72 mergeados em `develop`. A linha de base do MVP
   anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
   que não viraram contrato e continuam fora de escopo até decisão explícita.
 
@@ -54,6 +54,7 @@ last-reviewed: 2026-11-28
 | #69 | SEO, privacidade e refinamentos mobile |
 | #70 | Alinhamento da API local na porta 3344 e prevenção de telas vazias |
 | #71 | Especificação do MVP híbrido e atalhos de publicação para `WORKER`/`RECRUITER` |
+| #72 | Handoff operacional para fechar o terminal e retomar em outra IA |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -176,7 +177,10 @@ last-reviewed: 2026-11-28
 
 ## Handoff para a próxima IA
 
-Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
+Para fechar o terminal e retomar depois, use `docs/25-ia-handoff.md`: ele contém
+o commit exato, os comandos de subida dos servidores, as decisões vigentes e os
+próximos passos executáveis. Antes de mexer no front, leia nesta ordem:
+`AGENTS.md`, este `STATUS.md`, `docs/25-ia-handoff.md`,
 `docs/24-mvp-marketplace-spec.md`, `docs/frontDoFront/README.md`,
 `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e `docs/10-api.md`. A identidade visual vigente está em
 `docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,

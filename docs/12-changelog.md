@@ -179,6 +179,12 @@ Sempre que aplicável.
 - **Security:** itens do guia sem contrato ou decisão — empresas separadas, mensagens, demandas/propostas, salvar/alertas, moderação, blog, salário, status novos, múltiplos papéis e PWA — foram registrados como `[BLOQUEIO]`/`[FASE 2]`, sem fachada. ADR-019 e a migração Tailwind→Sass não foram alterados.
 - **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; QA headless em 375×812 e 320×700 com overflow/títulos/canonical/alvos/console OK (exceto o piso de 11–12 px já registrado); `git diff --check` e índice RAG atualizados.
 
+### Handoff operacional para a próxima IA (28/11) — PR #72
+
+- **Added:** `docs/25-ia-handoff.md` com commit exato do `develop`, estado dos servidores locais, comandos de retomada, leitura obrigatória, decisões vigentes, escopo bloqueado, checklist de execução, validação já feita e próximos passos.
+- **Changed:** `docs/STATUS.md` e `docs/README.md` passam a apontar o handoff operacional; índice RAG atualizado.
+- **Security:** o handoff reforça que não se deve reabrir auth, ADR-019, migração Tailwind→Sass, PWA ou funcionalidades sem contrato sem decisão explícita; auditoria de segredos continua sem imprimir valores e sem reescrita de histórico.
+
 ---
 
 # [0.1.2] - 2026-07-11
