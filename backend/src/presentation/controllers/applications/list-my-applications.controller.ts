@@ -23,7 +23,7 @@ export async function listMyApplicationsController(
           location: true,
           category: true,
           createdAt: true,
-          author: { select: { name: true } },
+          author: { select: { id: true, name: true } },
         },
       },
     },

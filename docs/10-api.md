@@ -247,6 +247,16 @@ Referência rápida dos endpoints implementados no MVP.
 | POST | `/auth/forgot-password` | público | Emite token opaco de 30 min (hash SHA-256 no banco) |
 | POST | `/auth/reset-password` | público | Redefine a senha e incrementa `tokenVersion` |
 
+## Avaliações e usuários
+
+| Método | Rota | Acesso | Descrição |
+|--------|------|--------|-----------|
+| GET | `/users/:id` | público | Dados públicos de perfil (sem e-mail/telefone) |
+| POST | `/reviews` | autenticado | Avalia conexão aprovada (nota 1–5, comentário); uma por oportunidade |
+| GET | `/reviews?userId=` | público | Histórico de avaliações recebidas + `summary` (média e total) |
+| GET | `/reviews/mine` | autenticado | Avaliações recebidas pelo usuário atual |
+| DELETE | `/reviews/:id` | autor da avaliação | Exclui a própria avaliação |
+
 ## Busca
 
 | Método | Rota | Acesso | Descrição |

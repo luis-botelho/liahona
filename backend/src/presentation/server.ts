@@ -10,6 +10,8 @@ import { resumeRoutes } from './routes/resume.routes.js';
 import { learningRoutes } from './routes/learning.routes.js';
 import { accountRoutes } from './routes/account.routes.js';
 import { searchRoutes } from './routes/search.routes.js';
+import { reviewsRoutes } from './routes/reviews.routes.js';
+import { usersRoutes } from './routes/users.routes.js';
 
 const corsOrigin = process.env.FRONTEND_URL
   ? process.env.FRONTEND_URL.split(',').map((origin) => origin.trim()).filter(Boolean)
@@ -40,3 +42,5 @@ await app.register(resumeRoutes);
 await app.register(learningRoutes);
 await app.register(accountRoutes);
 await app.register(searchRoutes);
+await app.register(reviewsRoutes);
+await app.register(usersRoutes);

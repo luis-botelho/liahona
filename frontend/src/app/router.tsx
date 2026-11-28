@@ -13,6 +13,7 @@ import { EditOpportunityPage } from "@/features/opportunities/pages/edit-opportu
 import { OpportunityDetailPage } from "@/features/opportunities/pages/opportunity-detail.page";
 import { PublicFeedPage } from "@/features/opportunities/pages/public-feed.page";
 import { SearchPage } from "@/features/search/pages/search.page";
+import { PublicReviewsPage } from "@/features/reviews/pages/public-reviews.page";
 import { OpportunityApplicationsPage } from "@/features/opportunities/pages/opportunity-applications.page";
 import { ProfilePage } from "@/features/profiles/pages/profile.page";
 import { CertificatePublicPage } from "@/features/learning/pages/certificate-public.page";
@@ -37,6 +38,10 @@ export const router = createBrowserRouter([
       {
         path: "/opportunities/:id",
         element: <OpportunityDetailPage />,
+      },
+      {
+        path: "/users/:userId/reviews",
+        element: <PublicReviewsPage />,
       },
     ],
   },
