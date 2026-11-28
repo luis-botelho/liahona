@@ -64,7 +64,7 @@ A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,
 tokens, classes e copy pelo CSS do `o site novo/` sem alterar contratos de API.
 A PR #68 adapta esse mesmo visual ao formato mobile (navegação inferior
 pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre as rotas que
-antes eram apenas aliases. A branch `feature/mobile-lgpd-seo` refina metadata por
+antes eram apenas aliases. O PR #69 refina metadata por
 rota, rastreabilidade dos cards/paginação, alvos de toque e o texto de
 privacidade para descrever a visibilidade real do perfil. O que restou está
 separado abaixo para impedir que intenção de protótipo vire promessa de produto.

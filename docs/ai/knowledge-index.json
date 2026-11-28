@@ -1827,9 +1827,9 @@
           "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
         },
         {
-          "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-branch-feature-mobile-lgpd-seo",
+          "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-pr-69",
           "level": 3,
-          "heading": "SEO, privacidade e refinamento mobile (28/11) — branch `feature/mobile-lgpd-seo`",
+          "heading": "SEO, privacidade e refinamento mobile (28/11) — PR #69",
           "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
         },
         {
@@ -3398,9 +3398,9 @@
           "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
         },
         {
-          "id": "docs-status#seo-privacidade-e-refinamento-mobile-branch-feature-mobile-lgpd-seo",
+          "id": "docs-status#seo-privacidade-e-refinamento-mobile-pr-69",
           "level": 2,
-          "heading": "SEO, privacidade e refinamento mobile (branch `feature/mobile-lgpd-seo`)",
+          "heading": "SEO, privacidade e refinamento mobile (PR #69)",
           "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
         },
         {
@@ -9985,10 +9985,10 @@
       "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
     },
     {
-      "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-branch-feature-mobile-lgpd-seo",
+      "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-pr-69",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
-      "heading": "SEO, privacidade e refinamento mobile (28/11) — branch `feature/mobile-lgpd-seo`",
+      "heading": "SEO, privacidade e refinamento mobile (28/11) — PR #69",
       "level": 3,
       "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
     },
@@ -11617,10 +11617,10 @@
       "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
     },
     {
-      "id": "docs-status#seo-privacidade-e-refinamento-mobile-branch-feature-mobile-lgpd-seo",
+      "id": "docs-status#seo-privacidade-e-refinamento-mobile-pr-69",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
-      "heading": "SEO, privacidade e refinamento mobile (branch `feature/mobile-lgpd-seo`)",
+      "heading": "SEO, privacidade e refinamento mobile (PR #69)",
       "level": 2,
       "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
     },

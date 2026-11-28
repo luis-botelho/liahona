@@ -151,7 +151,7 @@ Sempre que aplicável.
  - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
  - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
 
-### SEO, privacidade e refinamento mobile (28/11) — branch `feature/mobile-lgpd-seo`
+### SEO, privacidade e refinamento mobile (28/11) — PR #69
 
 - **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`.
 - **Added:** `useHashFocus` para foco/rolagem de âncoras, regra pura `canDeleteOwnAccount` no backend e testes de SEO, erro de API e exclusão de ADMIN.

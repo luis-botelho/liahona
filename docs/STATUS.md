@@ -24,9 +24,9 @@ last-reviewed: 2026-11-28
   OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
   `develop` pelo PR #66 e o formato mobile pelo PR #68. Restam apenas 3 avisos
   preexistentes do React Compiler em `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #68 —
-  `feat(frontend): formato mobile e telas adicionais (#68)` (`61bd019`).
-- **State:** PRs #61 a #68 mergeados em `develop`. A linha de base do MVP
+- **Última entrega integrada em `develop`:** PR #69 —
+  `feat(frontend): SEO, privacidade e refinamentos mobile (#69)`.
+- **State:** PRs #61 a #69 mergeados em `develop`. A linha de base do MVP
   anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
   que não viraram contrato e continuam fora de escopo até decisão explícita.
 
@@ -116,7 +116,7 @@ last-reviewed: 2026-11-28
   exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
   esse estado.
 
-## SEO, privacidade e refinamento mobile (branch `feature/mobile-lgpd-seo`)
+## SEO, privacidade e refinamento mobile (PR #69)
 
 - **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,
   canonical, `robots`, Open Graph e Twitter Cards no cliente; `/login`, `/admin`,

@@ -4693,7 +4693,7 @@ Sempre que aplicável.
  - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
  - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
 
-### SEO, privacidade e refinamento mobile (28/11) — branch `feature/mobile-lgpd-seo`
+### SEO, privacidade e refinamento mobile (28/11) — PR #69
 
 - **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`.
 - **Added:** `useHashFocus` para foco/rolagem de âncoras, regra pura `canDeleteOwnAccount` no backend e testes de SEO, erro de API e exclusão de ADMIN.
@@ -8529,9 +8529,9 @@ last-reviewed: 2026-11-28
   OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
   `develop` pelo PR #66 e o formato mobile pelo PR #68. Restam apenas 3 avisos
   preexistentes do React Compiler em `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #68 —
-  `feat(frontend): formato mobile e telas adicionais (#68)` (`61bd019`).
-- **State:** PRs #61 a #68 mergeados em `develop`. A linha de base do MVP
+- **Última entrega integrada em `develop`:** PR #69 —
+  `feat(frontend): SEO, privacidade e refinamentos mobile (#69)`.
+- **State:** PRs #61 a #69 mergeados em `develop`. A linha de base do MVP
   anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
   que não viraram contrato e continuam fora de escopo até decisão explícita.
 
@@ -8621,7 +8621,7 @@ last-reviewed: 2026-11-28
   exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
   esse estado.
 
-## SEO, privacidade e refinamento mobile (branch `feature/mobile-lgpd-seo`)
+## SEO, privacidade e refinamento mobile (PR #69)
 
 - **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,
   canonical, `robots`, Open Graph e Twitter Cards no cliente; `/login`, `/admin`,
@@ -14680,7 +14680,7 @@ A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,
 tokens, classes e copy pelo CSS do `o site novo/` sem alterar contratos de API.
 A PR #68 adapta esse mesmo visual ao formato mobile (navegação inferior
 pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre as rotas que
-antes eram apenas aliases. A branch `feature/mobile-lgpd-seo` refina metadata por
+antes eram apenas aliases. O PR #69 refina metadata por
 rota, rastreabilidade dos cards/paginação, alvos de toque e o texto de
 privacidade para descrever a visibilidade real do perfil. O que restou está
 separado abaixo para impedir que intenção de protótipo vire promessa de produto.
