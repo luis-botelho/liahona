@@ -3356,9 +3356,9 @@
           "excerpt": ""
         },
         {
-          "id": "docs-status#entregas-61-e-62-mergeadas-em-develop",
+          "id": "docs-status#entregas-61-a-64-mergeadas-em-develop",
           "level": 2,
-          "heading": "Entregas #61 e #62 (mergeadas em `develop`)",
+          "heading": "Entregas #61 a #64 (mergeadas em `develop`)",
           "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
         },
         {
@@ -11198,10 +11198,10 @@
       "excerpt": ""
     },
     {
-      "id": "docs-status#entregas-61-e-62-mergeadas-em-develop",
+      "id": "docs-status#entregas-61-a-64-mergeadas-em-develop",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
-      "heading": "Entregas #61 e #62 (mergeadas em `develop`)",
+      "heading": "Entregas #61 a #64 (mergeadas em `develop`)",
       "level": 2,
       "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
     },

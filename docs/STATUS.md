@@ -22,9 +22,9 @@ last-reviewed: 2026-11-28
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Correções de UX/acessibilidade aplicadas e validadas.
-- **Última entrega integrada em `develop`:** PR #62 —
-  `security: fix auth rate limit keying and admin audit logs (#62)`.
-- **State:** PRs #61 e #62 mergeados em `develop`; sem trabalho em andamento.
+- **Última entrega integrada em `develop`:** PR #64 —
+  `docs: add frontend redesign briefing (#64)`.
+- **State:** PRs #61 a #64 mergeados em `develop`; sem trabalho em andamento.
   A linha de base do MVP anterior é `cd121f1` (#60).
 
 ## Entregas recentes em `develop`
@@ -42,8 +42,10 @@ last-reviewed: 2026-11-28
 | #60 | Sincronização final de documentação |
 | #61 | Handoff para IA, ADR-021 a ADR-024, segurança/UX e CI com Postgres |
 | #62 | Correção da chave do rate limit, logs ADMIN e Vitest 5 no backend |
+| #63 | Sincronização final do STATUS e índice RAG |
+| #64 | Briefing de frontend para redesenho da interface |
 
-## Entregas #61 e #62 (mergeadas em `develop`)
+## Entregas #61 a #64 (mergeadas em `develop`)
 
 - **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com
   agentes, comandos e skills, `docs/STATUS.md`, `docs/13-runbook.md`,
@@ -51,6 +53,9 @@ last-reviewed: 2026-11-28
   `scripts/build-knowledge-index.mjs`.
 - **Bootstrap ADMIN (ADR-021):** `npm run db:bootstrap-admin`, seed demo com
   `admin@liahona.app`, seed bloqueado fora de `NODE_ENV=development`.
+- **Briefing de frontend:** `docs/frontend-brief.md` reúne essência, personas,
+  rotas obrigatórias, direção visual, regras de acessibilidade/consentimento,
+  restrições técnicas e um prompt resumido para redesenhar a interface.
 - **Segurança (ADR-024):** segredo JWT validado (placeholder rejeitado),
   `JWT_EXPIRES_IN` restrito, rate limit global e em auth (5/15 min por IP+e-mail),
   headers de segurança, CORS obrigatório em produção, error handler que não vaza
