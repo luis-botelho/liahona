@@ -8,10 +8,11 @@ import type { WorkerProfileInput } from "../types/worker-profile";
 
 export const workerProfileQueryKey = ["profile", "worker"] as const;
 
-export function useWorkerProfileQuery() {
+export function useWorkerProfileQuery(enabled = true) {
   return useQuery({
     queryKey: workerProfileQueryKey,
     queryFn: getWorkerProfile,
+    enabled,
   });
 }
 

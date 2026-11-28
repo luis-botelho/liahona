@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useCertificateQuery } from "../hooks/use-learning";
 
 function formatDate(isoDate: string): string {
@@ -14,6 +15,18 @@ function formatDate(isoDate: string): string {
 export function CertificatePublicPage() {
   const { code = "" } = useParams();
   const certificate = useCertificateQuery(code);
+
+  // Certificado contém nome de pessoa: não deve entrar no índice de busca.
+  usePageMeta({
+    title: certificate.data
+      ? `Certificado de ${certificate.data.worker.name}`
+      : "Verificar certificado",
+    description: certificate.data
+      ? `Certificado de conclusão do curso ${certificate.data.course.title}, emitido pelo LIA.`
+      : "Verifique a autenticidade de um certificado de conclusão do LIA.",
+    path: `/certificates/${code}`,
+    indexable: false,
+  });
 
   return (
     <div className="lia-app flex min-h-screen flex-col items-center justify-center px-4 py-12">
@@ -32,10 +45,10 @@ export function CertificatePublicPage() {
                 Tentar novamente
               </Button>
               <Button
-                render={<Link to="/learning" />}
+                render={<Link to="/" />}
                 variant="ghost"
               >
-                Voltar para Aprender
+                Voltar para o mural
               </Button>
             </div>
           </div>
@@ -50,9 +63,9 @@ export function CertificatePublicPage() {
         {certificate.isSuccess && (
           <div className="screen-panel overflow-hidden p-0">
             <div className="border-b border-[#e9e7e1] bg-[#0d454d] px-8 py-6 text-center">
-              <p className="text-sm font-medium uppercase tracking-widest text-primary-foreground/80">
+              <h1 className="text-sm font-medium uppercase tracking-widest text-primary-foreground/80">
                 Certificado de conclusão
-              </p>
+              </h1>
               <p className="mt-3 text-3xl font-bold tracking-tight text-primary-foreground">
                 LIA
               </p>

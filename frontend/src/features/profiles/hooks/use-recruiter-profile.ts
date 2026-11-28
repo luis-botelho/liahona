@@ -8,10 +8,11 @@ import type { RecruiterProfileInput } from "../types/recruiter-profile";
 
 export const recruiterProfileQueryKey = ["profile", "recruiter"] as const;
 
-export function useRecruiterProfileQuery() {
+export function useRecruiterProfileQuery(enabled = true) {
   return useQuery({
     queryKey: recruiterProfileQueryKey,
     queryFn: getRecruiterProfile,
+    enabled,
   });
 }
 

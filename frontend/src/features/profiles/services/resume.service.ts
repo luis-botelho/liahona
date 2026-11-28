@@ -1,3 +1,4 @@
+import { downloadBlob } from "@/lib/download";
 import { api } from "@/services/api";
 
 function extractFilename(contentDisposition: string | undefined): string | null {
@@ -18,12 +19,5 @@ export async function downloadResumePdf(opportunityId?: string): Promise<void> {
     extractFilename(response.headers["content-disposition"]) ??
     "curriculo-lia.pdf";
 
-  const url = URL.createObjectURL(response.data as Blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  downloadBlob(response.data as Blob, filename);
 }

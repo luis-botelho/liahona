@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const DATA_USED = [
   "Conta e perfil: nome, e-mail, cidade, habilidades e o que você escolhe mostrar.",
@@ -20,8 +21,15 @@ const RIGHTS = [
 export function PrivacyPage() {
   const { user } = useAuth();
   const panelHref = user
-    ? "/profile#privacy-lgpd"
+    ? "#privacy-lgpd"
     : "/login?returnTo=%2Fprivacy";
+
+  usePageMeta({
+    title: "Privacidade e dados",
+    description:
+      "Saiba quais dados o LIA guarda, como compartilhar seu perfil e como exportar ou excluir suas informações.",
+    path: "/privacy",
+  });
 
   return (
     <>
@@ -64,8 +72,10 @@ export function PrivacyPage() {
           <div className="inline-information">
             <span aria-hidden="true"><ShieldCheck size={15} /></span>
             <p>
-              Seu perfil não fica exposto na internet. Contratantes veem
-              informações relevantes quando há interesse em uma oportunidade.
+              Nome, foto, cidade e habilidades que você preencheu podem aparecer
+              para a comunidade. Quando você ativa a opção de aparecer para
+              contratantes, seu perfil entra na busca de profissionais. Seu
+              WhatsApp só aparece quando você autoriza.
             </p>
           </div>
 
@@ -96,8 +106,12 @@ export function PrivacyPage() {
           </ul>
 
           <div className="privacy-actions">
-            <span><Download size={15} aria-hidden="true" /> Exportar dados</span>
-            <span><Trash2 size={15} aria-hidden="true" /> Excluir conta</span>
+            <Link to={panelHref}>
+              <Download size={15} aria-hidden="true" /> Exportar dados
+            </Link>
+            <Link to={panelHref}>
+              <Trash2 size={15} aria-hidden="true" /> Excluir conta
+            </Link>
           </div>
 
           <p className="privacy-disclaimer">

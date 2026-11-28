@@ -24,7 +24,9 @@ export function ProtectedRoute({
   }
 
   if (!isAuthenticated) {
-    const returnTo = `${location.pathname}${location.search}`;
+    // Não preserva a query: termos de busca podem conter dados pessoais e
+    // acabariam no histórico de /login?returnTo=... e em logs da API.
+    const returnTo = location.pathname;
     return (
       <Navigate
         to={buildReturnToHref("/login", returnTo)}

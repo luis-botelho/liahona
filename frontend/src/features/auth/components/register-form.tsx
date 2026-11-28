@@ -77,7 +77,11 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
       setConfirmation("Conta criada. Entrando no LIA...");
       navigate(returnTo ?? "/dashboard", { replace: true });
     } catch (error) {
-      const message = getApiErrorMessage(error, "Não foi possível criar sua conta.");
+      const message = getApiErrorMessage(
+        error,
+        "Não foi possível criar sua conta com esses dados.",
+        [409],
+      );
       setApiError(message);
       // O hook de registro já exibe a mensagem de erro da API.
     }

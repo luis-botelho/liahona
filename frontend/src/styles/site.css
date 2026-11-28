@@ -467,7 +467,7 @@ textarea {
   gap: 8px;
   margin-top: 15px;
 }
-.privacy-actions span {
+.privacy-actions a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -478,9 +478,306 @@ textarea {
   background: #f5f7f1;
   font-size: 10px;
 }
+.privacy-panel-hint {
+  margin: 0 0 10px;
+  color: #7e8a83;
+  font-size: 12px;
+  line-height: 1.65;
+}
 .privacy-disclaimer {
   margin-top: 14px;
   color: #8a948e;
   font-size: 9px;
   line-height: 1.6;
+}
+
+/* Prioridade mobile: toque confortável, leitura e ancoragem abaixo do topo. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: calc(76px + env(safe-area-inset-top));
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  .topbar .brand,
+  .auth-header .brand,
+  .login-link,
+  .mobile-menu-button,
+  .workspace-menu-button,
+  .top-notification,
+  .save-button,
+  .detail-save,
+  .password-toggle,
+  .mini-arrow,
+  .application-card > .mini-arrow,
+  .search-submit,
+  .search-location,
+  .back-to-results,
+  .auth-back,
+  .section-link,
+  .text-action,
+  .details-link,
+  .footer-nav a,
+  .footer a,
+  .privacy-actions a,
+  .load-more,
+  .type-tab,
+  .category-chip,
+  .filter-button,
+  .workspace-nav-link,
+  .nav-link,
+  .tip-card a,
+  .auth-card a,
+  .auth-footer a,
+  .breadcrumb a,
+  .dashboard-callout .button,
+  .button-small,
+  .sort-button,
+  .mini-opportunity-title,
+  .detail-posted a,
+  .detail-tip a,
+  .employer-tip a,
+  .auth-options a,
+  .auth-switch a,
+  .consent-auth a,
+  .sidebar-help a,
+  .sidebar-user a,
+  .side-stat-card a,
+  .side-profile-card a,
+  .privacy-card a,
+  .profile-completion a,
+  .workspace-brand .brand,
+  .candidate-actions button,
+  .candidate-actions .button,
+  .employer-opportunity-card > .button,
+  .employer-opportunity-card > a,
+  .editable-tag,
+  .suggested-skills button,
+  .add-skill button,
+  .button-outline,
+  .button-dark {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar .brand,
+  .auth-header .brand,
+  .login-link,
+  .mobile-menu-button,
+  .workspace-menu-button,
+  .top-notification,
+  .save-button,
+  .detail-save,
+  .password-toggle,
+  .mini-arrow,
+  .application-card > .mini-arrow,
+  .search-submit {
+    min-width: 44px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not(.toggle-setting input),
+  select,
+  textarea,
+  .search-control,
+  .add-skill input {
+    min-height: 44px;
+  }
+  .field input,
+  .field select {
+    height: 44px;
+  }
+  .preview-sheet,
+  .lia-sidebar,
+  .modal-backdrop {
+    overscroll-behavior: contain;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #b46b4c;
+    outline-offset: 2px;
+  }
+  .is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not(.toggle-setting input),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .eyebrow,
+  .section-eyebrow,
+  .screen-eyebrow,
+  .workspace-label,
+  .auth-eyebrow,
+  .profile-kicker {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .hero-note,
+  .art-caption,
+  .location-chip,
+  .auth-back,
+  .auth-pitch-note,
+  .remember-option,
+  .sidebar-help a,
+  .user-avatar,
+  .sidebar-user small,
+  .breadcrumb,
+  .demo-pill,
+  .mini-opportunity-title,
+  .sort-button,
+  .trust-item small,
+  .footer > span:nth-child(2),
+  .detail-posted,
+  .detail-save,
+  .company-mark,
+  .employer-list-meta,
+  .employer-stats article > small,
+  .application-summary > div > span:last-child,
+  .card-meta,
+  .source-label,
+  .company-name,
+  .card-details,
+  .mini-card-meta,
+  .mini-company,
+  .mini-location,
+  .detail-company-row strong,
+  .detail-company-row > div > span,
+  .detail-posted,
+  .detail-facts,
+  .detail-content-block > p,
+  .application-date,
+  .application-status,
+  .results-count,
+  .notification-card p,
+  .notification-card small,
+  .review-card p,
+  .review-author strong,
+  .review-author span,
+  .review-count,
+  .review-role,
+  .inline-information p,
+  .privacy-content .screen-panel p,
+  .privacy-checklist li,
+  .privacy-disclaimer,
+  .panel-heading p,
+  .field,
+  .field small,
+  .side-stat-card > p,
+  .side-stat-card > a,
+  .profile-identity span,
+  .sidebar-help p,
+  .workspace-nav-link,
+  .demo-notice,
+  .employer-list-meta,
+  .employer-tip p,
+  .employer-tip > a,
+  .form-submit-row span,
+  .profile-save-row > span,
+  .completion-note,
+  .privacy-card p,
+  .privacy-card a,
+  .preview-date,
+  .preview-note {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .detail-facts strong,
+  .employer-stats article > small,
+  .application-summary > div > span:last-child,
+  .profile-progress,
+  .side-profile-card > div:nth-child(2) > span,
+  .quote-credit {
+    font-size: 11px;
+  }
+  .type-label,
+  .skill-tag,
+  .editable-tag,
+  .featured-label {
+    font-size: 11px;
+  }
+  .button,
+  .button-outline,
+  .button-dark,
+  .section-link,
+  .text-action,
+  .details-link {
+    font-size: 12px;
+  }
+  .card-details,
+  .company-name,
+  .source-label,
+  .mini-card-meta,
+  .mini-company,
+  .mini-location,
+  .detail-facts,
+  .application-date,
+  .results-count {
+    color: #5c706b;
+  }
+  /* Piso de leitura para rótulos herdados do CSS portado: sem achatar títulos. */
+  .screen-panel :is(p, span, small, strong, b, li, a, label, button),
+  .auth-card :is(p, span, small, strong, b, a, label, button),
+  .auth-pitch :is(p, span, small, strong, b, a),
+  .auth-footer :is(span, a),
+  .workspace-content :is(p, small, strong, b, a, li, label, button),
+  .lia-sidebar :is(p, span, small, strong, b, a, button),
+  .detail-main :is(p, small, strong, b, a),
+  .opportunity-card :is(span, small, strong, b, a, button),
+  .review-card :is(p, small, strong, b, a),
+  .candidate-card :is(span, small, strong, b),
+  .tip-card :is(p, a, span),
+  .trust-item :is(small, strong),
+  .footer :is(span, a, small),
+  .mobile-bottom-nav a {
+    font-size: max(11px, 1em);
+  }
+  .type-tab,
+  .tab-count,
+  .apply-status,
+  .apply-disclaimer,
+  .callout-kicker,
+  .dashboard-callout .button,
+  .side-profile-avatar,
+  .profile-progress-caption,
+  .tip-top,
+  .suggested-skills,
+  .candidate-actions .button,
+  .employer-opportunity-card > .button,
+  .mobile-bottom-nav a,
+  .auth-demo-note,
+  .candidate-status,
+  .candidate-rating,
+  .candidate-role,
+  .candidate-skills span,
+  .apply-meta,
+  .detail-safety-note p,
+  .source-disclaimer,
+  .interest-success,
+  .modal-disclaimer {
+    font-size: 11px;
+  }
+  .dashboard-callout :is(span, small, strong, a, button),
+  .employer-stats article :is(span, small),
+  .candidate-card :is(span, small, strong, button),
+  .apply-card :is(span, small, strong, p, a),
+  .detail-main :is(span, small, strong, p, a),
+  .opportunity-section :is(b, small, strong) {
+    font-size: max(11px, 1em);
+  }
 }

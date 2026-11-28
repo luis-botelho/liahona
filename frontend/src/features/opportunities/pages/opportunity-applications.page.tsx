@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/query-state";
 import { safeExternalHref } from "@/lib/safe-url";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { ApplicationStatusControl } from "@/features/applications/components/application-status-control";
 import { APPLICATION_STATUS_LABELS } from "@/features/applications/types/application";
 import { ReviewForm } from "@/features/reviews/components/review-form";
@@ -59,6 +60,14 @@ export function OpportunityApplicationsPage() {
   const applications = useOpportunityApplicationsQuery(id);
   const [reviewed, setReviewed] = useState<Set<string>>(new Set());
   const [term, setTerm] = useState("");
+
+  usePageMeta({
+    title: detail.data
+      ? `Interessados em ${detail.data.title}`
+      : "Pessoas interessadas",
+    path: `/opportunities/${id ?? ""}/applications`,
+    indexable: false,
+  });
 
   const filteredApplications = (applications.data ?? []).filter((application) => {
     const profile = application.worker.workerProfile;

@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, Star } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { buildWhatsAppUrl } from "@/features/opportunities/lib/whatsapp";
 import { safeExternalHref, safeHttpUrl } from "@/lib/safe-url";
 
@@ -43,8 +44,8 @@ function ProfileCard({ user }: { user: PublicUser }) {
     (user.role === "RECRUITER" ? "Recrutador" : "Profissional");
   const avatarSrc = safeHttpUrl(user.avatarUrl ?? "");
   const whatsapp = profile?.whatsapp ?? null;
-  // Fail closed: mostra o contato apenas quando o consentimento é explícito.
-  const showWhatsapp = Boolean(whatsapp) && profile?.whatsappOptIn === true;
+  // O backend já devolve o contato somente com opt-in e visibilidade ativos.
+  const showWhatsapp = Boolean(whatsapp);
   const whatsappHref = safeExternalHref(
     buildWhatsAppUrl(whatsapp ?? "", user.name) ?? "",
   );
@@ -64,7 +65,7 @@ function ProfileCard({ user }: { user: PublicUser }) {
   return (
     <section className="screen-panel">
       <div className="profile-identity">
-        <div className="profile-avatar-large" aria-hidden="true">
+        <div className="profile-avatar-large">
           {avatarSrc ? (
             <img
               src={avatarSrc}
@@ -72,7 +73,7 @@ function ProfileCard({ user }: { user: PublicUser }) {
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           ) : (
-            initials
+            <span aria-hidden="true">{initials}</span>
           )}
         </div>
         <div>
@@ -134,6 +135,15 @@ export function PublicReviewsPage() {
   const summary = reviews.data?.summary;
   const count = summary?.count ?? 0;
   const average = summary?.average ?? 0;
+
+  usePageMeta({
+    title: user.data
+      ? `Avaliações de ${user.data.name}`
+      : "Perfil e avaliações",
+    description:
+      "Conheça a reputação e as avaliações de quem usa a comunidade LIA.",
+    path: `/users/${userId ?? ""}/reviews`,
+  });
 
   return (
     <>

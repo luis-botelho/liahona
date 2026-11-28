@@ -20,6 +20,7 @@ import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react
 
 import { BrandMark } from "@/components/layout/brand-mark";
 import { MobileTabBar, type MobileTab } from "@/components/layout/mobile-tab-bar";
+import { useHashFocus } from "@/hooks/use-hash-focus";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
 import { cn } from "@/lib/utils";
@@ -40,9 +41,7 @@ export function AppLayout() {
   const unread = useUnreadCountQuery(Boolean(user));
   const unreadCount = unread.data ?? 0;
 
-  useEffect(() => {
-    mainRef.current?.focus();
-  }, [location.pathname]);
+  useHashFocus(mainRef);
 
   useEffect(() => {
     if (!menuOpen) return;

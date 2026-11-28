@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { ArrowRight, Bookmark, Clock3, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -20,6 +21,24 @@ export function PublicOpportunityCard({
   const detailHref = `/opportunities/${opportunity.id}`;
   const openPreview = () => onPreview?.(opportunity.id);
 
+  // No mobile o link continua no DOM (rastreável); apenas a navegação é
+  // interceptada para abrir a prévia em bottom sheet.
+  function handleDetailClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (!onPreview) return;
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    openPreview();
+  }
+
   return (
     <article className="opportunity-card">
       <span
@@ -41,19 +60,13 @@ export function PublicOpportunityCard({
           </span>
         </div>
 
-        {onPreview ? (
-          <button
-            type="button"
-            className="opportunity-title"
-            onClick={openPreview}
-          >
-            {opportunity.title}
-          </button>
-        ) : (
-          <Link className="opportunity-title" to={detailHref}>
-            {opportunity.title}
-          </Link>
-        )}
+        <Link
+          className="opportunity-title"
+          to={detailHref}
+          onClick={handleDetailClick}
+        >
+          {opportunity.title}
+        </Link>
         <div className="company-name">{opportunity.author.name}</div>
 
         <div className="card-details">
@@ -82,19 +95,13 @@ export function PublicOpportunityCard({
               </span>
             ))}
           </div>
-          {onPreview ? (
-            <button
-              type="button"
-              className="details-link"
-              onClick={openPreview}
-            >
-              Ver detalhes <ArrowRight size={14} aria-hidden="true" />
-            </button>
-          ) : (
-            <Link className="details-link" to={detailHref}>
-              Ver detalhes <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          )}
+          <Link
+            className="details-link"
+            to={detailHref}
+            onClick={handleDetailClick}
+          >
+            Ver detalhes <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

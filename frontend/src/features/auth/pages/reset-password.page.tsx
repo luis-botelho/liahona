@@ -6,6 +6,7 @@ import { AuthShell } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { getApiErrorMessage } from "@/lib/api-error";
 
 import { resetPassword } from "../services/auth.service";
@@ -18,6 +19,13 @@ export function ResetPasswordPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isPending, setIsPending] = useState(false);
+
+  usePageMeta({
+    title: "Definir nova senha",
+    description: "Escolha uma nova senha para acessar sua conta LIA.",
+    path: "/reset-password",
+    indexable: false,
+  });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

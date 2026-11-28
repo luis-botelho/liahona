@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { ArrowRight, BriefcaseBusiness, Search } from "lucide-react";
 
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   APPLICATION_STATUS_LABELS,
   type ApplicationStatus,
@@ -18,6 +19,13 @@ export function MyApplicationsPage() {
   const { user } = useAuth();
   const applications = useMyApplicationsQuery();
   const [filter, setFilter] = useState<StatusFilter>("Todas");
+
+  usePageMeta({
+    title: "Minhas candidaturas",
+    description: "Acompanhe o andamento das oportunidades que você procurou.",
+    path: "/applications",
+    indexable: false,
+  });
 
   const items = applications.data ?? NO_APPLICATIONS;
 

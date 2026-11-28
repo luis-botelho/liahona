@@ -2,8 +2,17 @@ import { Link } from "react-router-dom";
 import { Shield } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 export function ForbiddenPage() {
+  usePageMeta({
+    title: "Acesso restrito",
+    description: "Esta área não está disponível para a conta atual.",
+    path: "/403",
+    indexable: false,
+    robots: "noindex, follow",
+  });
+
   return (
     <section className="screen-heading mx-auto max-w-2xl flex-col items-center text-center">
       <div>

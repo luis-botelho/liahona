@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { usePageMeta } from "@/hooks/use-page-meta";
+
 import {
   useDeleteNotificationMutation,
   useMarkAllNotificationsReadMutation,
@@ -38,6 +40,13 @@ function formatDate(value: string): string {
 export function NotificationsPage() {
   const [page, setPage] = useState(1);
   const notifications = useNotificationsQuery(page);
+
+  usePageMeta({
+    title: "Notificações",
+    description: "Seus avisos sobre oportunidades, candidaturas e avaliações.",
+    path: "/notifications",
+    indexable: false,
+  });
   const markRead = useMarkNotificationReadMutation();
   const markAll = useMarkAllNotificationsReadMutation();
   const remove = useDeleteNotificationMutation();

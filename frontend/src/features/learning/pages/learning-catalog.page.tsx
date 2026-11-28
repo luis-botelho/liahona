@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Check } from "lucide-react";
 
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 import {
   useCoursesQuery,
@@ -100,6 +101,13 @@ export function LearningCatalogPage() {
   const { user } = useAuth();
   const courses = useCoursesQuery();
   const recommended = useRecommendedCoursesQuery();
+
+  usePageMeta({
+    title: "Aprender e evoluir",
+    description: "Cursos gratuitos para desenvolver habilidades e o perfil profissional.",
+    path: "/learning",
+    indexable: false,
+  });
 
   const showRecommended = user?.role === "WORKER" && recommended.isSuccess;
 
