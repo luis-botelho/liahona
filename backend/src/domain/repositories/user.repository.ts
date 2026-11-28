@@ -5,7 +5,7 @@ export interface UserRepository {
     id: string;
     name: string;
     email: string;
-    role: 'WORKER' | 'RECRUITER';
+    role: 'WORKER' | 'RECRUITER' | 'ADMIN';
     createdAt: Date;
     updatedAt: Date;
   }>;
@@ -15,7 +15,7 @@ export interface UserRepository {
     name: string;
     email: string;
     password: string;
-    role: 'WORKER' | 'RECRUITER';
+    role: 'WORKER' | 'RECRUITER' | 'ADMIN';
     createdAt: Date;
     updatedAt: Date;
   } | null>;

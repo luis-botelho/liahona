@@ -20,6 +20,21 @@ export async function exportMyDataController(
   let enrollments: unknown[] = [];
   let certificates: unknown[] = [];
 
+  const [reviewsWritten, reviewsReceived, notifications] = await Promise.all([
+    prisma.review.findMany({
+      where: { authorId: user.id },
+      include: { opportunity: { select: { id: true, title: true } } },
+    }),
+    prisma.review.findMany({
+      where: { targetId: user.id },
+      include: { opportunity: { select: { id: true, title: true } } },
+    }),
+    prisma.notification.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: 'desc' },
+    }),
+  ]);
+
   if (user.role === 'WORKER') {
     [applications, enrollments, certificates] = await Promise.all([
       prisma.application.findMany({
@@ -75,6 +90,8 @@ export async function exportMyDataController(
         name: user.name,
         email: user.email,
         role: user.role,
+        notifyByEmail: user.notifyByEmail,
+        notifyByWhatsapp: user.notifyByWhatsapp,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
@@ -84,6 +101,9 @@ export async function exportMyDataController(
       applications,
       enrollments,
       certificates,
+      reviewsWritten,
+      reviewsReceived,
+      notifications,
     },
   });
 }

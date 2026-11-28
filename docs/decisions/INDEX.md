@@ -30,6 +30,8 @@ last-reviewed: 2026-07-18
 | ADR-016 | [ADR-016 - Estratégia de Data Fetching](./ADR-016-data-fetching.md) | Documento de architecture do projeto LIA. | architecture | architecture, adr-016-data-fetching |
 | ADR-017 | [ADR-017 - Authentication Session Strategy](./ADR-017-authentication-session-strategy.md) | Documento de architecture do projeto LIA. | architecture | architecture, adr-017-authentication-session-strategy |
 | ADR-018 | [ADR-018 - User Identity and Capability Model](./ADR-018-user-capability-model.md) | Documento de architecture do projeto LIA. | architecture | architecture, adr-018-user-capability-model |
+| ADR-019 | [ADR-019 - Session Strategy Revision](./ADR-019-session-strategy-revision.md) | Bearer JWT em localStorage com revogação por jti e tokenVersion. | architecture | architecture, adr-019-session-strategy-revision |
+| ADR-020 | [ADR-020 - Admin Role and Platform Governance](./ADR-020-admin-role.md) | Papel ADMIN transitório, restrito à governança, nunca atribuível no cadastro. | architecture | architecture, adr-020-admin-role |
 
 ---
 

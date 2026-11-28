@@ -23,6 +23,8 @@ import { LearningCatalogPage } from "@/features/learning/pages/learning-catalog.
 
 import { ProtectedRoute } from "@/components/routes/protected-route";
 import { RecruiterRoute } from "@/components/routes/recruiter-route";
+import { AdminRoute } from "@/components/routes/admin-route";
+import { AdminPage } from "@/features/admin/pages/admin.page";
 
 export const router = createBrowserRouter([
   {
@@ -76,6 +78,14 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard",
         element: <DashboardPage />,
+      },
+      {
+        path: "/admin",
+        element: (
+          <AdminRoute>
+            <AdminPage />
+          </AdminRoute>
+        ),
       },
       {
         path: "/profile",

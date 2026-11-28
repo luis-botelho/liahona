@@ -373,6 +373,24 @@ O certificado só é emitido quando todas as aulas do curso são concluídas. O 
 
 Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador.
 
+## Administração (ADMIN)
+
+Todas as rotas exigem `role = ADMIN`. O cadastro público nunca aceita `ADMIN`; a promoção é feita por um administrador autenticado.
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| GET | `/admin/overview` | Contadores gerais (usuários, publicações, candidaturas, avaliações) |
+| GET | `/admin/users?page=&pageSize=&q=&role=` | Lista usuários (sem senha) com contadores e paginação |
+| PATCH | `/admin/users/:id/role` | Altera o papel e revoga sessões via `tokenVersion` |
+| DELETE | `/admin/users/:id` | Exclui usuário e dados associados em cascata |
+| GET | `/admin/opportunities?page=&pageSize=&q=&status=` | Lista todas as publicações com autor e total de interessados |
+| PATCH | `/admin/opportunities/:id/status` | Reabre ou encerra uma publicação |
+| DELETE | `/admin/opportunities/:id` | Remove publicação, candidaturas e avaliações associadas |
+| GET | `/admin/settings` | Lista configurações (`platformName`, `supportEmail`, `maintenanceMode`) |
+| PUT | `/admin/settings` | Atualiza uma configuração permitida, com validação de valor |
+
+Um administrador não pode alterar ou excluir a própria conta, e a plataforma mantém ao menos um `ADMIN` (ADR-020).
+
 ## Health
 
 | Método | Rota | Acesso | Descrição |
