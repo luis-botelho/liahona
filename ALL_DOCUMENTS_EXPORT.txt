@@ -8376,6 +8376,8 @@ last-reviewed: 2026-11-28
   ferramentas Prisma 7 (`@prisma/config`/`effect`), que é dependência runtime de
   `@prisma/client` 7 e não é expedida como serviço; nenhum advisory `critical`.
 - **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
+- **Build do frontend:** único aviso restante é o tamanho do bundle principal
+  (~688 kB); sem erro. Code-splitting fica como melhoria futura.
 
 ## Próximos passos priorizados
 
