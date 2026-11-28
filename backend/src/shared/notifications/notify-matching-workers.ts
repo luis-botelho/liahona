@@ -1,6 +1,7 @@
 import { prisma } from '../../infrastructure/database/prisma.js';
 import { scoreOpportunity } from '../matching/match.js';
 import { sendWhatsAppOpportunityNotification } from '../whatsapp/whatsapp-notification.service.js';
+import { notify } from './notify.js';
 
 interface NotifiableOpportunity {
   id: string;
@@ -18,15 +19,15 @@ export async function notifyMatchingWorkers(
   const workers = await prisma.user.findMany({
     where: {
       role: 'WORKER',
-      workerProfile: {
-        whatsappOptIn: true,
-        whatsapp: { not: null },
-      },
+      workerProfile: { isNot: null },
     },
     select: {
+      id: true,
+      notifyByWhatsapp: true,
       workerProfile: {
         select: {
           whatsapp: true,
+          whatsappOptIn: true,
           skills: true,
           interests: true,
           city: true,
@@ -35,22 +36,39 @@ export async function notifyMatchingWorkers(
     },
   });
 
-  const promises = workers
-    .map((worker) => {
-      const profile = worker.workerProfile;
+  const tasks: Promise<unknown>[] = [];
 
-      if (!profile?.whatsapp) return null;
+  for (const worker of workers) {
+    const profile = worker.workerProfile;
 
-      const { matchScore } = scoreOpportunity(opportunity, profile);
+    if (!profile) continue;
 
-      if (matchScore < MATCH_THRESHOLD) return null;
+    const { matchScore } = scoreOpportunity(opportunity, profile);
 
-      return sendWhatsAppOpportunityNotification(profile.whatsapp, {
-        title: opportunity.title,
-        location: opportunity.location,
-      });
-    })
-    .filter((promise): promise is Promise<void> => promise !== null);
+    if (matchScore < MATCH_THRESHOLD) continue;
 
-  await Promise.allSettled(promises);
+    tasks.push(
+      notify({
+        userId: worker.id,
+        type: 'NEW_OPPORTUNITY',
+        title: `Nova oportunidade: ${opportunity.title}`,
+        body: `Há uma nova oportunidade com ${matchScore}% de compatibilidade com seu perfil.`,
+      }),
+    );
+
+    if (
+      worker.notifyByWhatsapp &&
+      profile.whatsappOptIn &&
+      profile.whatsapp
+    ) {
+      tasks.push(
+        sendWhatsAppOpportunityNotification(profile.whatsapp, {
+          title: opportunity.title,
+          location: opportunity.location,
+        }),
+      );
+    }
+  }
+
+  await Promise.allSettled(tasks);
 }

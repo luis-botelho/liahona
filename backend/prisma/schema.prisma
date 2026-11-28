@@ -20,6 +20,10 @@ model User {
   /// Incrementado quando a credencial muda; tokens antigos deixam de ser válidos.
   tokenVersion Int @default(0)
 
+  /// Preferências básicas de notificação (EPIC-008).
+  notifyByEmail    Boolean @default(true)
+  notifyByWhatsapp Boolean @default(false)
+
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt

@@ -264,6 +264,20 @@ Referência rápida dos endpoints implementados no MVP.
 | GET | `/search/opportunities` | público | Busca paginada por `q`, `type`, `category`, `location` e `sort` (`recent`, `oldest`, `title`); resposta inclui `meta` |
 | GET | `/search/workers` | RECRUITER | Busca de profissionais com `discoverableByRecruiters = true`, por `q`, `skills` (separadas por vírgula) e `city` |
 
+## Notificações
+
+| Método | Rota | Acesso | Descrição |
+|--------|------|--------|-----------|
+| GET | `/notifications?page=&pageSize=` | autenticado | Caixa de entrada paginada; `meta.unread` traz o total de não lidas |
+| GET | `/notifications/unread-count` | autenticado | Contador de não lidas (atualizado a cada 60 s no front) |
+| PATCH | `/notifications/:id/read` | dono da notificação | Marca como lida |
+| PATCH | `/notifications/read-all` | autenticado | Marca todas como lidas |
+| DELETE | `/notifications/:id` | dono da notificação | Exclui a notificação |
+| GET | `/account/notification-preferences` | autenticado | Lê preferências de e-mail/WhatsApp |
+| PUT | `/account/notification-preferences` | autenticado | Atualiza preferências de e-mail/WhatsApp |
+
+Notificações internas são geradas para novas oportunidades compatíveis, novas candidaturas, mudanças de status e avaliações recebidas. O envio pelo WhatsApp continua restrito ao consentimento do perfil **e** à preferência `notifyByWhatsapp`.
+
 ## Opportunities
 
 | Método | Rota | Acesso | Descrição |

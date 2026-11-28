@@ -4,6 +4,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
 import { cn } from "@/lib/utils";
 
 function NavItem({
@@ -37,6 +38,7 @@ export function PublicLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+  const unread = useUnreadCountQuery(Boolean(user));
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,6 +82,12 @@ export function PublicLayout() {
                 <NavItem to="/dashboard" label="Início" />
                 <NavItem to="/profile" label="Meu perfil" />
                 <NavItem to="/opportunities/new" label="Publicar" />
+                <NavItem to="/notifications" label="Notificações" />
+                {(unread.data ?? 0) > 0 && (
+                  <span className="rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-semibold text-destructive-foreground">
+                    {unread.data}
+                  </span>
+                )}
                 <Button variant="ghost" size="sm" onClick={handleLogout}>
                   Sair
                 </Button>

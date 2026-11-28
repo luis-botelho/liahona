@@ -16,6 +16,8 @@ export interface AuthenticatedIdentity {
     createdAt: Date;
     updatedAt: Date;
     tokenVersion: number;
+    notifyByEmail: boolean;
+    notifyByWhatsapp: boolean;
   };
 }
 
@@ -50,6 +52,8 @@ export async function resolveAuthenticatedUser(
         createdAt: true,
         updatedAt: true,
         tokenVersion: true,
+        notifyByEmail: true,
+        notifyByWhatsapp: true,
       },
     }),
   ]);

@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — caixa de entrada, contador de não lidas, preferências e notificações internas de oportunidades, candidaturas e avaliações.
 
 🏁 **Milestone**
 
