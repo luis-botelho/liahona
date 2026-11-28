@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — candidatura única, pipeline com transições válidas, retirada e histórico do trabalhador.
 
 🏁 **Milestone**
 
@@ -112,11 +112,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-016 | Candidatar-se a uma vaga | ⏳ Planned |
-| US-017 | Visualizar candidatos | ⏳ Planned |
-| US-018 | Atualizar status da candidatura | ⏳ Planned |
-| US-019 | Cancelar candidatura | ⏳ Planned |
-| US-020 | Consultar histórico de candidaturas | ⏳ Planned |
+| US-016 | Candidatar-se a uma vaga | ✅ Done |
+| US-017 | Visualizar candidatos | ✅ Done |
+| US-018 | Atualizar status da candidatura | ✅ Done |
+| US-019 | Cancelar candidatura | ✅ Done |
+| US-020 | Consultar histórico de candidaturas | ✅ Done |
 
 ---
 
@@ -137,15 +137,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

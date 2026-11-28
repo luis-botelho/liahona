@@ -151,14 +151,15 @@ Plan
 
 **CURRENT**
 
-- Targeted Curriculum (polish) — básico entregue com o Curriculum PDF
+- MVP completo: busca, reputação, notificações, administração e indicadores entregues e validados em CI
 
 **NEXT**
 
-- Local Tasks & Services
+- Validação com PostgreSQL em ambiente de integração
 - Educator Profile & Internal Course Creation
+- Integração real de WhatsApp e ingestão de oportunidades externas
+- Local Tasks & Services (evolução do marketplace)
 - Manual Opportunity Curation
-- Recruiter Notifications
 
 Não apagamos histórico útil: os itens DONE representam o que já foi construído e validado.
 
@@ -187,30 +188,30 @@ Nenhuma feature abaixo é uma ordem rígida de implementação — é uma priori
 - Curriculum PDF ✅
 - Targeted Curriculum ✅ (básico)
 - Learning foundation ✅ (catálogo, matrícula, progresso, certificados)
-- Talent Radar
-- Recruiter Notifications
-- Local Tasks & Services
-- Manual Opportunity Curation
+- Talent Radar ✅ (busca de profissionais para RECRUITER)
+- Recruiter Notifications ✅ (central interna e avisos de candidatura)
+- Local Tasks & Services ✅ (trabalhadores publicam serviços)
+- Manual Opportunity Curation ⏳
 - Privacy/LGPD Controls ✅ (exportação de dados, exclusão de conta, painel de consentimentos)
 
 ## P2 — Aprendizagem, IA e governança
 
-- Learning Catalog
-- Learning Paths (foundation entregue: catálogo, matrícula, progresso, certificados)
+- Learning Catalog ✅
+- Learning Paths ✅ (foundation: catálogo, matrícula, progresso, certificados)
 - EducatorProfile
 - Internal Courses (criação de cursos dentro da plataforma)
 - AI Resume Assistant
 - Opportunity Discovery Agent
 - Normalization
 - Deduplication
-- Trust/Moderation
+- Trust/Moderation ✅ (painel ADMIN com gestão de usuários e publicações)
 
 ## P3 — Ecossistema e monetização futura
 
 - Education Partnerships
 - Merchant Association
-- Recruiter Insights
-- Reputation
+- Recruiter Insights ✅ (indicadores administrativos e funil de candidaturas)
+- Reputation ✅ (avaliações verificadas por conexão aprovada)
 - Rewards
 - Monetization
 
@@ -481,6 +482,7 @@ Mais do que entregar funcionalidades, buscamos construir um software que possa s
 | 11/09/2026 | 2.5.0 | Privacy/LGPD controls (P1): endpoint de exportação de dados (acesso/portabilidade), exclusão de conta com remoção em cascata (esquecimento) e painel de privacidade na UI com consentimentos, export e exclusão confirmada. `Opportunity.author` agora apaga em cascata. |
 
 | 11/09/2026 | 2.5.0 | Privacy/LGPD controls concluídos (P1): exportação de dados do usuário (portabilidade, JSON com perfil, oportunidades, candidaturas, matrículas e certificados), exclusão de conta com remoção em cascata (direito ao esquecimento) e painel de consentimentos/privacidade na UI (consents exibidos e documentos). CHANGELOG atualizado. |
+| 28/11/2026 | 3.0.0 | MVP completo: sessão endurecida (ADR-019), busca, ciclo de vida de oportunidades, avaliações, notificações, administração (ADR-020), indicadores e perfil público com foto. DONE ATUAL/CURRENT/NEXT sincronizados com as entregas. |
 
 Ja fizemos 51 PRs - para melhorar a performance, vou compactar: apenas merges e commits essenciais a partir de agora.
 ---

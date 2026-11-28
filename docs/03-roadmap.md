@@ -18,6 +18,16 @@ last-reviewed: 2026-07-18
 
 ---
 
+# Status de entrega (28/11/2026)
+
+As milestones 1 (OPEN LIA), 2 (PERSONAL LIA) e 3 (RECRUITER LIA) estão
+concluídas no MVP, incluindo busca, reputação, notificações, administração e
+indicadores. Os próximos passos são validação de integração com PostgreSQL,
+evolução de serviços/tarefas locais e criação interna de cursos.
+As milestone 4–7 permanecem planejadas conforme descrito abaixo.
+
+---
+
 # Objetivo
 
 Este documento apresenta a evolução planejada do LIA.
@@ -285,6 +295,7 @@ A prioridade imediata é alinhar o fluxo público e o progressive auth antes de 
 |-------|---------|-----------|
 | 03/07/2026 | 1.0.0 | Criação do documento |
 | 08/09/2026 | 2.0.0 | Reestruturação do roadmap em 7 milestones (OPEN, PERSONAL, RECRUITER, SERVICES, LEARN, INTELLIGENCE, ECOSYSTEM). Adição de plano temporal orientativo até 31/12/2026. |
+| 28/11/2026 | 2.1.0 | Registro do status de entrega: milestones 1–3 concluídas no MVP; próximos passos atualizados. |
 
 ---
 

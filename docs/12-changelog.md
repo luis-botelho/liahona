@@ -65,24 +65,26 @@ Sempre que aplicável.
 
 ---
 
-# [Unreleased] - 2026-11-27
+# [Unreleased] - 2026-11-28
 
 ### Added
 
-- Busca paginada de oportunidades e profissionais (`GET /search/opportunities`, `GET /search/workers`).
+- Busca paginada de oportunidades e profissionais (`GET /search/opportunities`, `GET /search/workers`) e página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
 - Edição, encerramento/reabertura e remoção de oportunidades pelo autor; trabalhadores podem publicar serviços.
 - Avaliações 1–5 estrelas vinculadas a conexões aprovadas, média/histórico públicos e perfil público `/users/:id`.
 - Central de notificações com caixa de entrada paginada, contador de não lidas e preferências de entrega.
 - Painel administrativo com papel `ADMIN` restrito a governança: usuários, publicações e configurações (ADR-020).
 - Indicadores administrativos (`GET /admin/metrics`) com crescimento mensal, funil de candidaturas e avaliações; `/health` passa a expor uptime/versão e logs correlacionados por `requestId`.
 - Foto de perfil por URL validada (`PUT /account/avatar`) e perfil público com avatar, habilidades, bio e avaliações, respeitando o consentimento de WhatsApp.
-- Página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
-
 - `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.
 - Recuperação de senha (`POST /auth/forgot-password`, `POST /auth/reset-password`) com token opaco e `tokenVersion`.
 - Validação de sessão no bootstrap do frontend e telas de esqueci/nova senha.
 - Testes automatizados no frontend (Vitest) e Quality Gate da US-002.
 - ADR-019 substituindo a ADR-017 e documentando a estratégia vigente.
+
+### Changed
+
+- Status de todas as epics, backlog, roadmap e README sincronizados com as entregas do MVP.
 
 ### Fixed
 

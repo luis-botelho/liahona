@@ -116,11 +116,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-036 | Receber notificações | ⏳ Planned |
-| US-037 | Visualizar notificações | ⏳ Planned |
-| US-038 | Marcar notificações como lidas | ⏳ Planned |
-| US-039 | Configurar preferências | ⏳ Planned |
-| US-040 | Receber atualização de status | ⏳ Planned |
+| US-036 | Receber notificações | ✅ Done |
+| US-037 | Visualizar notificações | ✅ Done |
+| US-038 | Marcar notificações como lidas | ✅ Done |
+| US-039 | Configurar preferências | ✅ Done |
+| US-040 | Receber atualização de status | ✅ Done |
 
 ---
 
@@ -141,15 +141,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 
