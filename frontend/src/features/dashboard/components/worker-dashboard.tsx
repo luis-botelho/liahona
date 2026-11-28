@@ -167,6 +167,9 @@ export function WorkerDashboard() {
           <h1>Olá, {user?.name}</h1>
           <p>Um novo dia pode trazer um novo caminho. Veja o que encontramos para você.</p>
         </div>
+        <Link className="button button-dark" to="/opportunities/new">
+          Publicar serviço <Plus size={14} aria-hidden="true" />
+        </Link>
         <Link className="button button-outline" to="/">
           Ver mural geral <ArrowRight size={14} aria-hidden="true" />
         </Link>

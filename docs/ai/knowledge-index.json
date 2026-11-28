@@ -1839,6 +1839,12 @@
           "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
         },
         {
+          "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11-pr-71",
+          "level": 3,
+          "heading": "Dinâmica híbrida de busca e publicação (28/11) — PR #71",
+          "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
+        },
+        {
           "id": "docs-12-changelog#added",
           "level": 3,
           "heading": "Added",
@@ -3240,6 +3246,310 @@
       ]
     },
     {
+      "id": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "title": "LIA — Especificação do MVP híbrido de trabalho e serviços",
+      "description": "Guia de produto, UX e arquitetura para busca e publicação no LIA, reconciliado com os contratos reais",
+      "area": "product",
+      "tags": [
+        "product",
+        "mvp",
+        "marketplace",
+        "jobs",
+        "services",
+        "ux",
+        "specification"
+      ],
+      "usedBy": [
+        "product",
+        "design",
+        "development",
+        "review",
+        "analysis"
+      ],
+      "priority": "high",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-24-mvp-marketplace-spec#0-como-ler-este-documento",
+          "level": 2,
+          "heading": "0. Como ler este documento",
+          "excerpt": "Regras de leitura:"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#1-posicionamento-e-dinamica-da-plataforma",
+          "level": 2,
+          "heading": "1. Posicionamento e dinâmica da plataforma",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#1-1-o-que-o-lia-e-neste-mvp",
+          "level": 3,
+          "heading": "1.1 O que o LIA é neste MVP",
+          "excerpt": "O LIA é um **mural de oportunidades com busca forte**. Ele combina três"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#1-2-diferenca-entre-os-quatro-publicos",
+          "level": 3,
+          "heading": "1.2 Diferença entre os quatro públicos",
+          "excerpt": "`Empresa` como entidade independente não existe `[BLOQUEIO]`. O que existe é"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#1-3-principios-de-interacao",
+          "level": 3,
+          "heading": "1.3 Princípios de interação",
+          "excerpt": "- Busca primeiro, cadastro depois."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#2-mapa-da-jornada-do-candidato-profissional",
+          "level": 2,
+          "heading": "2. Mapa da jornada do candidato/profissional",
+          "excerpt": "States obrigatórios em cada etapa: carregando, erro com “Tentar novamente”,"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#3-mapa-da-jornada-da-empresa-contratante",
+          "level": 2,
+          "heading": "3. Mapa da jornada da empresa/contratante",
+          "excerpt": "Kanban, mensagens, agendamento, solicitação de documentos, verificação de CNPJ,"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#4-mapa-da-jornada-do-prestador-de-servico",
+          "level": 2,
+          "heading": "4. Mapa da jornada do prestador de serviço",
+          "excerpt": "O contato em oportunidade pública só aparece com `whatsappOptIn` e, no perfil"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#5-mapa-da-jornada-do-visitante-editorial",
+          "level": 2,
+          "heading": "5. Mapa da jornada do visitante/editorial",
+          "excerpt": "Home editorial, categorias, tagged pages, schema markup de `Article` e módulos"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#6-fluxograma-de-telas-e-navegacao",
+          "level": 2,
+          "heading": "6. Fluxograma de telas e navegação",
+          "excerpt": "+-----------------+-----------------+"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#7-estrutura-de-informacoes-do-mvp",
+          "level": 2,
+          "heading": "7. Estrutura de informações do MVP",
+          "excerpt": "│   ├── /                       mural, busca rápida, tipos, categorias"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#8-regras-de-negocio-detalhadas",
+          "level": 2,
+          "heading": "8. Regras de negócio detalhadas",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-telas-prioritarias",
+          "level": 2,
+          "heading": "9. Telas prioritárias",
+          "excerpt": "Legenda dos wireframes: `┌─┐` indica bloco; `→` indica destino da ação."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-1-landing-page",
+          "level": 3,
+          "heading": "9.1 Landing page — `/`",
+          "excerpt": "- **Objetivo:** explicar o valor e levar à busca ou ao cadastro sem fricção."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-2-home-logado-dashboard-ou-recruiter",
+          "level": 3,
+          "heading": "9.2 Home logado — `/dashboard` ou `/recruiter`",
+          "excerpt": "- **Objetivo:** dar o próximo passo claro para o papel atual."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-3-resultados-de-busca-search",
+          "level": 3,
+          "heading": "9.3 Resultados de busca — `/search`",
+          "excerpt": "- **Objetivo:** encontrar oportunidades ou profissionais com filtros previsíveis."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-4-pagina-de-vaga-opportunities-id",
+          "level": 3,
+          "heading": "9.4 Página de vaga — `/opportunities/:id`",
+          "excerpt": "- **Objetivo:** dar contexto suficiente para decidir e permitir a candidatura."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-5-cadastro-login-register-login-forgot-password-reset-password",
+          "level": 3,
+          "heading": "9.5 Cadastro/login — `/register`, `/login`, `/forgot-password`, `/reset-password`",
+          "excerpt": "- **Objetivo:** criar ou recuperar sessão com o mínimo de campos."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-6-onboarding-do-candidato-profile",
+          "level": 3,
+          "heading": "9.6 Onboarding do candidato — `/profile`",
+          "excerpt": "- **Objetivo:** transformar cadastro em perfil útil sem bloquear o uso."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-7-perfil-do-candidato-profile",
+          "level": 3,
+          "heading": "9.7 Perfil do candidato — `/profile`",
+          "excerpt": "- **Objetivo:** manter o ativo profissional reutilizável em candidaturas e busca."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-8-minhas-candidaturas-applications",
+          "level": 3,
+          "heading": "9.8 Minhas candidaturas — `/applications`",
+          "excerpt": "- **Objetivo:** mostrar status e próxima etapa sem mistério."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-9-alerta-de-vagas",
+          "level": 3,
+          "heading": "9.9 Alerta de vagas",
+          "excerpt": "- **Objetivo:** avisar novidades sem exigir que o usuário fique revisitando."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-10-publicar-vaga-opportunities-new",
+          "level": 3,
+          "heading": "9.10 Publicar vaga — `/opportunities/new`",
+          "excerpt": "- **Objetivo:** publicar em poucos campos, com tipo coerente ao papel."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-11-pipeline-de-selecao-opportunities-id-applications",
+          "level": 3,
+          "heading": "9.11 Pipeline de seleção — `/opportunities/:id/applications`",
+          "excerpt": "- **Objetivo:** triar interessados da própria publicação."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-12-perfil-da-empresa-recruiter-profile",
+          "level": 3,
+          "heading": "9.12 Perfil da empresa — `/recruiter/profile`",
+          "excerpt": "- **Objetivo:** dar informações mínimas sobre quem contrata."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-13-busca-de-candidatos-search",
+          "level": 3,
+          "heading": "9.13 Busca de candidatos — `/search`",
+          "excerpt": "- **Objetivo:** encontrar profissionais descobertos e com consentimento."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-14-publicar-demanda-de-servico",
+          "level": 3,
+          "heading": "9.14 Publicar demanda de serviço",
+          "excerpt": "- **Objetivo:** descrever um trabalho a ser contratado e receber propostas."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-15-busca-de-profissionais-servicos-search",
+          "level": 3,
+          "heading": "9.15 Busca de profissionais/serviços — `/search`",
+          "excerpt": "- **Objetivo:** descobrir serviços oferecidos e profissionais compatíveis."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-16-perfil-de-prestador-users-id",
+          "level": 3,
+          "heading": "9.16 Perfil de prestador — `/users/:id`",
+          "excerpt": "- **Objetivo:** apresentar habilidades, bio, localização, avaliações e contato"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-17-proposta-de-servico",
+          "level": 3,
+          "heading": "9.17 Proposta de serviço",
+          "excerpt": "- **Objetivo:** negociar escopo, valor e prazo com base em uma demanda."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-18-central-de-mensagens",
+          "level": 3,
+          "heading": "9.18 Central de mensagens",
+          "excerpt": "- **Objetivo:** conversar sem expor contato e sem spam."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-19-central-de-notificacoes-notifications",
+          "level": 3,
+          "heading": "9.19 Central de notificações — `/notifications`",
+          "excerpt": "- **Objetivo:** dar visibilidade a mudanças de status e novidades."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-20-blog-home-editorial",
+          "level": 3,
+          "heading": "9.20 Blog/home editorial",
+          "excerpt": "- **Objetivo:** trazer tráfego e confiança para vagas e serviços."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-21-pagina-de-artigo",
+          "level": 3,
+          "heading": "9.21 Página de artigo",
+          "excerpt": "- **Objetivo:** responder uma dúvida de carreira e conduzir à ação."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#9-22-configuracoes-e-privacidade-privacy",
+          "level": 3,
+          "heading": "9.22 Configurações e privacidade — `/privacy`",
+          "excerpt": "- **Objetivo:** explicar dados, consentimentos e permitir exportar/excluir."
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#10-microcopy-em-portugues-brasileiro",
+          "level": 2,
+          "heading": "10. Microcopy em português brasileiro",
+          "excerpt": "Nunca usar “demonstrativo”, “simular”, “salvo com sucesso” sem escrita real,"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#11-modelo-de-dados-essencial",
+          "level": 2,
+          "heading": "11. Modelo de dados essencial",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#11-1-modelos-implementados-fonte-backend-prisma-schema-prisma",
+          "level": 3,
+          "heading": "11.1 Modelos implementados — fonte `backend/prisma/schema.prisma`",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#11-2-modelos-pedidos-pelo-guia-que-ainda-nao-existem",
+          "level": 3,
+          "heading": "11.2 Modelos pedidos pelo guia que ainda não existem",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#12-roadmap-do-mvp-por-impacto-e-esforco",
+          "level": 2,
+          "heading": "12. Roadmap do MVP por impacto e esforço",
+          "excerpt": "Sequência recomendada: primeiro tornar explícitos os fluxos que já existem"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#13-riscos-duvidas-abertas-e-validacao-com-usuarios",
+          "level": 2,
+          "heading": "13. Riscos, dúvidas abertas e validação com usuários",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#13-1-riscos-registrados",
+          "level": 3,
+          "heading": "13.1 Riscos registrados",
+          "excerpt": "- `[BLOQUEIO]` Publicar vagas copiadas de grupos sem autorização registrada do"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#13-2-duvidas-abertas",
+          "level": 3,
+          "heading": "13.2 Dúvidas abertas",
+          "excerpt": "1. Qual será o host canônico e o domínio de produção?"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#13-3-validacao-com-usuarios",
+          "level": 3,
+          "heading": "13.3 Validação com usuários",
+          "excerpt": "- Teste 1: visitante busca em `/` e `/search` sem login e consegue abrir um"
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#14-aderencia-ao-guia-enviado",
+          "level": 2,
+          "heading": "14. Aderência ao guia enviado",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-24-mvp-marketplace-spec#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [Status](../STATUS.md)"
+        }
+      ]
+    },
+    {
       "id": "docs-changelog-docs",
       "path": "docs/CHANGELOG-DOCS.md",
       "title": "Documentation Changelog",
@@ -3342,7 +3652,7 @@
           "id": "docs-readme#documentos-de-produto-de-alto-nivel",
           "level": 2,
           "heading": "Documentos de produto de alto nível",
-          "excerpt": "`01-vision.md`, `03-roadmap.md`, `04-backlog.md`, `05-architecture.md`, `06-tech-stack.md`, `09-database.md`, `10-api.md`, `18-security.md` e `20-testing.md` preservam o material fundacional já existente. Os índices por área devem ser preferidos para descoberta automática."
+          "excerpt": "`01-vision.md`, `03-roadmap.md`, `04-backlog.md`, `05-architecture.md`, `06-tech-stack.md`, `09-database.md`, `10-api.md`, `18-security.md`, `20-testing.md` e `24-mvp-marketplace-spec.md` preservam o material fundacional e a especificação vigente do MVP híbrido. Os índices por ár"
         },
         {
           "id": "docs-readme#related-documents",
@@ -3408,6 +3718,12 @@
           "level": 2,
           "heading": "SEO, privacidade e refinamento mobile (PR #69)",
           "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
+        },
+        {
+          "id": "docs-status#dinamica-hibrida-de-busca-e-publicacao",
+          "level": 2,
+          "heading": "Dinâmica híbrida de busca e publicação",
+          "excerpt": "- A especificação consolidada do MVP está em `docs/24-mvp-marketplace-spec.md`."
         },
         {
           "id": "docs-status#handoff-para-a-proxima-ia",
@@ -10007,6 +10323,14 @@
       "excerpt": "- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`"
     },
     {
+      "id": "docs-12-changelog#dinamica-hibrida-de-busca-e-publicacao-28-11-pr-71",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "Dinâmica híbrida de busca e publicação (28/11) — PR #71",
+      "level": 3,
+      "excerpt": "- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e "
+    },
+    {
       "id": "docs-12-changelog#added",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
@@ -11503,6 +11827,374 @@
       "excerpt": "- [Documentation Index](README.md)"
     },
     {
+      "id": "docs-24-mvp-marketplace-spec#0-como-ler-este-documento",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "0. Como ler este documento",
+      "level": 2,
+      "excerpt": "Regras de leitura:"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#1-posicionamento-e-dinamica-da-plataforma",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "1. Posicionamento e dinâmica da plataforma",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#1-1-o-que-o-lia-e-neste-mvp",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "1.1 O que o LIA é neste MVP",
+      "level": 3,
+      "excerpt": "O LIA é um **mural de oportunidades com busca forte**. Ele combina três"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#1-2-diferenca-entre-os-quatro-publicos",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "1.2 Diferença entre os quatro públicos",
+      "level": 3,
+      "excerpt": "`Empresa` como entidade independente não existe `[BLOQUEIO]`. O que existe é"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#1-3-principios-de-interacao",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "1.3 Princípios de interação",
+      "level": 3,
+      "excerpt": "- Busca primeiro, cadastro depois."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#2-mapa-da-jornada-do-candidato-profissional",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "2. Mapa da jornada do candidato/profissional",
+      "level": 2,
+      "excerpt": "States obrigatórios em cada etapa: carregando, erro com “Tentar novamente”,"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#3-mapa-da-jornada-da-empresa-contratante",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "3. Mapa da jornada da empresa/contratante",
+      "level": 2,
+      "excerpt": "Kanban, mensagens, agendamento, solicitação de documentos, verificação de CNPJ,"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#4-mapa-da-jornada-do-prestador-de-servico",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "4. Mapa da jornada do prestador de serviço",
+      "level": 2,
+      "excerpt": "O contato em oportunidade pública só aparece com `whatsappOptIn` e, no perfil"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#5-mapa-da-jornada-do-visitante-editorial",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "5. Mapa da jornada do visitante/editorial",
+      "level": 2,
+      "excerpt": "Home editorial, categorias, tagged pages, schema markup de `Article` e módulos"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#6-fluxograma-de-telas-e-navegacao",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "6. Fluxograma de telas e navegação",
+      "level": 2,
+      "excerpt": "+-----------------+-----------------+"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#7-estrutura-de-informacoes-do-mvp",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "7. Estrutura de informações do MVP",
+      "level": 2,
+      "excerpt": "│   ├── /                       mural, busca rápida, tipos, categorias"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#8-regras-de-negocio-detalhadas",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "8. Regras de negócio detalhadas",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-telas-prioritarias",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9. Telas prioritárias",
+      "level": 2,
+      "excerpt": "Legenda dos wireframes: `┌─┐` indica bloco; `→` indica destino da ação."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-1-landing-page",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.1 Landing page — `/`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** explicar o valor e levar à busca ou ao cadastro sem fricção."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-2-home-logado-dashboard-ou-recruiter",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.2 Home logado — `/dashboard` ou `/recruiter`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** dar o próximo passo claro para o papel atual."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-3-resultados-de-busca-search",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.3 Resultados de busca — `/search`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** encontrar oportunidades ou profissionais com filtros previsíveis."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-4-pagina-de-vaga-opportunities-id",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.4 Página de vaga — `/opportunities/:id`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** dar contexto suficiente para decidir e permitir a candidatura."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-5-cadastro-login-register-login-forgot-password-reset-password",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.5 Cadastro/login — `/register`, `/login`, `/forgot-password`, `/reset-password`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** criar ou recuperar sessão com o mínimo de campos."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-6-onboarding-do-candidato-profile",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.6 Onboarding do candidato — `/profile`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** transformar cadastro em perfil útil sem bloquear o uso."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-7-perfil-do-candidato-profile",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.7 Perfil do candidato — `/profile`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** manter o ativo profissional reutilizável em candidaturas e busca."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-8-minhas-candidaturas-applications",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.8 Minhas candidaturas — `/applications`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** mostrar status e próxima etapa sem mistério."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-9-alerta-de-vagas",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.9 Alerta de vagas",
+      "level": 3,
+      "excerpt": "- **Objetivo:** avisar novidades sem exigir que o usuário fique revisitando."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-10-publicar-vaga-opportunities-new",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.10 Publicar vaga — `/opportunities/new`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** publicar em poucos campos, com tipo coerente ao papel."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-11-pipeline-de-selecao-opportunities-id-applications",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.11 Pipeline de seleção — `/opportunities/:id/applications`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** triar interessados da própria publicação."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-12-perfil-da-empresa-recruiter-profile",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.12 Perfil da empresa — `/recruiter/profile`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** dar informações mínimas sobre quem contrata."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-13-busca-de-candidatos-search",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.13 Busca de candidatos — `/search`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** encontrar profissionais descobertos e com consentimento."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-14-publicar-demanda-de-servico",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.14 Publicar demanda de serviço",
+      "level": 3,
+      "excerpt": "- **Objetivo:** descrever um trabalho a ser contratado e receber propostas."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-15-busca-de-profissionais-servicos-search",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.15 Busca de profissionais/serviços — `/search`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** descobrir serviços oferecidos e profissionais compatíveis."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-16-perfil-de-prestador-users-id",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.16 Perfil de prestador — `/users/:id`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** apresentar habilidades, bio, localização, avaliações e contato"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-17-proposta-de-servico",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.17 Proposta de serviço",
+      "level": 3,
+      "excerpt": "- **Objetivo:** negociar escopo, valor e prazo com base em uma demanda."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-18-central-de-mensagens",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.18 Central de mensagens",
+      "level": 3,
+      "excerpt": "- **Objetivo:** conversar sem expor contato e sem spam."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-19-central-de-notificacoes-notifications",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.19 Central de notificações — `/notifications`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** dar visibilidade a mudanças de status e novidades."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-20-blog-home-editorial",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.20 Blog/home editorial",
+      "level": 3,
+      "excerpt": "- **Objetivo:** trazer tráfego e confiança para vagas e serviços."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-21-pagina-de-artigo",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.21 Página de artigo",
+      "level": 3,
+      "excerpt": "- **Objetivo:** responder uma dúvida de carreira e conduzir à ação."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#9-22-configuracoes-e-privacidade-privacy",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "9.22 Configurações e privacidade — `/privacy`",
+      "level": 3,
+      "excerpt": "- **Objetivo:** explicar dados, consentimentos e permitir exportar/excluir."
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#10-microcopy-em-portugues-brasileiro",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "10. Microcopy em português brasileiro",
+      "level": 2,
+      "excerpt": "Nunca usar “demonstrativo”, “simular”, “salvo com sucesso” sem escrita real,"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#11-modelo-de-dados-essencial",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "11. Modelo de dados essencial",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#11-1-modelos-implementados-fonte-backend-prisma-schema-prisma",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "11.1 Modelos implementados — fonte `backend/prisma/schema.prisma`",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#11-2-modelos-pedidos-pelo-guia-que-ainda-nao-existem",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "11.2 Modelos pedidos pelo guia que ainda não existem",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#12-roadmap-do-mvp-por-impacto-e-esforco",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "12. Roadmap do MVP por impacto e esforço",
+      "level": 2,
+      "excerpt": "Sequência recomendada: primeiro tornar explícitos os fluxos que já existem"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#13-riscos-duvidas-abertas-e-validacao-com-usuarios",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "13. Riscos, dúvidas abertas e validação com usuários",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#13-1-riscos-registrados",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "13.1 Riscos registrados",
+      "level": 3,
+      "excerpt": "- `[BLOQUEIO]` Publicar vagas copiadas de grupos sem autorização registrada do"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#13-2-duvidas-abertas",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "13.2 Dúvidas abertas",
+      "level": 3,
+      "excerpt": "1. Qual será o host canônico e o domínio de produção?"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#13-3-validacao-com-usuarios",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "13.3 Validação com usuários",
+      "level": 3,
+      "excerpt": "- Teste 1: visitante busca em `/` e `/search` sem login e consegue abrir um"
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#14-aderencia-ao-guia-enviado",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "14. Aderência ao guia enviado",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-24-mvp-marketplace-spec#related-documents",
+      "documentId": "docs-24-mvp-marketplace-spec",
+      "path": "docs/24-mvp-marketplace-spec.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [Status](../STATUS.md)"
+    },
+    {
       "id": "docs-changelog-docs#consolidacao-final-2026-07-19",
       "documentId": "docs-changelog-docs",
       "path": "docs/CHANGELOG-DOCS.md",
@@ -11580,7 +12272,7 @@
       "path": "docs/README.md",
       "heading": "Documentos de produto de alto nível",
       "level": 2,
-      "excerpt": "`01-vision.md`, `03-roadmap.md`, `04-backlog.md`, `05-architecture.md`, `06-tech-stack.md`, `09-database.md`, `10-api.md`, `18-security.md` e `20-testing.md` preservam o material fundacional já existente. Os índices por área devem ser preferidos para descoberta automática."
+      "excerpt": "`01-vision.md`, `03-roadmap.md`, `04-backlog.md`, `05-architecture.md`, `06-tech-stack.md`, `09-database.md`, `10-api.md`, `18-security.md`, `20-testing.md` e `24-mvp-marketplace-spec.md` preservam o material fundacional e a especificação vigente do MVP híbrido. Os índices por ár"
     },
     {
       "id": "docs-readme#related-documents",
@@ -11637,6 +12329,14 @@
       "heading": "SEO, privacidade e refinamento mobile (PR #69)",
       "level": 2,
       "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
+    },
+    {
+      "id": "docs-status#dinamica-hibrida-de-busca-e-publicacao",
+      "documentId": "docs-status",
+      "path": "docs/STATUS.md",
+      "heading": "Dinâmica híbrida de busca e publicação",
+      "level": 2,
+      "excerpt": "- A especificação consolidada do MVP está em `docs/24-mvp-marketplace-spec.md`."
     },
     {
       "id": "docs-status#handoff-para-a-proxima-ia",
@@ -15400,8 +16100,8 @@
     }
   ],
   "stats": {
-    "documents": 137,
-    "sections": 900,
+    "documents": 138,
+    "sections": 948,
     "implemented": 10,
     "planned": 0
   }

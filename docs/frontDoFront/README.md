@@ -41,6 +41,10 @@ autoritativa de contrato de API nem de estado do código.
   implementado.
 - O modelo vigente continua `WORKER`/`RECRUITER`/`ADMIN`, com ADR-018 apenas
   proposta.
+- O guia consolidado da dinâmica “LIA + classificados” está em
+  [`../24-mvp-marketplace-spec.md`](../24-mvp-marketplace-spec.md): ele transforma
+  as intenções acima em jornadas, regras e wireframes, marcando o que é real,
+  adaptado ou bloqueado antes de qualquer implementação.
 - Os mockups de cursos/certificados, moderação/denúncia e “Minha loja” mostram
   intenção de produto, mas não têm contrato confirmado no backend desta entrega.
   Não foram implementados.

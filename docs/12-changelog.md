@@ -170,6 +170,15 @@ Sempre que aplicável.
 - **Changed:** README, runbook, guias, ADR-025, CI e documentação de arquitetura/API atualizados para a nova porta padrão; `PORT`/`VITE_API_URL` seguem configuráveis se `3344` estiver ocupada.
 - **Security:** nenhum token, segredo ou valor de `.env.local` foi versionado; contratos de API, papéis, ADR-019 e auth permanecem intactos.
 
+### Dinâmica híbrida de busca e publicação (28/11) — PR #71
+
+- **Added:** `docs/24-mvp-marketplace-spec.md` com posicionamento “LIA + classificados”, mapas das jornadas de candidato, empresa, prestador e visitante, fluxograma, arquitetura de informação, regras de negócio, 22 wireframes textuais, microcopy pt-BR, modelo de dados, roadmap e riscos.
+- **Changed:** `docs/README.md`, `docs/STATUS.md`, `docs/frontDoFront/README.md` e o índice RAG passam a apontar a especificação como guia vigente; o material original de frontDoFront continua como referência visual, não contrato.
+- **Changed:** `WORKER` passa a ter atalho explícito “Publicar serviço” no dashboard, no menu lateral, no topo do workspace e na navegação inferior das páginas públicas quando autenticado; `RECRUITER` mantém atalhos equivalentes e `ADMIN` continua sem publicação.
+- **Fixed:** a ação de publicar permanece a real (`POST /opportunities`) e o formulário continua escolhendo `SERVICE` por padrão para `WORKER`; nenhum contrato, papel, enum ou campo novo foi criado.
+- **Security:** itens do guia sem contrato ou decisão — empresas separadas, mensagens, demandas/propostas, salvar/alertas, moderação, blog, salário, status novos, múltiplos papéis e PWA — foram registrados como `[BLOQUEIO]`/`[FASE 2]`, sem fachada. ADR-019 e a migração Tailwind→Sass não foram alterados.
+- **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; QA headless em 375×812 e 320×700 com overflow/títulos/canonical/alvos/console OK (exceto o piso de 11–12 px já registrado); `git diff --check` e índice RAG atualizados.
+
 ---
 
 # [0.1.2] - 2026-07-11
