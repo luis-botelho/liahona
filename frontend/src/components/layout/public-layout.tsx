@@ -1,6 +1,8 @@
+import { useState, type FormEvent } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { cn } from "@/lib/utils";
 
@@ -34,8 +36,16 @@ function NavItem({
 export function PublicLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
 
   const isRecruiter = user?.role === "RECRUITER";
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const term = searchTerm.trim();
+
+    navigate(term ? `/search?q=${encodeURIComponent(term)}` : "/search");
+  }
 
   async function handleLogout() {
     await logout();
@@ -50,8 +60,22 @@ export function PublicLayout() {
             LIA
           </NavLink>
 
+          <form onSubmit={handleSearch} className="flex w-full gap-2 sm:max-w-xs">
+            <Input
+              type="search"
+              aria-label="Buscar oportunidades"
+              placeholder="Buscar oportunidades"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+            />
+            <Button type="submit" size="sm" variant="outline">
+              Buscar
+            </Button>
+          </form>
+
           <nav className="flex flex-wrap items-center gap-2">
             <NavItem to="/" label="Oportunidades" end />
+            <NavItem to="/search" label="Busca avançada" />
 
             {user ? (
               <>

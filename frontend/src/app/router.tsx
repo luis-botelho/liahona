@@ -11,6 +11,7 @@ import { MyApplicationsPage } from "@/features/applications/pages/my-application
 import { NewOpportunityPage } from "@/features/opportunities/pages/new-opportunity.page";
 import { OpportunityDetailPage } from "@/features/opportunities/pages/opportunity-detail.page";
 import { PublicFeedPage } from "@/features/opportunities/pages/public-feed.page";
+import { SearchPage } from "@/features/search/pages/search.page";
 import { OpportunityApplicationsPage } from "@/features/opportunities/pages/opportunity-applications.page";
 import { ProfilePage } from "@/features/profiles/pages/profile.page";
 import { CertificatePublicPage } from "@/features/learning/pages/certificate-public.page";
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
       {
         path: "/",
         element: <PublicFeedPage />,
+      },
+      {
+        path: "/search",
+        element: <SearchPage />,
       },
       {
         path: "/opportunities/:id",

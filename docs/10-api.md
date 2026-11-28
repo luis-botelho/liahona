@@ -247,6 +247,13 @@ Referência rápida dos endpoints implementados no MVP.
 | POST | `/auth/forgot-password` | público | Emite token opaco de 30 min (hash SHA-256 no banco) |
 | POST | `/auth/reset-password` | público | Redefine a senha e incrementa `tokenVersion` |
 
+## Busca
+
+| Método | Rota | Acesso | Descrição |
+|--------|------|--------|-----------|
+| GET | `/search/opportunities` | público | Busca paginada por `q`, `type`, `category`, `location` e `sort` (`recent`, `oldest`, `title`); resposta inclui `meta` |
+| GET | `/search/workers` | RECRUITER | Busca de profissionais com `discoverableByRecruiters = true`, por `q`, `skills` (separadas por vírgula) e `city` |
+
 ## Opportunities
 
 | Método | Rota | Acesso | Descrição |
