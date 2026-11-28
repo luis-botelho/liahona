@@ -35,7 +35,8 @@ serviço externo.
    `127.0.0.1:55432` com o mesmo protocolo wire do Postgres.
 3. `npm run dev:local` sobe o banco efêmero em `backend/.local-db/`, injeta
    `DATABASE_URL`, aplica migrações, roda o seed demo e inicia a API na porta
-   `3333` (configurável por `PORT`).
+   `3344` (configurável por `PORT`; o frontend segue o mesmo padrão em
+   `VITE_API_URL`).
 4. O segredo JWT local é gerado no primeiro `dev:local` e guardado apenas em
    `.local-db/jwt-secret` (ignorado pelo Git). Nenhum valor é versionado.
 5. O backend continua lendo `DATABASE_URL`/`JWT_SECRET` por ambiente; nenhuma

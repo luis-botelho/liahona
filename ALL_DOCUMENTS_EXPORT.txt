@@ -426,8 +426,8 @@ scripts/               geração do índice de conhecimento e do export de docs
 ### Backend (`cd backend`)
 
 ```sh
-# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
-# Se a porta estiver ocupada: PORT=3344 npm run dev:local
+# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3344
+# Se a porta estiver ocupada: PORT=3345 npm run dev:local e ajuste VITE_API_URL no front
 npm run dev:local
 
 # Com PostgreSQL disponível:
@@ -438,7 +438,7 @@ npx prisma migrate deploy
 npm run db:seed                    # apenas desenvolvimento: usuários demo
 npm run db:bootstrap-admin         # cria/promove ADMIN (ver docs/13-runbook.md)
 npm run lint && npm test && npm run build
-npm run dev                        # http://localhost:3333
+npm run dev                        # http://localhost:3344
 ```
 
 ### Frontend (`cd frontend`)
@@ -446,8 +446,8 @@ npm run dev                        # http://localhost:3333
 ```sh
 npm ci
 npm run lint && npm test && npm run build
-npm run dev                        # http://localhost:5173
-# Se a API local estiver na 3344: VITE_API_URL=http://localhost:3344 npm run dev
+npm run dev                        # http://localhost:5173 (API padrão na :3344)
+# Se a API estiver em outra porta: VITE_API_URL=http://localhost:3345 npm run dev
 ```
 
 ### Conhecimento / RAG
@@ -619,11 +619,11 @@ npm ci
 npx prisma generate
 npx prisma migrate deploy   # aplicar migrations no banco
 npm run db:seed            # opcional, APENAS desenvolvimento (cria contas demo)
-npm run dev                # sobe a API em http://localhost:3333
+npm run dev                # sobe a API em http://localhost:3344
 ```
 
 Sem PostgreSQL/Docker na máquina, use `npm run dev:local`: ele sobe o banco
-PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3333`.
+PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3344`.
 O segredo local é gerado automaticamente e nunca é versionado (ADR-025).
 
 Variáveis de ambiente (backend/.env):
@@ -651,7 +651,7 @@ npm run dev            # sobe o app em http://localhost:5173
 
 Variáveis de ambiente (frontend/.env):
 
-- `VITE_API_URL` — endereço da API (padrão de desenvolvimento: `http://localhost:3333`)
+- `VITE_API_URL` — endereço da API (padrão de desenvolvimento: `http://localhost:3344`)
 
 ---
 
@@ -4705,6 +4705,13 @@ Sempre que aplicável.
 - **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; backend `npm run lint`, `npm test` (77/77) e build OK; `git diff --check` e índice RAG com `--check` OK. QA headless em 375×812 cobriu 19 rotas e os fluxos de prévia/ância, sem overflow, títulos/canonical ausentes ou erros de console inesperados.
 - **Não feito:** `og:image`, JSON-LD de vaga/curso, `sitemap.xml`, prerender/SSR e PWA — dependem de origem/licença, host de deploy ou ADR própria.
 
+### Configuração local da API (28/11)
+
+- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`.
+- **Added:** `frontend/.env.development` versionado (com exceção no `.gitignore`) e fallback atualizado em `src/services/api.ts`; `.env.local` continua disponível para sobrescrever a origem sem versionar segredos.
+- **Changed:** README, runbook, guias, ADR-025, CI e documentação de arquitetura/API atualizados para a nova porta padrão; `PORT`/`VITE_API_URL` seguem configuráveis se `3344` estiver ocupada.
+- **Security:** nenhum token, segredo ou valor de `.env.local` foi versionado; contratos de API, papéis, ADR-019 e auth permanecem intactos.
+
 ---
 
 # [0.1.2] - 2026-07-11
@@ -5312,12 +5319,12 @@ cp .env.example .env
 DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate
 npx prisma migrate deploy
 npm run db:seed        # define NODE_ENV=development automaticamente
-npm run dev            # API em http://localhost:3333
+npm run dev            # API em http://localhost:3344
 ```
 
 ```sh
 cd frontend
-cp .env.example .env   # VITE_API_URL=http://localhost:3333
+cp .env.example .env   # VITE_API_URL=http://localhost:3344
 npm ci && npm run dev  # app em http://localhost:5173
 ```
 
@@ -5330,7 +5337,7 @@ continuam idênticos aos de produção:
 ```sh
 cd backend
 npm ci
-npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3333
+npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3344
 ```
 
 ```sh
@@ -5340,7 +5347,8 @@ npm run dev            # app em http://localhost:5173
 
 - O banco fica em `backend/.local-db/` e o segredo JWT local em
   `.local-db/jwt-secret`; ambos são ignorados pelo Git.
-- `PORT=3344 npm run dev:local` troca a porta da API quando `3333` estiver ocupada.
+- `PORT=3345 npm run dev:local` troca a porta da API quando `3344` estiver ocupada;
+  nesse caso, defina `VITE_API_URL=http://localhost:3345` no frontend.
 - Para recomeçar do zero, pare o processo e apague `.local-db/`.
 - Em paralelo, abra outra sessão e use `npm run db:local` se quiser apenas o banco.
 
@@ -8749,9 +8757,11 @@ cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
 
-Para rodar sem PostgreSQL/Docker: `cd backend && PORT=3344 npm run dev:local`
-(use outra porta se a 3333 estiver ocupada) e, em outro terminal,
-`cd frontend && VITE_API_URL=http://localhost:3344 npm run dev`.
+Para rodar sem PostgreSQL/Docker: `cd backend && npm run dev:local` (API na
+`:3344`; use `PORT=3345` se essa porta estiver ocupada) e, em outro terminal,
+`cd frontend && npm run dev`. O padrão versionado em
+`frontend/.env.development` e no fallback de `src/services/api.ts` já aponta
+para `http://localhost:3344`; `.env.local` pode sobrescrever sem ser versionado.
 
 ## Related Documents
 
@@ -10837,7 +10847,8 @@ serviço externo.
    `127.0.0.1:55432` com o mesmo protocolo wire do Postgres.
 3. `npm run dev:local` sobe o banco efêmero em `backend/.local-db/`, injeta
    `DATABASE_URL`, aplica migrações, roda o seed demo e inicia a API na porta
-   `3333` (configurável por `PORT`).
+   `3344` (configurável por `PORT`; o frontend segue o mesmo padrão em
+   `VITE_API_URL`).
 4. O segredo JWT local é gerado no primeiro `dev:local` e guardado apenas em
    `.local-db/jwt-secret` (ignorado pelo Git). Nenhum valor é versionado.
 5. O backend continua lendo `DATABASE_URL`/`JWT_SECRET` por ambiente; nenhuma
@@ -12373,7 +12384,7 @@ Caminhos são relativos a `frontend/`. Fonte de verdade: `src/app/router.tsx`,
    chaves em array e invalidação de cache.
 5. **Service** — `src/features/<dominio>/services/*.service.ts` concentra chamadas HTTP.
 6. **HTTP client** — `src/services/api.ts` injeta `Bearer` e trata 401 preservando `returnTo`.
-7. **Backend** — Fastify em `:3333` (`VITE_API_URL` aponta para outra origem quando configurado).
+7. **Backend** — Fastify em `:3344` (`VITE_API_URL` aponta para outra origem quando configurado).
 8. **UI** — estados `isPending`/`isError`/`data` com componentes acessíveis
    (`src/components/ui/query-state.tsx`, toasts do Sonner).
 
@@ -12513,7 +12524,7 @@ last-reviewed: 2026-11-28
 
 Fonte: `frontend/src/services/api.ts` (Axios) e `frontend/src/services/auth-storage.ts`.
 
-- **Base URL:** `import.meta.env.VITE_API_URL` ou `http://localhost:3333`.
+- **Base URL:** `import.meta.env.VITE_API_URL` ou `http://localhost:3344`.
 - **Timeout:** 15 s.
 - **Header padrão:** `Content-Type: application/json`.
 - **Sessão:** lida de `localStorage` apenas por `auth-storage.ts`; o interceptor de
@@ -15402,7 +15413,7 @@ cuidada".
 - Serviços ficam em `services/`, hooks React Query com chaves em array e
   invalidação após mutação.
 - Nenhum componente chama Axios diretamente.
-- Variável de API: `VITE_API_URL` (padrão `http://localhost:3333`).
+- Variável de API: `VITE_API_URL` (padrão `http://localhost:3344`).
 - Respostas da API: sucesso `{ success: true, data }`, erro
   `{ success: false, message }`.
 - Depois de mutar dados do usuário, chamar `refreshUser()`.
@@ -16207,7 +16218,7 @@ POST /logout
 | Configuração | Valor |
 |---|---|
 | `withCredentials` | `true` |
-| `baseURL` | `http://localhost:3333` (dev) / variável de ambiente (produção) |
+| `baseURL` | `http://localhost:3344` (dev) / variável de ambiente (produção) |
 | timeout | **DECISÃO PENDENTE** — sugerido 10000 ms |
 
 ### Localização
@@ -16737,7 +16748,7 @@ Aplicação web do LIA (React + Vite + TypeScript + Tailwind/Base UI + React Que
 ## Rodar
 
 ```sh
-cp .env.example .env   # VITE_API_URL=http://localhost:3333
+cp .env.example .env   # VITE_API_URL=http://localhost:3344
 npm ci
 npm run dev            # http://localhost:5173
 ```

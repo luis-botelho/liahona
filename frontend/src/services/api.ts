@@ -7,7 +7,7 @@ import {
 
 const API_URL =
   (import.meta.env.VITE_API_URL as string | undefined)?.trim() ||
-  "http://localhost:3333";
+  "http://localhost:3344";
 
 export const api = axios.create({
   baseURL: API_URL,

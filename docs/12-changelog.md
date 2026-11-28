@@ -163,6 +163,13 @@ Sempre que aplicável.
 - **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; backend `npm run lint`, `npm test` (77/77) e build OK; `git diff --check` e índice RAG com `--check` OK. QA headless em 375×812 cobriu 19 rotas e os fluxos de prévia/ância, sem overflow, títulos/canonical ausentes ou erros de console inesperados.
 - **Não feito:** `og:image`, JSON-LD de vaga/curso, `sitemap.xml`, prerender/SSR e PWA — dependem de origem/licença, host de deploy ou ADR própria.
 
+### Configuração local da API (28/11)
+
+- **Fixed:** frontend e backend passam a usar `http://localhost:3344` por padrão no desenvolvimento; a porta `3333` estava ocupada por outro projeto nesta máquina, fazendo `/auth/me` falhar, a sessão ser limpa e as telas autenticadas parecerem vazias/quebradas no `localhost:5173`.
+- **Added:** `frontend/.env.development` versionado (com exceção no `.gitignore`) e fallback atualizado em `src/services/api.ts`; `.env.local` continua disponível para sobrescrever a origem sem versionar segredos.
+- **Changed:** README, runbook, guias, ADR-025, CI e documentação de arquitetura/API atualizados para a nova porta padrão; `PORT`/`VITE_API_URL` seguem configuráveis se `3344` estiver ocupada.
+- **Security:** nenhum token, segredo ou valor de `.env.local` foi versionado; contratos de API, papéis, ADR-019 e auth permanecem intactos.
+
 ---
 
 # [0.1.2] - 2026-07-11

@@ -25,7 +25,7 @@ Caminhos são relativos a `frontend/`. Fonte de verdade: `src/app/router.tsx`,
    chaves em array e invalidação de cache.
 5. **Service** — `src/features/<dominio>/services/*.service.ts` concentra chamadas HTTP.
 6. **HTTP client** — `src/services/api.ts` injeta `Bearer` e trata 401 preservando `returnTo`.
-7. **Backend** — Fastify em `:3333` (`VITE_API_URL` aponta para outra origem quando configurado).
+7. **Backend** — Fastify em `:3344` (`VITE_API_URL` aponta para outra origem quando configurado).
 8. **UI** — estados `isPending`/`isError`/`data` com componentes acessíveis
    (`src/components/ui/query-state.tsx`, toasts do Sonner).
 

@@ -19,12 +19,12 @@ cp .env.example .env
 DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate
 npx prisma migrate deploy
 npm run db:seed        # define NODE_ENV=development automaticamente
-npm run dev            # API em http://localhost:3333
+npm run dev            # API em http://localhost:3344
 ```
 
 ```sh
 cd frontend
-cp .env.example .env   # VITE_API_URL=http://localhost:3333
+cp .env.example .env   # VITE_API_URL=http://localhost:3344
 npm ci && npm run dev  # app em http://localhost:5173
 ```
 
@@ -37,7 +37,7 @@ continuam idênticos aos de produção:
 ```sh
 cd backend
 npm ci
-npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3333
+npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3344
 ```
 
 ```sh
@@ -47,7 +47,8 @@ npm run dev            # app em http://localhost:5173
 
 - O banco fica em `backend/.local-db/` e o segredo JWT local em
   `.local-db/jwt-secret`; ambos são ignorados pelo Git.
-- `PORT=3344 npm run dev:local` troca a porta da API quando `3333` estiver ocupada.
+- `PORT=3345 npm run dev:local` troca a porta da API quando `3344` estiver ocupada;
+  nesse caso, defina `VITE_API_URL=http://localhost:3345` no frontend.
 - Para recomeçar do zero, pare o processo e apague `.local-db/`.
 - Em paralelo, abra outra sessão e use `npm run db:local` se quiser apenas o banco.
 

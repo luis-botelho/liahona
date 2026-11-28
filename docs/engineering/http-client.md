@@ -12,7 +12,7 @@ last-reviewed: 2026-11-28
 
 Fonte: `frontend/src/services/api.ts` (Axios) e `frontend/src/services/auth-storage.ts`.
 
-- **Base URL:** `import.meta.env.VITE_API_URL` ou `http://localhost:3333`.
+- **Base URL:** `import.meta.env.VITE_API_URL` ou `http://localhost:3344`.
 - **Timeout:** 15 s.
 - **Header padrão:** `Content-Type: application/json`.
 - **Sessão:** lida de `localStorage` apenas por `auth-storage.ts`; o interceptor de

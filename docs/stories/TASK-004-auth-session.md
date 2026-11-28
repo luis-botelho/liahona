@@ -278,7 +278,7 @@ POST /logout
 | Configuração | Valor |
 |---|---|
 | `withCredentials` | `true` |
-| `baseURL` | `http://localhost:3333` (dev) / variável de ambiente (produção) |
+| `baseURL` | `http://localhost:3344` (dev) / variável de ambiente (produção) |
 | timeout | **DECISÃO PENDENTE** — sugerido 10000 ms |
 
 ### Localização

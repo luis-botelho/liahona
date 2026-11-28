@@ -5,7 +5,7 @@ Aplicação web do LIA (React + Vite + TypeScript + Tailwind/Base UI + React Que
 ## Rodar
 
 ```sh
-cp .env.example .env   # VITE_API_URL=http://localhost:3333
+cp .env.example .env   # VITE_API_URL=http://localhost:3344
 npm ci
 npm run dev            # http://localhost:5173
 ```

@@ -167,7 +167,7 @@ cuidada".
 - Serviços ficam em `services/`, hooks React Query com chaves em array e
   invalidação após mutação.
 - Nenhum componente chama Axios diretamente.
-- Variável de API: `VITE_API_URL` (padrão `http://localhost:3333`).
+- Variável de API: `VITE_API_URL` (padrão `http://localhost:3344`).
 - Respostas da API: sucesso `{ success: true, data }`, erro
   `{ success: false, message }`.
 - Depois de mutar dados do usuário, chamar `refreshUser()`.
