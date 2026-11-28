@@ -14506,6 +14506,7 @@ autoritativa de contrato de API nem de estado do código.
 
 | Arquivo/diretório | Papel |
 |---|---|
+| [`o site novo/`](o%20site%20novo/) | **Código-fonte Next.js entregue pelo dono**: identidade visual vigente e páginas de referência. Pasta preservada na máquina e versionada; não remover nem renomear. |
 | [`CONTEXTO_IA_LIAHONA.txt`](CONTEXTO_IA_LIAHONA.txt) | Travas de segurança, LGPD, menores, moderação e formato `[BLOQUEIO]`/`[ALERTA]`. |
 | [`pi.txt`](pi.txt) | Especificação original do produto (1024 linhas). Usar como histórico de intenção. |
 | `stitch_powerhouse_workspace_ready/pi_13a241.txt` | Cópia idêntica de `pi.txt`; não é uma versão alternativa. |
@@ -14515,8 +14516,13 @@ autoritativa de contrato de API nem de estado do código.
 
 ## Como usar
 
-- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e
-  `docs/10-api.md`. Este material orienta **como** mostrar; não cria contratos.
+- Em conflito de **contrato**, prevalecem `docs/STATUS.md`, o código em
+  `develop` e `docs/10-api.md`. Em conflito de **identidade visual**, a pasta
+  `o site novo/` (`app/globals.css`, `app/lia-pages.css`, `components/`) é a
+  fonte autoritativa. Este material orienta **como** mostrar; não cria contratos.
+- A pasta `o site novo/` fica na máquina e no repositório como referência
+  permanente. Ela é um protótipo Next.js com dados de demonstração: copie o
+  visual e a copy, nunca as chamadas de API simuladas nem os dados falsos.
 - `pi.txt` mistura o MVP atual com evoluções futuras e blocos genéricos de
   prompt. Papéis `EMPLOYER`/`BOTH`, status `OPEN/IN_PROGRESS`/`PENDING`, chat,
   empresas separadas, ATS e curadoria automática **não** fazem parte do escopo

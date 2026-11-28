@@ -7044,7 +7044,7 @@
           "id": "docs-frontdofront-readme#como-usar",
           "level": 2,
           "heading": "Como usar",
-          "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+          "excerpt": "- Em conflito de **contrato**, prevalecem `docs/STATUS.md`, o código em"
         },
         {
           "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
@@ -14326,7 +14326,7 @@
       "path": "docs/frontDoFront/README.md",
       "heading": "Como usar",
       "level": 2,
-      "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+      "excerpt": "- Em conflito de **contrato**, prevalecem `docs/STATUS.md`, o código em"
     },
     {
       "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
