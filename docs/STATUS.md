@@ -22,10 +22,10 @@ last-reviewed: 2026-11-28
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Correções de UX/acessibilidade aplicadas e validadas.
-- **Último commit de integração em `develop`:** `bf81f9f` —
-  `feat: add AI handoff harness and harden security and UX (#61)`.
-- **State:** PR #61 mergeado em `develop`; follow-up de segurança em andamento
-  para corrigir a chave do rate limit de autenticação.
+- **Última entrega integrada em `develop`:** PR #62 —
+  `security: fix auth rate limit keying and admin audit logs (#62)`.
+- **State:** PRs #61 e #62 mergeados em `develop`; sem trabalho em andamento.
+  A linha de base do MVP anterior é `cd121f1` (#60).
 
 ## Entregas recentes em `develop`
 
@@ -41,8 +41,9 @@ last-reviewed: 2026-11-28
 | #59 | Foto de perfil por URL e detalhes do perfil público |
 | #60 | Sincronização final de documentação |
 | #61 | Handoff para IA, ADR-021 a ADR-024, segurança/UX e CI com Postgres |
+| #62 | Correção da chave do rate limit, logs ADMIN e Vitest 5 no backend |
 
-## Entrega #61 (mergeada em `develop`)
+## Entregas #61 e #62 (mergeadas em `develop`)
 
 - **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com
   agentes, comandos e skills, `docs/STATUS.md`, `docs/13-runbook.md`,
