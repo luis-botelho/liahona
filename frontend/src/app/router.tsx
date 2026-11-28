@@ -9,6 +9,7 @@ import { ResetPasswordPage } from "@/features/auth/pages/reset-password.page";
 import { DashboardPage } from "@/features/dashboard/pages/dashboard.page";
 import { MyApplicationsPage } from "@/features/applications/pages/my-applications.page";
 import { NewOpportunityPage } from "@/features/opportunities/pages/new-opportunity.page";
+import { EditOpportunityPage } from "@/features/opportunities/pages/edit-opportunity.page";
 import { OpportunityDetailPage } from "@/features/opportunities/pages/opportunity-detail.page";
 import { PublicFeedPage } from "@/features/opportunities/pages/public-feed.page";
 import { SearchPage } from "@/features/search/pages/search.page";
@@ -96,11 +97,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/opportunities/new",
-        element: (
-          <RecruiterRoute>
-            <NewOpportunityPage />
-          </RecruiterRoute>
-        ),
+        element: <NewOpportunityPage />,
+      },
+      {
+        path: "/opportunities/:id/edit",
+        element: <EditOpportunityPage />,
       },
     ],
   },

@@ -6,39 +6,71 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 
 import { useCreateOpportunityMutation } from "../hooks/use-create-opportunity-mutation";
+import { useUpdateOpportunityMutation } from "../hooks/use-opportunity-lifecycle";
 import {
   opportunitySchema,
   type OpportunityFormData,
 } from "../schemas/opportunity.schema";
+import type { Opportunity } from "../types/opportunity";
 
-export function OpportunityForm() {
+interface OpportunityFormProps {
+  opportunity?: Opportunity;
+}
+
+export function OpportunityForm({ opportunity }: OpportunityFormProps) {
   const navigate = useNavigate();
-  const mutation = useCreateOpportunityMutation();
+  const { user } = useAuth();
+  const isEditing = Boolean(opportunity);
+  const createMutation = useCreateOpportunityMutation();
+  const updateMutation = useUpdateOpportunityMutation(opportunity?.id ?? "");
+  const mutation = isEditing ? updateMutation : createMutation;
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<OpportunityFormData>({
     resolver: zodResolver(opportunitySchema),
-    defaultValues: { type: "JOB", category: "", tagsText: "", location: "" },
+    defaultValues: opportunity
+      ? {
+          title: opportunity.title,
+          description: opportunity.description,
+          type: opportunity.type,
+          category: opportunity.category ?? "",
+          tagsText: opportunity.tags.join(", "),
+          location: opportunity.location ?? "",
+        }
+      : { type: user?.role === "WORKER" ? "SERVICE" : "JOB", category: "", tagsText: "", location: "" },
   });
 
   async function onSubmit(data: OpportunityFormData) {
+    const input = {
+      title: data.title,
+      description: data.description,
+      type: data.type,
+      category: data.category,
+      tags: data.tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
+      location: data.location || undefined,
+    };
+
     try {
-      await mutation.mutateAsync({
-        title: data.title,
-        description: data.description,
-        type: data.type,
-        category: data.category,
-        tags: data.tagsText.split(",").map((tag) => tag.trim()).filter(Boolean),
-        location: data.location || undefined,
-      });
-      toast.success("Oportunidade publicada com sucesso!");
-      navigate("/dashboard");
+      if (opportunity) {
+        await updateMutation.mutateAsync(input);
+        navigate(`/opportunities/${opportunity.id}`);
+      } else {
+        await createMutation.mutateAsync(input);
+        toast.success("Oportunidade publicada com sucesso!");
+        navigate("/dashboard");
+      }
     } catch {
-      toast.error("Não foi possível publicar. Tente novamente.");
+      toast.error(
+        isEditing
+          ? "Não foi possível salvar as alterações."
+          : "Não foi possível publicar. Tente novamente.",
+      );
     }
   }
 
@@ -69,8 +101,8 @@ export function OpportunityForm() {
           className="h-9 w-full rounded-4xl border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           {...register("type")}
         >
-          <option value="JOB">Trabalho</option>
           <option value="SERVICE">Serviço</option>
+          {user?.role !== "WORKER" && <option value="JOB">Trabalho</option>}
         </select>
         {errors.type && <p className="text-sm text-destructive">{errors.type.message}</p>}
       </div>
@@ -97,11 +129,17 @@ export function OpportunityForm() {
       </div>
 
       <div className="flex justify-end gap-3 pt-2">
-        <Button type="button" variant="outline" onClick={() => navigate("/dashboard")}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => navigate(opportunity ? `/opportunities/${opportunity.id}` : "/dashboard")}
+        >
           Cancelar
         </Button>
         <Button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? "Publicando..." : "Publicar oportunidade"}
+          {mutation.isPending
+            ? isEditing ? "Salvando..." : "Publicando..."
+            : isEditing ? "Salvar alterações" : "Publicar oportunidade"}
         </Button>
       </div>
     </form>

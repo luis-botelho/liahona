@@ -12,13 +12,20 @@ export async function applyToOpportunityController(
 
   const opportunity = await prisma.opportunity.findUnique({
     where: { id: request.params.id },
-    select: { id: true, status: true },
+    select: { id: true, status: true, authorId: true },
   });
 
   if (!opportunity) {
     return reply.status(404).send({
       success: false,
       message: 'Oportunidade não encontrada.',
+    });
+  }
+
+  if (opportunity.authorId === user.id) {
+    return reply.status(400).send({
+      success: false,
+      message: 'Você não pode demonstrar interesse na sua própria publicação.',
     });
   }
 
@@ -46,7 +53,7 @@ export async function applyToOpportunityController(
       const prismaError = error as { code?: string };
 
       if (prismaError.code === 'P2002') {
-        return reply.status(400).send({
+        return reply.status(409).send({
           success: false,
           message: 'Você já demonstrou interesse nesta oportunidade.',
         });

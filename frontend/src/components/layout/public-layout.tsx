@@ -38,8 +38,6 @@ export function PublicLayout() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
 
-  const isRecruiter = user?.role === "RECRUITER";
-
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = searchTerm.trim();
@@ -81,9 +79,7 @@ export function PublicLayout() {
               <>
                 <NavItem to="/dashboard" label="Início" />
                 <NavItem to="/profile" label="Meu perfil" />
-                {isRecruiter && (
-                  <NavItem to="/opportunities/new" label="Publicar" />
-                )}
+                <NavItem to="/opportunities/new" label="Publicar" />
                 <Button variant="ghost" size="sm" onClick={handleLogout}>
                   Sair
                 </Button>

@@ -2,7 +2,13 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { prisma } from '../../../infrastructure/database/prisma.js';
 import { requireUser } from '../../helpers/require-role.js';
-import { canRecruiterSetStatus, type ApplicationStatus } from '../../../shared/applications/status.js';
+import {
+  canRecruiterSetStatus,
+  canRecruiterTransition,
+  isApplicationStatus,
+  isTerminalStatus,
+  type ApplicationStatus,
+} from '../../../shared/applications/status.js';
 
 interface UpdateApplicationStatusParams {
   id: string;
@@ -33,7 +39,11 @@ export async function updateApplicationStatusController(
 
   const application = await prisma.application.findUnique({
     where: { id: request.params.id },
-    select: { id: true, opportunity: { select: { authorId: true } } },
+    select: {
+      id: true,
+      status: true,
+      opportunity: { select: { authorId: true } },
+    },
   });
 
   if (!application) {
@@ -50,9 +60,25 @@ export async function updateApplicationStatusController(
     });
   }
 
+  const nextStatus = status as ApplicationStatus;
+
+  if (!isApplicationStatus(application.status) || isTerminalStatus(application.status)) {
+    return reply.status(409).send({
+      success: false,
+      message: 'Esta candidatura já foi finalizada.',
+    });
+  }
+
+  if (!canRecruiterTransition(application.status, nextStatus)) {
+    return reply.status(409).send({
+      success: false,
+      message: 'Transição de status não permitida.',
+    });
+  }
+
   const updated = await prisma.application.update({
     where: { id: application.id },
-    data: { status: status as ApplicationStatus },
+    data: { status: nextStatus },
     select: { id: true, status: true, updatedAt: true },
   });
 

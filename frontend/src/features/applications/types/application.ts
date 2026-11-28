@@ -13,6 +13,17 @@ export const RECRUITER_SETTABLE_STATUSES: readonly ApplicationStatus[] = [
   "REJECTED",
 ];
 
+export const RECRUITER_TRANSITIONS: Readonly<
+  Record<ApplicationStatus, readonly ApplicationStatus[]>
+> = {
+  APPLIED: ["REVIEWING", "REJECTED"],
+  REVIEWING: ["INTERVIEW", "APPROVED", "REJECTED"],
+  INTERVIEW: ["APPROVED", "REJECTED"],
+  APPROVED: [],
+  REJECTED: [],
+  WITHDRAWN: [],
+};
+
 export interface WorkerApplication {
   id: string;
   status: ApplicationStatus;

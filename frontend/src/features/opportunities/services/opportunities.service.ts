@@ -46,6 +46,40 @@ export async function createOpportunity(input: CreateOpportunityInput) {
   return response.data.data;
 }
 
+export interface UpdateOpportunityInput {
+  title?: string;
+  description?: string;
+  type?: "JOB" | "SERVICE";
+  location?: string;
+  category?: string;
+  tags?: string[];
+}
+
+export async function updateOpportunity(
+  id: string,
+  input: UpdateOpportunityInput,
+) {
+  const response = await api.patch<ApiResponse<Opportunity>>(
+    `/opportunities/${id}`,
+    input,
+  );
+  return response.data.data;
+}
+
+export async function updateOpportunityStatus(
+  id: string,
+  status: "ACTIVE" | "CLOSED",
+) {
+  const response = await api.patch<
+    ApiResponse<{ id: string; status: "ACTIVE" | "CLOSED" }>
+  >(`/opportunities/${id}/status`, { status });
+  return response.data.data;
+}
+
+export async function deleteOpportunity(id: string) {
+  await api.delete(`/opportunities/${id}`);
+}
+
 export async function applyToOpportunity(id: string) {
   const response = await api.post<ApiResponse<{ id: string }>>(
     `/opportunities/${id}/apply`,

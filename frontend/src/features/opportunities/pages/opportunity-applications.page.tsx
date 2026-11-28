@@ -115,29 +115,28 @@ export function OpportunityApplicationsPage() {
                       </div>
                     )}
                     <div className="border-t pt-3">
-                      {whatsappLink ? (
-                        <>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <ApplicationStatusControl
-                              applicationId={application.id}
-                              currentStatus={application.status}
-                            />
-                            <Button
-                              variant="outline"
-                              render={
-                                <a
-                                  href={whatsappLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                />
-                              }
-                            >
-                              Conversar no WhatsApp
-                            </Button>
-                          </div>
-                        </>
-                      ) : (
-                        <p className="text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <ApplicationStatusControl
+                          applicationId={application.id}
+                          currentStatus={application.status}
+                        />
+                        {whatsappLink && (
+                          <Button
+                            variant="outline"
+                            render={
+                              <a
+                                href={whatsappLink}
+                                target="_blank"
+                                rel="noreferrer"
+                              />
+                            }
+                          >
+                            Conversar no WhatsApp
+                          </Button>
+                        )}
+                      </div>
+                      {!whatsappLink && (
+                        <p className="mt-2 text-xs text-muted-foreground">
                           Sem WhatsApp cadastrado.
                         </p>
                       )}

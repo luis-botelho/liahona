@@ -15,6 +15,7 @@ import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 import { useDownloadResumeMutation } from "@/features/profiles/hooks/use-download-resume";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { InterestModal } from "../components/interest-modal";
+import { MyOpportunityActions } from "../components/my-opportunity-actions";
 
 export function OpportunityDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -53,11 +54,12 @@ export function OpportunityDetailPage() {
       setInterestModalOpen(false);
       toast.success("Interesse registrado! O recrutador poderá ver seus dados.");
     } catch (error) {
-      const message =
-        (error as { response?: { data?: { message?: string } } })?.response
-          ?.data?.message ?? "";
+      const response = (error as {
+        response?: { status?: number; data?: { message?: string } };
+      })?.response;
+      const message = response?.data?.message ?? "";
 
-      if (message.includes("já")) {
+      if (response?.status === 409) {
         setAppliedAtRuntime(true);
         setInterestModalOpen(false);
         toast.success("Você já demonstrou interesse nesta oportunidade.");
@@ -184,14 +186,11 @@ export function OpportunityDetailPage() {
                 Voltar
               </Button>
 
-              {user?.role === "RECRUITER" && isOwnerRecruiter && (
-                <Button
-                  onClick={() =>
-                    navigate(`/opportunities/${opportunity.id}/applications`)
-                  }
-                >
-                  Ver interessados
-                </Button>
+              {isOwnerRecruiter && (
+                <MyOpportunityActions
+                  opportunity={opportunity}
+                  showApplications={user?.role === "RECRUITER"}
+                />
               )}
 
               {user?.role === "WORKER" && (

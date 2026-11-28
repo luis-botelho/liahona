@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { OpportunityCard } from "@/features/opportunities/components/opportunity-card";
+import { MyOpportunityActions } from "@/features/opportunities/components/my-opportunity-actions";
 import { useMyOpportunitiesQuery } from "@/features/opportunities/hooks/use-my-opportunities-query";
 import { useRecruiterProfileQuery } from "@/features/profiles/hooks/use-recruiter-profile";
 import type { RecruiterProfile } from "@/features/profiles/types/recruiter-profile";
@@ -117,15 +118,10 @@ export function RecruiterDashboard() {
                 showStatus
                 interestedCount={opportunity._count?.applications ?? 0}
                 action={
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    onClick={() =>
-                      navigate(`/opportunities/${opportunity.id}/applications`)
-                    }
-                  >
-                    Ver interessados
-                  </Button>
+                  <MyOpportunityActions
+                    opportunity={opportunity}
+                    showApplications
+                  />
                 }
               />
             ))}
