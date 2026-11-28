@@ -114,11 +114,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-041 | Visualizar dashboard | ⏳ Planned |
-| US-042 | Consultar indicadores da plataforma | ⏳ Planned |
-| US-043 | Acompanhar crescimento da comunidade | ⏳ Planned |
-| US-044 | Monitorar utilização do sistema | ⏳ Planned |
-| US-045 | Visualizar estatísticas do MVP | ⏳ Planned |
+| US-041 | Visualizar dashboard | ✅ Done |
+| US-042 | Consultar indicadores da plataforma | ✅ Done |
+| US-043 | Acompanhar crescimento da comunidade | ✅ Done |
+| US-044 | Monitorar utilização do sistema | ✅ Done |
+| US-045 | Visualizar estatísticas do MVP | ✅ Done |
 
 ---
 
@@ -138,15 +138,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

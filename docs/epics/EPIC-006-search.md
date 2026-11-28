@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — busca paginada de oportunidades e profissionais com filtros e ordenação.
 
 🏁 **Milestone**
 
@@ -112,11 +112,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-026 | Buscar oportunidades | ⏳ Planned |
-| US-027 | Buscar profissionais | ⏳ Planned |
-| US-028 | Aplicar filtros | ⏳ Planned |
-| US-029 | Ordenar resultados | ⏳ Planned |
-| US-030 | Visualizar resultados | ⏳ Planned |
+| US-026 | Buscar oportunidades | ✅ Done |
+| US-027 | Buscar profissionais | ✅ Done |
+| US-028 | Aplicar filtros | ✅ Done |
+| US-029 | Ordenar resultados | ✅ Done |
+| US-030 | Visualizar resultados | ✅ Done |
 
 ---
 
@@ -137,15 +137,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

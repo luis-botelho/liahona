@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — cadastro, login JWT, logout com revogação, recuperação de senha e validação de sessão (ADR-019).
 
 🏁 **Milestone**
 
@@ -132,11 +132,11 @@ Todas as próximas Epics dependem da conclusão desta.
 
 | ID | História | Status |
 |----|----------|--------|
-| US-001 | Cadastro de usuário | ⏳ Planned |
-| US-002 | Login | ⏳ Planned |
-| US-003 | Logout | ⏳ Planned |
-| US-004 | Recuperação de senha | ⏳ Planned |
-| US-005 | Controle de sessão | ⏳ Planned |
+| US-001 | Cadastro de usuário | ✅ Done |
+| US-002 | Login | ✅ Done |
+| US-003 | Logout | ✅ Done |
+| US-004 | Recuperação de senha | ✅ Done |
+| US-005 | Controle de sessão | ✅ Done |
 
 ---
 
@@ -158,15 +158,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks estiverem concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks estiverem concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

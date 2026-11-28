@@ -113,11 +113,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-031 | Gerenciar usuários | ⏳ Planned |
-| US-032 | Gerenciar publicações | ⏳ Planned |
-| US-033 | Configurar plataforma | ⏳ Planned |
-| US-034 | Gerenciar permissões | ⏳ Planned |
-| US-035 | Visualizar painel administrativo | ⏳ Planned |
+| US-031 | Gerenciar usuários | ✅ Done |
+| US-032 | Gerenciar publicações | ✅ Done |
+| US-033 | Configurar plataforma | ✅ Done |
+| US-034 | Gerenciar permissões | ✅ Done |
+| US-035 | Visualizar painel administrativo | ✅ Done |
 
 ---
 
@@ -138,15 +138,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

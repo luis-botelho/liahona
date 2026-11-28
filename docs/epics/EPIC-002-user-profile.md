@@ -119,11 +119,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-006 | Criar perfil | ⏳ Planned |
-| US-007 | Editar perfil | ⏳ Planned |
-| US-008 | Visualizar perfil | ⏳ Planned |
+| US-006 | Criar perfil | ✅ Done |
+| US-007 | Editar perfil | ✅ Done |
+| US-008 | Visualizar perfil | ✅ Done |
 | US-009 | Atualizar foto | ✅ Done |
-| US-010 | Atualizar informações profissionais | ⏳ Planned |
+| US-010 | Atualizar informações profissionais | ✅ Done |
 
 ---
 
@@ -144,15 +144,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks estiverem concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks estiverem concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

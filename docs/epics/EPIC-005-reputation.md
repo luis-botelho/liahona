@@ -117,11 +117,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-021 | Avaliar trabalhador | ⏳ Planned |
-| US-022 | Avaliar empresa | ⏳ Planned |
-| US-023 | Visualizar avaliações | ⏳ Planned |
-| US-024 | Calcular nota média | ⏳ Planned |
-| US-025 | Consultar histórico de avaliações | ⏳ Planned |
+| US-021 | Avaliar trabalhador | ✅ Done |
+| US-022 | Avaliar empresa | ✅ Done |
+| US-023 | Visualizar avaliações | ✅ Done |
+| US-024 | Calcular nota média | ✅ Done |
+| US-025 | Consultar histórico de avaliações | ✅ Done |
 
 ---
 
@@ -142,15 +142,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 

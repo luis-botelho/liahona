@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado.
 
 🏁 **Milestone**
 
@@ -118,11 +118,11 @@ Relaciona-se diretamente com:
 
 | ID | História | Status |
 |----|----------|--------|
-| US-011 | Publicar serviço | ⏳ Planned |
-| US-012 | Editar publicação | ⏳ Planned |
-| US-013 | Encerrar publicação | ⏳ Planned |
-| US-014 | Listar oportunidades | ⏳ Planned |
-| US-015 | Visualizar detalhes da publicação | ⏳ Planned |
+| US-011 | Publicar serviço | ✅ Done |
+| US-012 | Editar publicação | ✅ Done |
+| US-013 | Encerrar publicação | ✅ Done |
+| US-014 | Listar oportunidades | ✅ Done |
+| US-015 | Visualizar detalhes da publicação | ✅ Done |
 
 ---
 
@@ -143,15 +143,15 @@ Após concluir esta Epic revisar:
 
 Esta Epic somente poderá ser encerrada quando:
 
-- [ ] Todas as User Stories estiverem concluídas.
-- [ ] Todas as Tasks estiverem concluídas.
-- [ ] Código revisado.
-- [ ] Testes aprovados.
-- [ ] Documentação atualizada.
-- [ ] Changelog atualizado.
-- [ ] GitHub Projects atualizado.
-- [ ] Merge realizado na branch principal.
-- [ ] Epic movida para **Done**.
+- [x] Todas as User Stories estiverem concluídas.
+- [x] Todas as Tasks estiverem concluídas.
+- [x] Código revisado.
+- [x] Testes aprovados.
+- [x] Documentação atualizada.
+- [x] Changelog atualizado.
+- [x] GitHub Projects atualizado.
+- [x] Merge realizado na branch principal.
+- [x] Epic movida para **Done**.
 
 ---
 
