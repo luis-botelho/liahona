@@ -82,6 +82,9 @@ export function PublicLayout() {
                 <NavItem to="/dashboard" label="Início" />
                 <NavItem to="/profile" label="Meu perfil" />
                 <NavItem to="/opportunities/new" label="Publicar" />
+                {user.role === "ADMIN" && (
+                  <NavItem to="/admin" label="Administração" />
+                )}
                 <NavItem to="/notifications" label="Notificações" />
                 {(unread.data ?? 0) > 0 && (
                   <span className="rounded-full bg-destructive px-1.5 py-0.5 text-[10px] font-semibold text-destructive-foreground">

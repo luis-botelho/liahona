@@ -3,7 +3,7 @@ export interface User {
   name: string;
   email: string;
   password: string;
-  role: 'WORKER' | 'RECRUITER';
+  role: 'WORKER' | 'RECRUITER' | 'ADMIN';
   createdAt: Date;
   updatedAt: Date;
 }

@@ -46,6 +46,14 @@ model User {
 enum UserRole {
   WORKER
   RECRUITER
+  ADMIN
+}
+
+/// Configurações gerais da plataforma, gerenciadas apenas por administradores.
+model PlatformSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
 }
 
 /// JWTs revogados explicitamente (logout, troca de senha, exclusão de conta).

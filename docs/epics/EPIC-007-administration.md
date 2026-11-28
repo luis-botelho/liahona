@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-27) — papel ADMIN restrito a governança, painel de usuários, publicações e configurações. Ver ADR-020.
 
 🏁 **Milestone**
 

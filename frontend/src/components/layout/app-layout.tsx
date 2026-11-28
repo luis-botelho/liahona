@@ -64,6 +64,22 @@ export function AppLayout() {
                 {item.label}
               </NavLink>
             ))}
+            {user.role === "ADMIN" && (
+              <NavLink
+                to="/admin"
+                end
+                className={({ isActive }) =>
+                  cn(
+                    "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  )
+                }
+              >
+                Administração
+              </NavLink>
+            )}
             <NavLink
               to="/notifications"
               end
