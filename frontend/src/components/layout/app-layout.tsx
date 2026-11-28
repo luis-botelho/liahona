@@ -79,6 +79,7 @@ export function AppLayout() {
           ]
         : [
             { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
+            { to: "/opportunities/new", label: "Publicar serviço", icon: Plus, end: true },
             { to: "/", label: "Explorar oportunidades", icon: Compass, end: true },
             { to: "/search", label: "Buscar oportunidades", icon: Search },
             { to: "/applications", label: "Minhas candidaturas", icon: FileText, end: true },
@@ -232,6 +233,19 @@ export function AppLayout() {
             <span className="demo-pill">
               <span aria-hidden="true" /> Área da comunidade
             </span>
+            {user.role !== "ADMIN" && (
+              <Link
+                to="/opportunities/new"
+                className="top-notification"
+                aria-label={
+                  user.role === "WORKER"
+                    ? "Publicar serviço"
+                    : "Publicar oportunidade"
+                }
+              >
+                <Plus size={17} aria-hidden="true" />
+              </Link>
+            )}
             <Link
               to="/notifications"
               className="top-notification"

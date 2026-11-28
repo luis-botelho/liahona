@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   LogIn,
   Menu,
+  Plus,
   Search,
   ShieldCheck,
   UserRound,
@@ -79,12 +80,20 @@ export function PublicLayout() {
   const closeMenu = () => setMenuOpen(false);
 
   const tabs: MobileTab[] = user
-    ? [
-        { to: "/", label: "Início", icon: Compass, end: true },
-        { to: "/search", label: "Buscar", icon: Search },
-        { to: "/dashboard", label: "Para você", icon: LayoutDashboard, end: true },
-        { to: "/profile", label: "Perfil", icon: UserRound, end: true },
-      ]
+    ? user.role === "ADMIN"
+      ? [
+          { to: "/", label: "Início", icon: Compass, end: true },
+          { to: "/search", label: "Buscar", icon: Search },
+          { to: "/dashboard", label: "Para você", icon: LayoutDashboard, end: true },
+          { to: "/profile", label: "Perfil", icon: UserRound, end: true },
+        ]
+      : [
+          { to: "/", label: "Início", icon: Compass, end: true },
+          { to: "/search", label: "Buscar", icon: Search },
+          { to: "/opportunities/new", label: "Publicar", icon: Plus, end: true },
+          { to: "/dashboard", label: "Para você", icon: LayoutDashboard, end: true },
+          { to: "/profile", label: "Perfil", icon: UserRound, end: true },
+        ]
     : [
         { to: "/", label: "Início", icon: Compass, end: true },
         { to: "/search", label: "Buscar", icon: Search },

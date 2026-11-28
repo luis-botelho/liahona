@@ -51,6 +51,8 @@ last-reviewed: 2026-11-28
 | #66 | Paridade visual com o site novo, preservando contratos e dados reais |
 | #67 | Registro do PR #66 no status e no changelog |
 | #68 | Formato mobile e telas adicionais (`/privacy`, `/recruiter`) |
+| #69 | SEO, privacidade e refinamentos mobile |
+| #70 | Alinhamento da API local na porta 3344 e prevenção de telas vazias |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -130,7 +132,7 @@ last-reviewed: 2026-11-28
   confirmação do certificado, alvos de toque ≥44 px e piso de 11–12 px nos
   textos de apoio das áreas principais. Micro-rótulos decorativos do CSS
   portado podem permanecer abaixo de 11 px.
-- **QA headless (375×812):** 19 rotas e fluxos de prévia/ância LGPD sem
+- **QA headless (375×812 e 320×700):** 19 rotas e fluxos de prévia/ância LGPD sem
   overflow horizontal, sem título ou canonical ausentes e sem erros de console
   (exceto o 404 esperado em `/certificates/INVALID`).
 - **Privacidade:** o aviso de `/privacy` descreve a visibilidade real do perfil
@@ -150,11 +152,32 @@ last-reviewed: 2026-11-28
   `frontend/public/` e será ajustado ao host definitivo. Conformidade jurídica,
   canal do titular e retenção seguem como `[BLOQUEIO]`. Nada mudou em ADR-019.
 
+## Dinâmica híbrida de busca e publicação
+
+- A especificação consolidada do MVP está em `docs/24-mvp-marketplace-spec.md`.
+  Ela transforma o guia de marketplace enviado pelo dono em jornadas do
+  candidato, da empresa, do prestador e do visitante, fluxograma, arquitetura de
+  informação, regras, 22 wireframes textuais, microcopy, modelo de dados,
+  roadmap e riscos.
+- A dinâmica adotada é “LIA + classificados”: identidade visual mantida, busca
+  pública primeiro e publicação de oportunidade real (`JOB` ou `SERVICE`) pelo
+  próprio usuário autenticado. Não existe post genérico.
+- O que o guia pedia e o contrato não suporta ficou marcado como `[BLOQUEIO]` ou
+  `[FASE 2]`: empresas separadas, demandas/propostas/contratos, mensagens,
+  salvar/alertas, denúncia/moderação, blog, salário, status novos, múltiplos
+  papéis no mesmo cadastro, PWA e prerender/SSR. Nenhuma fachada foi criada.
+- Para tornar a publicação realmente visível no dia a dia, `WORKER` passa a ter
+  “Publicar serviço” no dashboard, no menu lateral, no topo do workspace e na
+  navegação inferior das páginas públicas quando autenticado. `RECRUITER`
+  mantém os atalhos equivalentes; `ADMIN` continua sem publicação.
+- A ação continua chamando `POST /opportunities` com o tipo permitido pelo
+  papel. Nenhum campo, enum ou permissão nova foi introduzida no backend.
+
 ## Handoff para a próxima IA
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
-`docs/frontDoFront/README.md`, `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e
-`docs/10-api.md`. A identidade visual vigente está em
+`docs/24-mvp-marketplace-spec.md`, `docs/frontDoFront/README.md`,
+`docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` e `docs/10-api.md`. A identidade visual vigente está em
 `docs/frontDoFront/o site novo/` (`app/globals.css`, `app/lia-pages.css`,
 `components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
 código + API documentada.**
@@ -234,6 +257,8 @@ código + API documentada.**
    qualquer implementação.
 8. Workflow de deploy com health check pós-deploy.
 9. Evoluir ADR-018 (modelo de capacidades) — fora do escopo atual.
+10. Seguir `docs/24-mvp-marketplace-spec.md`: fechar contrato de
+    demandas/propostas, alertas e moderação antes de prometer blog, chat ou PWA.
 
 ## Como validar
 
