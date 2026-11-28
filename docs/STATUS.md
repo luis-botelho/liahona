@@ -90,7 +90,8 @@ last-reviewed: 2026-11-28
 
 ## Próximos passos priorizados
 
-1. Confirmar o job `integration` no CI com o Postgres efêmero.
+1. ~~Confirmar o job `integration` no CI com o Postgres efêmero.~~ ✅ confirmado em
+   `a056aab` (migrate + seed + bootstrap idempotente + `/health`).
 2. Componentes de teste com jsdom/Testing Library para formulários e modal.
 3. Provedor de e-mail real para recuperação de senha (hoje simulado).
 4. Registro auditável de consentimento LGPD (tabela de consentimentos).

@@ -3377,7 +3377,7 @@
           "id": "docs-status#proximos-passos-priorizados",
           "level": 2,
           "heading": "Próximos passos priorizados",
-          "excerpt": "1. Confirmar o job `integration` no CI com o Postgres efêmero."
+          "excerpt": "1. ~~Confirmar o job `integration` no CI com o Postgres efêmero.~~ ✅ confirmado em"
         },
         {
           "id": "docs-status#como-validar",
@@ -11112,7 +11112,7 @@
       "path": "docs/STATUS.md",
       "heading": "Próximos passos priorizados",
       "level": 2,
-      "excerpt": "1. Confirmar o job `integration` no CI com o Postgres efêmero."
+      "excerpt": "1. ~~Confirmar o job `integration` no CI com o Postgres efêmero.~~ ✅ confirmado em"
     },
     {
       "id": "docs-status#como-validar",
