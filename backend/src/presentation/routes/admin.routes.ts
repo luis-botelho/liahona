@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 
 import { adminOverviewController } from '../controllers/admin/overview.controller.js';
+import { adminMetricsController } from '../controllers/admin/metrics.controller.js';
 import { listAdminUsersController } from '../controllers/admin/list-users.controller.js';
 import { updateAdminUserRoleController } from '../controllers/admin/update-user-role.controller.js';
 import { deleteAdminUserController } from '../controllers/admin/delete-user.controller.js';
@@ -63,6 +64,7 @@ const settingSchema = {
 
 export async function adminRoutes(app: FastifyInstance) {
   app.get('/admin/overview', adminOverviewController);
+  app.get('/admin/metrics', adminMetricsController);
 
   app.get(
     '/admin/users',

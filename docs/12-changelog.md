@@ -74,6 +74,7 @@ Sempre que aplicável.
 - Avaliações 1–5 estrelas vinculadas a conexões aprovadas, média/histórico públicos e perfil público `/users/:id`.
 - Central de notificações com caixa de entrada paginada, contador de não lidas e preferências de entrega.
 - Painel administrativo com papel `ADMIN` restrito a governança: usuários, publicações e configurações (ADR-020).
+- Indicadores administrativos (`GET /admin/metrics`) com crescimento mensal, funil de candidaturas e avaliações; `/health` passa a expor uptime/versão e logs correlacionados por `requestId`.
 - Página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
 
 - `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.

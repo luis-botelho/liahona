@@ -21,6 +21,8 @@ const corsOrigin = process.env.FRONTEND_URL
 
 export const app = Fastify({
   logger: true,
+  requestIdHeader: 'x-request-id',
+  requestIdLogLabel: 'requestId',
 });
 
 // Em desenvolvimento, sem FRONTEND_URL definida, o CORS reflete qualquer origem.
@@ -32,6 +34,9 @@ await app.register(cors, {
 
 app.get('/health', async () => ({
   status: 'ok',
+  uptimeSeconds: Math.round(process.uptime()),
+  timestamp: new Date().toISOString(),
+  version: process.env.APP_VERSION ?? 'dev',
 }));
 
 await app.register(jwtPlugin);

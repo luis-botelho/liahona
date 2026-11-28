@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-28) — indicadores administrativos em `/admin/metrics` com funil de candidaturas, avaliações e séries de crescimento; health com uptime e logs com `requestId`.
 
 🏁 **Milestone**
 
@@ -28,7 +28,7 @@ feature • P2 - Medium • backend • frontend-web • database • api • do
 
 📄 **Documento**
 
-docs/epics/EPIC-009-observability.md
+docs/epics/EPIC-009-analytics.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

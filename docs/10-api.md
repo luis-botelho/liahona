@@ -380,6 +380,7 @@ Todas as rotas exigem `role = ADMIN`. O cadastro público nunca aceita `ADMIN`; 
 | Método | Rota | Descrição |
 |--------|------|-----------|
 | GET | `/admin/overview` | Contadores gerais (usuários, publicações, candidaturas, avaliações) |
+| GET | `/admin/metrics` | Indicadores completos: composição, últimos 30 dias, funil de candidaturas, avaliações e séries mensais dos últimos 6 meses |
 | GET | `/admin/users?page=&pageSize=&q=&role=` | Lista usuários (sem senha) com contadores e paginação |
 | PATCH | `/admin/users/:id/role` | Altera o papel e revoga sessões via `tokenVersion` |
 | DELETE | `/admin/users/:id` | Exclui usuário e dados associados em cascata |
@@ -395,7 +396,9 @@ Um administrador não pode alterar ou excluir a própria conta, e a plataforma m
 
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
-| GET | `/health` | público | `{ "status": "ok" }` |
+| GET | `/health` | público | `{ status, uptimeSeconds, timestamp, version }`; não consulta o banco, serve para liveness |
+
+Logs estruturados do Fastify incluem `requestId` propagado pelo cabeçalho `x-request-id` quando o cliente o envia.
 
 ---
 
