@@ -35,7 +35,9 @@ ADR-019.
    allowlist fixa `http://localhost:5173`. Nunca `origin: true`.
 3. **Rate limiting:** `@fastify/rate-limit` global (100 req/min por IP) e 5
    requisições/15 min em `/register`, `/login`, `/auth/forgot-password` e
-   `/auth/reset-password`, com chave `IP + hash(endereço normalizado)`.
+   `/auth/reset-password`, com chave `IP + hash(endereço normalizado)`. O hook é
+   `preValidation` — em `onRequest` (padrão do plugin) o body ainda não existe e
+   todos os usuários atrás do mesmo IP compartilhariam a mesma chave.
 4. **Headers de segurança:** `nosniff`, `X-Frame-Options: DENY`,
    `Referrer-Policy: no-referrer`, `Permissions-Policy`, CSP restritiva para API
    JSON e HSTS em produção.

@@ -3,6 +3,8 @@ import Fastify, { LogController, type FastifyError } from 'fastify';
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 
+import { globalRateLimitOptions } from '../shared/security/rate-limit.js';
+
 import { registerRoutes } from './routes/register.routes.js';
 import { authRoutes } from './routes/auth.routes.js';
 import jwtPlugin from '../infrastructure/http/plugins/jwt.js';
@@ -94,11 +96,7 @@ app.addHook('onSend', async (_request, reply, payload) => {
   return payload;
 });
 
-await app.register(rateLimit, {
-  global: true,
-  max: 100,
-  timeWindow: '1 minute',
-});
+await app.register(rateLimit, globalRateLimitOptions);
 
 await app.register(cors, {
   origin: corsOrigin,

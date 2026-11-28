@@ -4573,8 +4573,10 @@ Sempre que aplicável.
 - **Fixed:** token de recuperação não é mais logado, `devToken` exige flag explícita, consumo do token é atômico e pedidos anteriores são invalidados; exportação LGPD não expõe e-mail de terceiros; seed bloqueado fora de `NODE_ENV=development`.
 - **Fixed:** documentação legada sincronizada (`knowledge-gaps`, `api/auth`, `repository-manifest`, rotas, testes, estratégia de branches, contratos de API); README do frontend substituído.
 - **Fixed (UX/a11y):** `lang`/título pt-BR, CSS global em `@layer base`, skip links e foco após navegação, `<h1>` por página, erros inline com `aria-invalid`/`role="alert"`, modal com Escape e foco, confirmação antes de exclusões, URLs externas validadas, rota 404 e estados de carregamento/erro/vazio anunciados.
+- **Fixed (review pós-merge #61):** rate limit de auth passa a rodar em `preValidation`, separando o limite por IP + hash do e-mail (com teste de ciclo do Fastify); logs de auditoria nas ações ADMIN em oportunidades; WhatsApp público exige consentimento explícito (`=== true`); `knowledge-gaps` sincronizado com o CI verde.
 - **Security:** placeholders de `JWT_SECRET` rejeitados no startup; `JWT_EXPIRES_IN` restrito; número de WhatsApp mascarado em logs; CI falha em advisories `critical` no backend e `high` no frontend.
 - **Changed:** dependências do frontend atualizadas (Vitest 5, Zod 4.6.7 com override, Vite 8.4, React Router 7.18.7); nenhum advisory `high`/`critical` restante no frontend.
+- **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
 
 ---
 
@@ -6867,6 +6869,7 @@ Implementado (ADR-024):
 - [x] Auditoria de ações ADMIN nos logs
 - [x] CI com Postgres efêmero, migrations, seed, bootstrap e auditoria de dependências
 - [x] Frontend sem advisories `high`/`critical` (Vitest 5, Zod 4.6.7, override de Zod; CI falha em `high`)
+- [x] Backend sem advisories `critical` (Vitest 5, CI falha em `critical`)
 
 Pendente / monitorado:
 
@@ -6874,6 +6877,7 @@ Pendente / monitorado:
 - [ ] Tabela de consentimento com data/fonte (hoje há apenas booleans)
 - [ ] 3 advisories `high` na cadeia de ferramentas Prisma 7 (sem `critical`)
 - [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
+- [ ] Um token ativo por usuário no reset de senha não é serializado sob concorrência; impacto limitado porque o consumo é atômico
 - [ ] Workflow de deploy e checagem pós-deploy
 
 ---
@@ -8313,10 +8317,10 @@ last-reviewed: 2026-11-28
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Correções de UX/acessibilidade aplicadas e validadas.
-- **Último commit de integração em `develop`:** `cd121f1` —
-  `docs: sync final MVP status across project docs (#60)`.
-- **Trabalho em andamento:** branch `docs/ai-handoff-harness` (handoff + segurança
-  + UX), ainda não mergeada.
+- **Último commit de integração em `develop`:** `bf81f9f` —
+  `feat: add AI handoff harness and harden security and UX (#61)`.
+- **State:** PR #61 mergeado em `develop`; follow-up de segurança em andamento
+  para corrigir a chave do rate limit de autenticação.
 
 ## Entregas recentes em `develop`
 
@@ -8331,8 +8335,9 @@ last-reviewed: 2026-11-28
 | #58 | Indicadores `/admin/metrics`, health e `requestId` |
 | #59 | Foto de perfil por URL e detalhes do perfil público |
 | #60 | Sincronização final de documentação |
+| #61 | Handoff para IA, ADR-021 a ADR-024, segurança/UX e CI com Postgres |
 
-## Entregas na branch atual (aguardando PR)
+## Entrega #61 (mergeada em `develop`)
 
 - **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com
   agentes, comandos e skills, `docs/STATUS.md`, `docs/13-runbook.md`,
@@ -8376,6 +8381,7 @@ last-reviewed: 2026-11-28
   ferramentas Prisma 7 (`@prisma/config`/`effect`), que é dependência runtime de
   `@prisma/client` 7 e não é expedida como serviço; nenhum advisory `critical`.
 - **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
+- **`npm audit` do backend:** 0 `critical`; restam 3 `high` na cadeia Prisma 7.
 - **Build do frontend:** único aviso restante é o tamanho do bundle principal
   (~688 kB); sem erro. Code-splitting fica como melhoria futura.
 
@@ -10385,7 +10391,9 @@ ADR-019.
    allowlist fixa `http://localhost:5173`. Nunca `origin: true`.
 3. **Rate limiting:** `@fastify/rate-limit` global (100 req/min por IP) e 5
    requisições/15 min em `/register`, `/login`, `/auth/forgot-password` e
-   `/auth/reset-password`, com chave `IP + hash(endereço normalizado)`.
+   `/auth/reset-password`, com chave `IP + hash(endereço normalizado)`. O hook é
+   `preValidation` — em `onRequest` (padrão do plugin) o body ainda não existe e
+   todos os usuários atrás do mesmo IP compartilhariam a mesma chave.
 4. **Headers de segurança:** `nosniff`, `X-Frame-Options: DENY`,
    `Referrer-Policy: no-referrer`, `Permissions-Policy`, CSP restritiva para API
    JSON e HSTS em produção.
@@ -14226,11 +14234,12 @@ Abaixo está a dívida real que resta.
 ## Dívida real (priorizada)
 
 1. **Bootstrap do primeiro ADMIN** — resolvido com ADR-021 e
-   `npm run db:bootstrap-admin`; ainda precisa de smoke test no CI.
-2. **CI sem banco de dados** — lint/test/build passam, mas migrations e seed não
-   são exercitados. Próximo passo: serviço Postgres efêmero no workflow.
-3. **Rate limiting e headers de segurança** — implantados na ADR-024; monitorar
-   advisories `high` da cadeia Prisma 7 (sem `critical`).
+   `npm run db:bootstrap-admin`; smoke de idempotência confirmado no CI.
+2. **CI com banco de dados** — job `integration` aplica migrations, seed, bootstrap
+   e smoke `/health` com Postgres efêmero; validado em `bf81f9f`.
+3. **Rate limiting e headers de segurança** — implantados na ADR-024; o limitador
+   roda em `preValidation` para separar e-mails no mesmo IP. Monitorar advisories
+   `high` da cadeia Prisma 7 (sem `critical`).
 4. **Documentação histórica** — `docs/09-database.md`, `repository-manifest.yaml`
    e `engineering/*` ainda contêm trechos do projeto inicial; `docs/STATUS.md`
    prevalece em caso de conflito.
@@ -14238,8 +14247,8 @@ Abaixo está a dívida real que resta.
    quando/como o consentimento foi dado (ADR futura).
 6. **WhatsApp real** — modo simulado; exige credenciais e provedor de e-mail
    para o reset de senha em produção.
-7. **Acessibilidade de formulários/modais** — erros inline e foco em modal
-   precisam de padronização (ver auditoria UX em `STATUS.md`).
+7. **Testes de componentes (UX/a11y)** — erros inline e foco em modal já estão
+   padronizados; falta jsdom/Testing Library para cobri-los com testes.
 
 ## Regra de ouro
 

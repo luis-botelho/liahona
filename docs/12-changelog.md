@@ -110,8 +110,10 @@ Sempre que aplicável.
 - **Fixed:** token de recuperação não é mais logado, `devToken` exige flag explícita, consumo do token é atômico e pedidos anteriores são invalidados; exportação LGPD não expõe e-mail de terceiros; seed bloqueado fora de `NODE_ENV=development`.
 - **Fixed:** documentação legada sincronizada (`knowledge-gaps`, `api/auth`, `repository-manifest`, rotas, testes, estratégia de branches, contratos de API); README do frontend substituído.
 - **Fixed (UX/a11y):** `lang`/título pt-BR, CSS global em `@layer base`, skip links e foco após navegação, `<h1>` por página, erros inline com `aria-invalid`/`role="alert"`, modal com Escape e foco, confirmação antes de exclusões, URLs externas validadas, rota 404 e estados de carregamento/erro/vazio anunciados.
+- **Fixed (review pós-merge #61):** rate limit de auth passa a rodar em `preValidation`, separando o limite por IP + hash do e-mail (com teste de ciclo do Fastify); logs de auditoria nas ações ADMIN em oportunidades; WhatsApp público exige consentimento explícito (`=== true`); `knowledge-gaps` sincronizado com o CI verde.
 - **Security:** placeholders de `JWT_SECRET` rejeitados no startup; `JWT_EXPIRES_IN` restrito; número de WhatsApp mascarado em logs; CI falha em advisories `critical` no backend e `high` no frontend.
 - **Changed:** dependências do frontend atualizadas (Vitest 5, Zod 4.6.7 com override, Vite 8.4, React Router 7.18.7); nenhum advisory `high`/`critical` restante no frontend.
+- **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
 
 ---
 

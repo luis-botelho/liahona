@@ -30,11 +30,12 @@ Abaixo está a dívida real que resta.
 ## Dívida real (priorizada)
 
 1. **Bootstrap do primeiro ADMIN** — resolvido com ADR-021 e
-   `npm run db:bootstrap-admin`; ainda precisa de smoke test no CI.
-2. **CI sem banco de dados** — lint/test/build passam, mas migrations e seed não
-   são exercitados. Próximo passo: serviço Postgres efêmero no workflow.
-3. **Rate limiting e headers de segurança** — implantados na ADR-024; monitorar
-   advisories `high` da cadeia Prisma 7 (sem `critical`).
+   `npm run db:bootstrap-admin`; smoke de idempotência confirmado no CI.
+2. **CI com banco de dados** — job `integration` aplica migrations, seed, bootstrap
+   e smoke `/health` com Postgres efêmero; validado em `bf81f9f`.
+3. **Rate limiting e headers de segurança** — implantados na ADR-024; o limitador
+   roda em `preValidation` para separar e-mails no mesmo IP. Monitorar advisories
+   `high` da cadeia Prisma 7 (sem `critical`).
 4. **Documentação histórica** — `docs/09-database.md`, `repository-manifest.yaml`
    e `engineering/*` ainda contêm trechos do projeto inicial; `docs/STATUS.md`
    prevalece em caso de conflito.
@@ -42,8 +43,8 @@ Abaixo está a dívida real que resta.
    quando/como o consentimento foi dado (ADR futura).
 6. **WhatsApp real** — modo simulado; exige credenciais e provedor de e-mail
    para o reset de senha em produção.
-7. **Acessibilidade de formulários/modais** — erros inline e foco em modal
-   precisam de padronização (ver auditoria UX em `STATUS.md`).
+7. **Testes de componentes (UX/a11y)** — erros inline e foco em modal já estão
+   padronizados; falta jsdom/Testing Library para cobri-los com testes.
 
 ## Regra de ouro
 

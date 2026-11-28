@@ -31,7 +31,7 @@ export async function updateAdminOpportunityStatusController(
 
   const opportunity = await prisma.opportunity.findUnique({
     where: { id: request.params.id },
-    select: { id: true },
+    select: { id: true, status: true },
   });
 
   if (!opportunity) {
@@ -46,6 +46,16 @@ export async function updateAdminOpportunityStatusController(
     data: { status: request.body.status },
     select: { id: true, status: true, updatedAt: true },
   });
+
+  request.log.info(
+    {
+      adminId: admin.id,
+      targetOpportunityId: updated.id,
+      from: opportunity.status,
+      to: updated.status,
+    },
+    '[admin] status da oportunidade alterado',
+  );
 
   return reply.send({ success: true, data: updated });
 }
