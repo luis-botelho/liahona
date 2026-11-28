@@ -129,7 +129,7 @@ Sempre que aplicável.
 - **Changed:** riscos de LGPD, menores, moderação, `localStorage` vs cookie HttpOnly e Tailwind vs Sass registrados como `[ALERTA]`/`[BLOQUEIO]`; cursos, certificados e “Minha loja” permanecem fora desta entrega por falta de contrato.
 - **Security:** auditoria de segredos no histórico completo sem achados de alta confiança; `.gitignore` endurecido; `JWT_SECRET` do CI gerado em tempo de execução; nenhum segredo local versionado.
 
-### Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`
+### Paridade visual com o site novo (28/11) — PR #66
 
 - **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones.
 - **Changed:** shells públicas, workspace e auth reconstruídas com `.topbar`, `.lia-workspace`, `.lia-sidebar`, `.mobile-bottom-nav` e `.auth-page`; botões, campos, badges e estados de carregamento/erro/vazio alinhados ao site novo.

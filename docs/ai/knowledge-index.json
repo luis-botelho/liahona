@@ -1821,9 +1821,9 @@
           "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
         },
         {
-          "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-branch-refactor-frontend-visual-parity",
+          "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-pr-66",
           "level": 3,
-          "heading": "Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`",
+          "heading": "Paridade visual com o site novo (28/11) — PR #66",
           "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
         },
         {
@@ -9959,10 +9959,10 @@
       "excerpt": "- **Added:** handoff para outras IAs em `docs/STATUS.md` e"
     },
     {
-      "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-branch-refactor-frontend-visual-parity",
+      "id": "docs-12-changelog#paridade-visual-com-o-site-novo-28-11-pr-66",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
-      "heading": "Paridade visual com o site novo (28/11) — branch `refactor/frontend-visual-parity`",
+      "heading": "Paridade visual com o site novo (28/11) — PR #66",
       "level": 3,
       "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
     },
