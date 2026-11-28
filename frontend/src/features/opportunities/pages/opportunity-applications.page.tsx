@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 import { useOpportunityApplicationsQuery } from "../hooks/use-opportunity-applications-query";
 import { ApplicationStatusBadge } from "@/features/applications/components/application-status-badge";
 import { ApplicationStatusControl } from "@/features/applications/components/application-status-control";
+import { ReviewForm } from "@/features/reviews/components/review-form";
 
 function sanitizePhone(phone: string | null): string {
   if (!phone) return "";
@@ -23,6 +25,7 @@ export function OpportunityApplicationsPage() {
   const navigate = useNavigate();
   const detail = useOpportunityQuery(id);
   const applications = useOpportunityApplicationsQuery(id);
+  const [reviewed, setReviewed] = useState<Set<string>>(new Set());
 
   return (
     <main className="min-h-screen px-5 py-10 text-left sm:px-8">
@@ -141,6 +144,22 @@ export function OpportunityApplicationsPage() {
                         </p>
                       )}
                     </div>
+
+                    {application.status === "APPROVED" &&
+                      !reviewed.has(application.id) &&
+                      id && (
+                        <ReviewForm
+                          targetId={application.worker.id}
+                          targetName={application.worker.name}
+                          opportunityId={id}
+                          opportunityTitle={title}
+                          onDone={() =>
+                            setReviewed((current) =>
+                              new Set(current).add(application.id),
+                            )
+                          }
+                        />
+                      )}
                   </CardContent>
                 </Card>
               );

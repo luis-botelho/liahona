@@ -71,6 +71,7 @@ Sempre que aplicável.
 
 - Busca paginada de oportunidades e profissionais (`GET /search/opportunities`, `GET /search/workers`).
 - Edição, encerramento/reabertura e remoção de oportunidades pelo autor; trabalhadores podem publicar serviços.
+- Avaliações 1–5 estrelas vinculadas a conexões aprovadas, média/histórico públicos e perfil público `/users/:id`.
 - Página `/search` com filtros de palavra-chave, tipo, categoria, localização e ordenação.
 
 - `GET /auth/me` e `POST /auth/logout` com revogação server-side por `jti`.

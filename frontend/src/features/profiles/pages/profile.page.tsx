@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
@@ -39,6 +41,15 @@ export function ProfilePage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="mt-6">
+          <Link
+            to={`/users/${user.id}/reviews`}
+            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Ver minhas avaliações →
+          </Link>
+        </div>
 
         <div className="mt-8">
           <PrivacyPanel />

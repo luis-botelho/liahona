@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -10,6 +11,7 @@ import {
 } from "@/components/ui/card";
 
 import { useWithdrawApplicationMutation } from "../hooks/use-applications";
+import { ReviewForm } from "@/features/reviews/components/review-form";
 import { ApplicationStatusBadge } from "./application-status-badge";
 import type { WorkerApplication } from "../types/application";
 
@@ -27,6 +29,7 @@ export function WorkerApplicationsCard({
   applications,
 }: WorkerApplicationsCardProps) {
   const withdrawMutation = useWithdrawApplicationMutation();
+  const [reviewed, setReviewed] = useState<Set<string>>(new Set());
 
   async function handleWithdraw(id: string) {
     try {
@@ -77,6 +80,20 @@ export function WorkerApplicationsCard({
                 >
                   Retirar candidatura
                 </Button>
+              </div>
+            )}
+
+            {application.status === "APPROVED" && !reviewed.has(application.id) && (
+              <div className="mt-3">
+                <ReviewForm
+                  targetId={application.opportunity.author.id}
+                  targetName={application.opportunity.author.name}
+                  opportunityId={application.opportunity.id}
+                  opportunityTitle={application.opportunity.title}
+                  onDone={() =>
+                    setReviewed((current) => new Set(current).add(application.id))
+                  }
+                />
               </div>
             )}
           </CardContent>

@@ -38,6 +38,7 @@ export interface WorkerApplication {
     category: string | null;
     createdAt: string;
     author: {
+      id: string;
       name: string;
     };
   };

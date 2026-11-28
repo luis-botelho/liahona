@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import { useDownloadResumeMutation } from "@/features/profiles/hooks/use-downloa
 import { buildWhatsAppUrl } from "../lib/whatsapp";
 import { InterestModal } from "../components/interest-modal";
 import { MyOpportunityActions } from "../components/my-opportunity-actions";
+import { useReviewsQuery } from "@/features/reviews/hooks/use-reviews";
 
 export function OpportunityDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -26,6 +27,7 @@ export function OpportunityDetailPage() {
   const downloadResume = useDownloadResumeMutation();
   const [interestModalOpen, setInterestModalOpen] = useState(false);
   const [appliedAtRuntime, setAppliedAtRuntime] = useState(false);
+  const authorReviews = useReviewsQuery(query.data?.author.id);
 
   const opportunity = query.data;
   const applied = (opportunity?.hasApplied ?? false) || appliedAtRuntime;
@@ -128,12 +130,24 @@ export function OpportunityDetailPage() {
               )}
             </div>
 
-            <p className="mb-8 text-muted-foreground">
+            <p className="mb-2 text-muted-foreground">
               {opportunity.author.name}
               {opportunity.location
                 ? ` · ${opportunity.location}`
                 : ""}
             </p>
+            {authorReviews.data && (
+              <p className="mb-8 text-sm text-muted-foreground">
+                ★ {authorReviews.data.summary.average.toFixed(1)} (
+                {authorReviews.data.summary.count}) ·{" "}
+                <Link
+                  to={`/users/${opportunity.author.id}/reviews`}
+                  className="text-primary underline-offset-4 hover:underline"
+                >
+                  ver avaliações
+                </Link>
+              </p>
+            )}
 
             <Card>
               <CardHeader>
