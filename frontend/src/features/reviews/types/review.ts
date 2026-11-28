@@ -27,15 +27,23 @@ export interface CreateReviewInput {
 export interface PublicUser {
   id: string;
   name: string;
-  role: "WORKER" | "RECRUITER";
+  avatarUrl: string | null;
+  role: "WORKER" | "RECRUITER" | "ADMIN";
   createdAt: string;
   workerProfile: {
     professionalTitle: string | null;
     city: string | null;
+    neighborhood: string | null;
+    bio: string | null;
     skills: string[];
+    interests: string[];
+    availability: string | null;
+    whatsapp: string | null;
   } | null;
   recruiterProfile: {
     organizationName: string;
     city: string | null;
+    neighborhood: string | null;
+    description: string | null;
   } | null;
 }

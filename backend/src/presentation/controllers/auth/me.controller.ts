@@ -15,10 +15,11 @@ export async function meController(
     });
   }
 
-  const { id, name, email, role, createdAt, updatedAt } = identity.user;
+  const { id, name, avatarUrl, email, role, createdAt, updatedAt } =
+    identity.user;
 
   return reply.send({
     success: true,
-    data: { id, name, email, role, createdAt, updatedAt },
+    data: { id, name, avatarUrl, email, role, createdAt, updatedAt },
   });
 }

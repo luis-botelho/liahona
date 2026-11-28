@@ -1,20 +1,90 @@
 import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useQuery } from "@tanstack/react-query";
 
 import { useReviewsQuery } from "../hooks/use-reviews";
 import { getPublicUser } from "../services/reviews.service";
+import type { PublicUser } from "../types/review";
 
 function Stars({ rating }: { rating: number }) {
+  const rounded = Math.round(rating);
+
   return (
     <span aria-label={`${rating} de 5 estrelas`} className="text-amber-500">
-      {"★".repeat(Math.round(rating))}
+      {"★".repeat(Math.max(0, rounded))}
       <span className="text-muted-foreground/30">
-        {"★".repeat(5 - Math.round(rating))}
+        {"★".repeat(Math.max(0, 5 - rounded))}
       </span>
     </span>
+  );
+}
+
+function ProfileCard({ user }: { user: PublicUser }) {
+  const profile = user.workerProfile ?? user.recruiterProfile;
+  const title =
+    user.workerProfile?.professionalTitle ??
+    user.recruiterProfile?.organizationName ??
+    (user.role === "RECRUITER" ? "Recrutador" : "Profissional");
+
+  return (
+    <Card className="mb-6">
+      <CardContent className="flex flex-wrap items-start gap-4 pt-6">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-semibold text-primary">
+          {user.avatarUrl ? (
+            <img
+              src={user.avatarUrl}
+              alt={`Foto de ${user.name}`}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            user.name.slice(0, 2).toUpperCase()
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-semibold">{user.name}</h2>
+          <p className="text-sm text-muted-foreground">{title}</p>
+          {profile && (
+            <>
+              {"city" in profile && profile.city && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {profile.city}
+                  {"neighborhood" in profile && profile.neighborhood
+                    ? ` · ${profile.neighborhood}`
+                    : ""}
+                </p>
+              )}
+              {"bio" in profile && profile.bio && (
+                <p className="mt-3 text-sm leading-relaxed">{profile.bio}</p>
+              )}
+              {"description" in profile && profile.description && (
+                <p className="mt-3 text-sm leading-relaxed">
+                  {profile.description}
+                </p>
+              )}
+              {"skills" in profile && profile.skills.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {profile.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full bg-secondary px-2.5 py-1 text-xs"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {"whatsapp" in profile && profile.whatsapp && (
+                <p className="mt-3 text-sm">
+                  WhatsApp: {profile.whatsapp}
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -31,11 +101,25 @@ export function PublicReviewsPage() {
     <div className="px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-3xl">
         <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Avaliações de {user.data?.name ?? "usuário"}
+          Perfil e avaliações
         </h1>
         <p className="mb-6 text-muted-foreground">
           Histórico de experiências registradas após conexões no LIA.
         </p>
+
+        {user.isPending && (
+          <p className="mb-6 text-sm text-muted-foreground">
+            Carregando perfil...
+          </p>
+        )}
+
+        {user.isError && (
+          <div className="mb-6 rounded-2xl border border-destructive/30 p-6 text-center">
+            <p className="text-destructive">Perfil não encontrado.</p>
+          </div>
+        )}
+
+        {user.data && <ProfileCard user={user.data} />}
 
         <Card className="mb-8">
           <CardContent className="pt-6">
@@ -105,7 +189,10 @@ export function PublicReviewsPage() {
         </div>
 
         <div className="mt-8">
-          <Link to="/" className="text-sm text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/"
+            className="text-sm text-primary underline-offset-4 hover:underline"
+          >
             ← Voltar para oportunidades
           </Link>
         </div>
