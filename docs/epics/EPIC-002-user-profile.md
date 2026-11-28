@@ -16,7 +16,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-28) — perfis de trabalhador e recrutador editáveis, foto por URL validada e perfil público com avaliações e consentimento de WhatsApp preservado.
+Implemented (2026-11-28) — perfis de trabalhador e recrutador editáveis, foto por URL validada e perfil público com avaliações e consentimento de WhatsApp preservado. Em 2026-11-28, `/privacy` virou página pública de dados e `/recruiter/profile` passou a servir o perfil real de `RECRUITER`.
 
 🏁 **Milestone**
 

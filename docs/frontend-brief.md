@@ -119,7 +119,9 @@ O front anterior era funcional, mas visualmente genérico. A identidade vigente
   7 px/37 px; bordas sutis e sombra discreta. Sem vidro borrado.
 - **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet,
   máximo de 1240 px no mural e 1170 px no workspace; área de toque de 48 px nos
-  botões principais.
+  botões principais e na navegação inferior. No celular, o mural abre prévia em
+  bottom sheet antes da página de detalhe; `safe-area` e `dvh` preservam o
+  conteúdo atrás da barra do navegador e da barra de sistema.
 - **Voz:** sentence case, pt-BR humano, “contratante”, “Publicar oportunidade”,
   “Tenho interesse”.
 - **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.

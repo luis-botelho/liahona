@@ -20,16 +20,17 @@ Fonte: `frontend/src/app/router.tsx`.
 - `/users/:userId/reviews` — perfil público e avaliações
 - `/login`, `/register`, `/forgot-password`, `/reset-password`
 - `/certificates/:code` — certificado verificável
+- `/privacy` — privacidade e dados: explicação pública; ações de exportar/excluir exigem sessão
 
 ## Protegidas (layout autenticado)
 
 - `/dashboard`
+- `/recruiter`, `/recruiter/profile` — somente `RECRUITER`; reaproveitam dashboard e perfil reais
 - `/profile` — perfis de trabalhador/recrutador, avatar e privacidade
 - `/notifications` — central de notificações
 - `/opportunities/new`, `/opportunities/:id/edit`
 - `/applications`, `/opportunities/:id/applications`
 - `/learning`, `/learning/:courseId`
-- `/resume`, `/resume/:opportunityId`
 - `/admin` — somente `ADMIN` (usuários, publicações, configurações, indicadores)
 
 ## Convenções
@@ -37,6 +38,8 @@ Fonte: `frontend/src/app/router.tsx`.
 - `ProtectedRoute` verifica sessão; autoridade real está no backend.
 - Login/registro preservam `returnTo` para voltar à página de origem.
 - Link externo sempre com `rel="noopener noreferrer"`.
+- No mobile, o mural abre prévia em bottom sheet (`GET /opportunities/:id`) antes
+  de navegar para o detalhe; as cascas pública e workspace têm navegação inferior.
 
 ## Related Documents
 

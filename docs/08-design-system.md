@@ -162,7 +162,15 @@ Regras de uso:
 - Mobile-first: 16 px de margem no celular, 24 px no tablet e no máximo
   1240 px no mural/1170 px no workspace; sem largura fixa.
 - Área de toque mínima de 48 px nos botões principais e 40 px nos compactos;
-  alvos de ícone mantêm dimensão confortável no celular.
+  alvos de ícone mantêm dimensão confortável no celular. A navegação inferior
+  usa alvos de 48 px e `env(safe-area-inset-bottom)`.
+- Em telas até 760 px, usa `100dvh` quando disponível, campos com fonte de
+  16 px (evita zoom automático no iOS) e filtros com rolagem horizontal que
+  ficam fixos no topo durante a rolagem; breakpoints adicionais em 480 e 320 px
+  ajustam tipografia e espaçamento.
+- Prévia de oportunidade no mural mobile usa bottom sheet com altura máxima de
+  `min(82dvh, 720px)`, handle, botão de fechar de 44 px e foco inicial no
+  botão de fechar; o fluxo de interesse permanece na página de detalhe.
 - Um `<h1>` por página; títulos em Arial com peso alto e destaques em Georgia.
 - Sentence case em títulos, botões, badges e navegação; “Emprego” e “Serviço”
   na UI, nunca `JOB`/`SERVICE`.
