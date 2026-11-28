@@ -208,7 +208,9 @@ Implementado (ADR-024):
 - [x] `devToken` apenas com `ENABLE_DEV_RESET_TOKEN=true` e fora de produção
 - [x] Bootstrap de ADMIN por script (ADR-021); cadastro nunca aceita `ADMIN`
 - [x] Consentimento para WhatsApp de worker e recrutador; telefone mascarado em logs
-- [x] Exportação LGPD sem dados de terceiros
+- [x] Exportação LGPD sem credenciais de terceiros (pode conter identificadores opacos e comentários de outras pessoas no histórico do titular)
+- [x] Autoexclusão bloqueada para `ADMIN`; remoção segue o fluxo de governança
+- [x] Cadastro mascara conflito de e-mail e `returnTo` não preserva termos de busca
 - [x] Auditoria de ações ADMIN nos logs
 - [x] CI com Postgres efêmero, migrations, seed, bootstrap e auditoria de dependências
 - [x] Frontend sem advisories `high`/`critical` (Vitest 5, Zod 4.6.7, override de Zod; CI falha em `high`)
@@ -218,6 +220,8 @@ Pendente / monitorado:
 
 - [ ] Provedor de e-mail real para recuperação de senha
 - [ ] Tabela de consentimento com data/fonte (hoje há apenas booleans)
+- [ ] Host canônico e `sitemap.xml` definidos com o deploy (hoje há `robots.txt` e canonical relativo no cliente)
+- [ ] Prerender/SSR se previews sociais por rota virarem requisito (decisão com custo)
 - [ ] 3 advisories `high` na cadeia de ferramentas Prisma 7 (sem `critical`)
 - [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
 - [ ] Um token ativo por usuário no reset de senha não é serializado sob concorrência; impacto limitado porque o consumo é atômico

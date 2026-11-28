@@ -62,16 +62,19 @@ autoritativa de contrato de API nem de estado do código.
 
 A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,
 tokens, classes e copy pelo CSS do `o site novo/` sem alterar contratos de API.
-A entrega seguinte adapta esse mesmo visual ao formato mobile (navegação
-inferior pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre
-as rotas que antes eram apenas aliases. O que restou está separado abaixo para
-impedir que intenção de protótipo vire promessa de produto.
+A PR #68 adapta esse mesmo visual ao formato mobile (navegação inferior
+pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre as rotas que
+antes eram apenas aliases. A branch `feature/mobile-lgpd-seo` refina metadata por
+rota, rastreabilidade dos cards/paginação, alvos de toque e o texto de
+privacidade para descrever a visibilidade real do perfil. O que restou está
+separado abaixo para impedir que intenção de protótipo vire promessa de produto.
 
 | Situação | Itens | Como proceder |
 |---|---|---|
 | **Aplicado** | Feed com hero/trust strip/filtros/cards laterais, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, sidebar workspace e navegação inferior mobile, dashboards, candidaturas, notificações, perfil, interessados, admin/learning e estados 403/404/erro/vazio. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
 | **Rotas do protótipo** | `/recruiter`, `/recruiter/profile` e `/privacy` agora têm página própria. | Continuam sem contrato novo: reaproveitam dashboard, perfil de `RECRUITER` e painel LGPD reais. Não viraram “empresas separadas”. |
 | **Formato mobile** | Navegação inferior nas áreas pública e autenticada, prévia em bottom sheet no mural, `safe-area`, `dvh` e alvos de 44 px. | Mesma identidade do `o site novo/`; sem PWA, service worker ou app nativo sem ADR. |
+| **SEO/LGPD aplicados** | Metadata por rota sem `og:image` inventado, links rastreáveis no mural/busca, `robots.txt`, aviso de privacidade alinhado à API, ADMIN fora da autoexclusão. | Canonical host, `sitemap.xml` e prerender seguem dependendo de deploy/ADR; não afirmar conformidade jurídica. |
 | **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
 | **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
 

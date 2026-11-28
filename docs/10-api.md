@@ -380,10 +380,19 @@ O certificado só é emitido quando todas as aulas do curso são concluídas. O 
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
 | GET | `/account/data` | Autenticado | Exporta todos os dados do usuário (direito de acesso/portabilidade): perfil, oportunidades, candidaturas, inscrições e certificados |
-| POST | `/account/delete` | Autenticado | Exclui a conta e os dados associados (direito ao esquecimento); oportunidades publicadas, aplicações, inscrições e certificados são removidos em cascata |
+| POST | `/account/delete` | Autenticado (exceto `ADMIN`) | Exclui a conta e os dados associados (direito ao esquecimento); oportunidades publicadas, aplicações, inscrições e certificados são removidos em cascata. Contas `ADMIN` usam o fluxo de governança `/admin/users` para não remover o último administrador |
 | PUT | `/account/avatar` | Autenticado | Define ou remove (`null`) a URL http(s) da foto de perfil |
 
-Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador.
+`GET /account/data` devolve o perfil, oportunidades, candidaturas, inscrições,
+cursos, certificados, avaliações escritas/recebidas e notificações do titular.
+Não inclui e-mail ou senha de terceiros; candidaturas de recrutador e avaliações
+recebidas podem conter identificadores opacos e comentários escritos por outras
+pessoas, que fazem parte do histórico do titular.
+
+Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para
+recrutadores no perfil de trabalhador; o WhatsApp do recrutador também depende de
+`whatsappOptIn`. O painel LGPD do frontend mostra o estado de ambos sem alterar o
+contrato.
 
 ## Administração (ADMIN)
 
