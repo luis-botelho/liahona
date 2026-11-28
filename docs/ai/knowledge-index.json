@@ -315,7 +315,7 @@
           "id": "agents#backend-cd-backend",
           "level": 3,
           "heading": "Backend (`cd backend`)",
-          "excerpt": "cp .env.example .env               # ajustar DATABASE_URL, JWT_SECRET (>= 32 chars)"
+          "excerpt": "npm run dev:local"
         },
         {
           "id": "agents#frontend-cd-frontend",
@@ -1409,7 +1409,7 @@
         "review"
       ],
       "priority": "medium",
-      "lastReviewed": "2026-07-18",
+      "lastReviewed": "2026-11-28",
       "status": "reference",
       "sections": [
         {
@@ -1815,6 +1815,12 @@
           "excerpt": "- **Added:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com agentes, comandos e skills; `docs/STATUS.md`, `docs/13-runbook.md`, `docs/15-development-guide.md`, `docs/ai/` e `scripts/build-knowledge-index.mjs` com modo `--check`."
         },
         {
+          "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11",
+          "level": 3,
+          "heading": "Reformulação do front e stack local (28/11)",
+          "excerpt": "- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável."
+        },
+        {
           "id": "docs-12-changelog#added",
           "level": 3,
           "heading": "Added",
@@ -2074,6 +2080,12 @@
           "level": 2,
           "heading": "1. Preparar ambiente local",
           "excerpt": "cp .env.example .env"
+        },
+        {
+          "id": "docs-13-runbook#1-1-tudo-local-sem-docker-nem-postgresql-externo",
+          "level": 3,
+          "heading": "1.1 Tudo local, sem Docker nem PostgreSQL externo",
+          "excerpt": "Quando não houver PostgreSQL/Docker disponível, use o banco efêmero PGlite"
         },
         {
           "id": "docs-13-runbook#2-bootstrap-do-primeiro-admin-instalacao-nova",
@@ -3362,6 +3374,12 @@
           "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
         },
         {
+          "id": "docs-status#redesenho-em-integracao",
+          "level": 2,
+          "heading": "Redesenho em integração",
+          "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
+        },
+        {
           "id": "docs-status#decisoes-vigentes",
           "level": 2,
           "heading": "Decisões vigentes",
@@ -3371,7 +3389,7 @@
           "id": "docs-status#o-que-nao-foi-validado-localmente",
           "level": 2,
           "heading": "O que NÃO foi validado localmente",
-          "excerpt": "- **Integração com PostgreSQL:** não há banco/Docker no ambiente local; o novo job"
+          "excerpt": "- **Integração com PostgreSQL real:** o ambiente local usa PGlite (ADR-025) com"
         },
         {
           "id": "docs-status#proximos-passos-priorizados",
@@ -5221,6 +5239,78 @@
       ]
     },
     {
+      "id": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "title": "ADR-025 - Banco local efêmero para desenvolvimento",
+      "description": "Documento de architecture do projeto LIA.",
+      "area": "architecture",
+      "tags": [
+        "architecture",
+        "database",
+        "local",
+        "pglite",
+        "adr-025-local-database"
+      ],
+      "usedBy": [
+        "development",
+        "review",
+        "operations"
+      ],
+      "priority": "high",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-decisions-adr-025-local-database#status",
+          "level": 2,
+          "heading": "Status",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#contexto",
+          "level": 2,
+          "heading": "Contexto",
+          "excerpt": "O schema do LIA usa PostgreSQL (enums, `String[]`, índices e migrações já"
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#decisao",
+          "level": 2,
+          "heading": "Decisão",
+          "excerpt": "1. Manter **PostgreSQL como contrato de banco** (ADR-002), inclusive em produção."
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#consequencias",
+          "level": 2,
+          "heading": "Consequências",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#positivas",
+          "level": 3,
+          "heading": "Positivas",
+          "excerpt": "- Fluxo completo (registro, login, busca, candidaturas, admin) validável sem"
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#custos",
+          "level": 3,
+          "heading": "Custos",
+          "excerpt": "- Dois novos devDependencies no backend (`@electric-sql/pglite` e"
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#alternativas-consideradas",
+          "level": 2,
+          "heading": "Alternativas consideradas",
+          "excerpt": "- **SQLite:** rejeitada por não suportar enums nem listas de primitivos do schema"
+        },
+        {
+          "id": "docs-decisions-adr-025-local-database#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [ADR-002 - PostgreSQL](ADR-002-postgresql.md)"
+        }
+      ]
+    },
+    {
       "id": "docs-decisions-index",
       "path": "docs/decisions/INDEX.md",
       "title": "ADR Index",
@@ -6917,6 +7007,243 @@
       ]
     },
     {
+      "id": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "title": "Especificação frontDoFront",
+      "description": "Material original entregue para a reformulação do frontend do LIA",
+      "area": "product",
+      "tags": [
+        "frontend",
+        "design",
+        "ux",
+        "specification",
+        "handoff"
+      ],
+      "usedBy": [
+        "development",
+        "analysis",
+        "review"
+      ],
+      "priority": "high",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-frontdofront-readme#material-entregue",
+          "level": 2,
+          "heading": "Material entregue",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontdofront-readme#como-usar",
+          "level": 2,
+          "heading": "Como usar",
+          "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+        },
+        {
+          "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
+          "level": 2,
+          "heading": "O que foi aproveitado",
+          "excerpt": "- Linguagem humana e pt-BR: “Tenho interesse”, “contratante”, “Criar conta”,"
+        },
+        {
+          "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
+          "level": 2,
+          "heading": "Riscos registrados para decisão futura",
+          "excerpt": "Os itens abaixo vêm do material entregue e **não** foram resolvidos nesta"
+        },
+        {
+          "id": "docs-frontdofront-readme#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [Briefing de frontend](../frontend-brief.md)"
+        }
+      ]
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "title": "LIA — Briefing para uma nova interface",
+      "description": "Essência do produto, personas, rotas, regras visuais e restrições técnicas para reformular o frontend do LIA",
+      "area": "product",
+      "tags": [
+        "frontend",
+        "design",
+        "ux",
+        "ui",
+        "branding",
+        "handoff"
+      ],
+      "usedBy": [
+        "development",
+        "analysis",
+        "review"
+      ],
+      "priority": "high",
+      "lastReviewed": "2026-11-28",
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#1-a-essencia-em-uma-frase",
+          "level": 2,
+          "heading": "1. A essência em uma frase",
+          "excerpt": "**O LIA é uma plataforma de empregabilidade comunitária que conecta pessoas,"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#2-regras-de-ouro-do-produto",
+          "level": 2,
+          "heading": "2. Regras de ouro do produto",
+          "excerpt": "1. **Não exija cadastro para entregar valor.** Visitante pode ver o mural,"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#3-quem-usa",
+          "level": 2,
+          "heading": "3. Quem usa",
+          "excerpt": "**Implicação de design:** mobile-first de verdade. O João tem só o celular. A"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#4-papeis-e-permissoes",
+          "level": 2,
+          "heading": "4. Papéis e permissões",
+          "excerpt": "- **WORKER** — procura oportunidades, se candidata, edita perfil, faz cursos,"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#5-arquitetura-de-telas-rotas-que-precisam-continuar-existindo",
+          "level": 2,
+          "heading": "5. Arquitetura de telas (rotas que precisam continuar existindo)",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#publico-sem-login",
+          "level": 3,
+          "heading": "Público — sem login",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#autenticacao",
+          "level": 3,
+          "heading": "Autenticação",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#area-logada",
+          "level": 3,
+          "heading": "Área logada",
+          "excerpt": ""
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#6-direcao-visual-sugerida",
+          "level": 2,
+          "heading": "6. Direção visual sugerida",
+          "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#7-regras-de-interacao-obrigatorias",
+          "level": 2,
+          "heading": "7. Regras de interação obrigatórias",
+          "excerpt": "- Todas as mensagens e labels em **pt-BR**."
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#8-essencia-tecnica-que-o-novo-front-precisa-respeitar",
+          "level": 2,
+          "heading": "8. Essência técnica que o novo front precisa respeitar",
+          "excerpt": "- Stack atual: **React 19 + Vite + TypeScript + Tailwind 4 + React Router 7 +"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#9-coisas-que-nao-fazer",
+          "level": 2,
+          "heading": "9. Coisas que **não** fazer",
+          "excerpt": "- Não exigir login antes de mostrar oportunidades."
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#10-o-que-entregar-de-volta",
+          "level": 2,
+          "heading": "10. O que entregar de volta",
+          "excerpt": "1. Novos componentes/telas dentro da estrutura atual, mantendo as rotas."
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#11-prompt-resumido-para-repassar",
+          "level": 2,
+          "heading": "11. Prompt resumido para repassar",
+          "excerpt": "> Reformule o frontend do LIA, uma plataforma de empregabilidade comunitária que"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#related-documents",
+          "level": 2,
+          "heading": "Related Documents",
+          "excerpt": "- [Status](../STATUS.md)"
+        }
+      ]
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "title": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "description": "Design system acolhedor, confiável e comunitário para o LIA (Local Intelligence for Assistance), conectando trabalhadores, comerciantes e oportunidades locais em Mambucaba.",
+      "area": null,
+      "tags": [],
+      "usedBy": [],
+      "priority": null,
+      "lastReviewed": null,
+      "status": "reference",
+      "sections": [
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#overview",
+          "level": 2,
+          "heading": "Overview",
+          "excerpt": "O **LIA (Local Intelligence for Assistance)** é uma praça digital bem cuidada para a comunidade de Parque Mambucaba (Angra dos Reis). O sistema visual equilibra **proximidade humana** e **confiança profissional**: evita a frieza de dashboards corporativos cinzas e abraça uma pale"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#colors",
+          "level": 2,
+          "heading": "Colors",
+          "excerpt": "A paleta combina um azul-petróleo profundo (`primary`) para transmitir estabilidade e confiança institucional, com terracota suave (`secondary`) para calor humano e destaques de comunidade, e verde-lagoa (`tertiary`) para ações de sucesso e crescimento. Os fundos usam tons de are"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#typography",
+          "level": 2,
+          "heading": "Typography",
+          "excerpt": "A tipografia une **Instrument Serif** para títulos de impacto e aberturas editoriais com **Instrument Sans** para toda a leitura funcional, botões, filtros e cartões — garantindo legibilidade imediata em telas de 360px. **Spline Sans Mono** é reservada para códigos de verificação"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#layout-spacing",
+          "level": 2,
+          "heading": "Layout & Spacing",
+          "excerpt": "O sistema adota **Mobile-First** estrito em grade fluida de 4 colunas com margens de `16px` (`page-margin`) para smartphones (360px–390px), expandindo para 8 colunas em tablet e 12 colunas centralizadas (máximo `1200px`) em desktop. A escala de espaçamento segue múltiplos de `4px"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#elevation-depth",
+          "level": 2,
+          "heading": "Elevation & Depth",
+          "excerpt": "A profundidade é construída por **camadas tonais** (`surface` → `surface-container-low` → `surface-container-lowest`) combinadas com bordas sutis (`outline-variant` com baixa opacidade). Cartões principais sobre o fundo de areia utilizam `surface-container-lowest` (`#FFFFFF`) com"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#shapes",
+          "level": 2,
+          "heading": "Shapes",
+          "excerpt": "Os cantos são moderadamente arredondados para transmitir acolhimento sem parecerem infantis. Cartões de oportunidade usam `lg` (`16px`), botões e campos de entrada usam `md` (`12px`), e badges/chips de filtro usam `full` (`9999px`) para facilitar a leitura rápida em listas densas"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#motion-micro-interaction",
+          "level": 2,
+          "heading": "Motion & Micro-interaction",
+          "excerpt": "As transições são rápidas, funcionais e discretas — apenas `transform`, `opacity` e `color` são animados, respeitando `prefers-reduced-motion`. Feedbacks de toque e hover respondem em `120ms`, enquanto aberturas de modais e gavetas desaceleram em `240ms`. Nenhuma animação decorat"
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#voice-content-strategy",
+          "level": 2,
+          "heading": "Voice & Content Strategy",
+          "excerpt": "- **Tom de voz:** Brasileiro, direto, humano e respeitoso. Fala como um vizinho prestativo, nunca como um sistema burocrático."
+        },
+        {
+          "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#components",
+          "level": 2,
+          "heading": "Components",
+          "excerpt": "Component implementations live as individual HTML sticker sheet files in"
+        }
+      ]
+    },
+    {
       "id": "docs-frontend-brief",
       "path": "docs/frontend-brief.md",
       "title": "LIA — Briefing para uma nova interface",
@@ -6988,10 +7315,10 @@
           "excerpt": ""
         },
         {
-          "id": "docs-frontend-brief#6-direcao-visual-sugerida",
+          "id": "docs-frontend-brief#6-direcao-visual-vigente",
           "level": 2,
-          "heading": "6. Direção visual sugerida",
-          "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+          "heading": "6. Direção visual vigente",
+          "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade agora é"
         },
         {
           "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
@@ -7979,7 +8306,7 @@
       "path": "AGENTS.md",
       "heading": "Backend (`cd backend`)",
       "level": 3,
-      "excerpt": "cp .env.example .env               # ajustar DATABASE_URL, JWT_SECRET (>= 32 chars)"
+      "excerpt": "npm run dev:local"
     },
     {
       "id": "agents#frontend-cd-frontend",
@@ -9606,6 +9933,14 @@
       "excerpt": "- **Added:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com agentes, comandos e skills; `docs/STATUS.md`, `docs/13-runbook.md`, `docs/15-development-guide.md`, `docs/ai/` e `scripts/build-knowledge-index.mjs` com modo `--check`."
     },
     {
+      "id": "docs-12-changelog#reformulacao-do-front-e-stack-local-28-11",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "Reformulação do front e stack local (28/11)",
+      "level": 3,
+      "excerpt": "- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável."
+    },
+    {
       "id": "docs-12-changelog#added",
       "documentId": "docs-12-changelog",
       "path": "docs/12-changelog.md",
@@ -9892,6 +10227,14 @@
       "heading": "1. Preparar ambiente local",
       "level": 2,
       "excerpt": "cp .env.example .env"
+    },
+    {
+      "id": "docs-13-runbook#1-1-tudo-local-sem-docker-nem-postgresql-externo",
+      "documentId": "docs-13-runbook",
+      "path": "docs/13-runbook.md",
+      "heading": "1.1 Tudo local, sem Docker nem PostgreSQL externo",
+      "level": 3,
+      "excerpt": "Quando não houver PostgreSQL/Docker disponível, use o banco efêmero PGlite"
     },
     {
       "id": "docs-13-runbook#2-bootstrap-do-primeiro-admin-instalacao-nova",
@@ -11206,6 +11549,14 @@
       "excerpt": "- **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com"
     },
     {
+      "id": "docs-status#redesenho-em-integracao",
+      "documentId": "docs-status",
+      "path": "docs/STATUS.md",
+      "heading": "Redesenho em integração",
+      "level": 2,
+      "excerpt": "- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,"
+    },
+    {
       "id": "docs-status#decisoes-vigentes",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
@@ -11219,7 +11570,7 @@
       "path": "docs/STATUS.md",
       "heading": "O que NÃO foi validado localmente",
       "level": 2,
-      "excerpt": "- **Integração com PostgreSQL:** não há banco/Docker no ambiente local; o novo job"
+      "excerpt": "- **Integração com PostgreSQL real:** o ambiente local usa PGlite (ADR-025) com"
     },
     {
       "id": "docs-status#proximos-passos-priorizados",
@@ -12718,6 +13069,70 @@
       "excerpt": "- [ADR-019 - Session Strategy Revision](ADR-019-session-strategy-revision.md)"
     },
     {
+      "id": "docs-decisions-adr-025-local-database#status",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Status",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#contexto",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Contexto",
+      "level": 2,
+      "excerpt": "O schema do LIA usa PostgreSQL (enums, `String[]`, índices e migrações já"
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#decisao",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Decisão",
+      "level": 2,
+      "excerpt": "1. Manter **PostgreSQL como contrato de banco** (ADR-002), inclusive em produção."
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#consequencias",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Consequências",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#positivas",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Positivas",
+      "level": 3,
+      "excerpt": "- Fluxo completo (registro, login, busca, candidaturas, admin) validável sem"
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#custos",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Custos",
+      "level": 3,
+      "excerpt": "- Dois novos devDependencies no backend (`@electric-sql/pglite` e"
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#alternativas-consideradas",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Alternativas consideradas",
+      "level": 2,
+      "excerpt": "- **SQLite:** rejeitada por não suportar enums nem listas de primitivos do schema"
+    },
+    {
+      "id": "docs-decisions-adr-025-local-database#related-documents",
+      "documentId": "docs-decisions-adr-025-local-database",
+      "path": "docs/decisions/ADR-025-local-database.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [ADR-002 - PostgreSQL](ADR-002-postgresql.md)"
+    },
+    {
       "id": "docs-decisions-index#related-documents",
       "documentId": "docs-decisions-index",
       "path": "docs/decisions/INDEX.md",
@@ -13878,6 +14293,238 @@
       "excerpt": "- [Documentation Index](../README.md)"
     },
     {
+      "id": "docs-frontdofront-readme#material-entregue",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "Material entregue",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontdofront-readme#como-usar",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "Como usar",
+      "level": 2,
+      "excerpt": "- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e"
+    },
+    {
+      "id": "docs-frontdofront-readme#o-que-foi-aproveitado",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "O que foi aproveitado",
+      "level": 2,
+      "excerpt": "- Linguagem humana e pt-BR: “Tenho interesse”, “contratante”, “Criar conta”,"
+    },
+    {
+      "id": "docs-frontdofront-readme#riscos-registrados-para-decisao-futura",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "Riscos registrados para decisão futura",
+      "level": 2,
+      "excerpt": "Os itens abaixo vêm do material entregue e **não** foram resolvidos nesta"
+    },
+    {
+      "id": "docs-frontdofront-readme#related-documents",
+      "documentId": "docs-frontdofront-readme",
+      "path": "docs/frontDoFront/README.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [Briefing de frontend](../frontend-brief.md)"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#1-a-essencia-em-uma-frase",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "1. A essência em uma frase",
+      "level": 2,
+      "excerpt": "**O LIA é uma plataforma de empregabilidade comunitária que conecta pessoas,"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#2-regras-de-ouro-do-produto",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "2. Regras de ouro do produto",
+      "level": 2,
+      "excerpt": "1. **Não exija cadastro para entregar valor.** Visitante pode ver o mural,"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#3-quem-usa",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "3. Quem usa",
+      "level": 2,
+      "excerpt": "**Implicação de design:** mobile-first de verdade. O João tem só o celular. A"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#4-papeis-e-permissoes",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "4. Papéis e permissões",
+      "level": 2,
+      "excerpt": "- **WORKER** — procura oportunidades, se candidata, edita perfil, faz cursos,"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#5-arquitetura-de-telas-rotas-que-precisam-continuar-existindo",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "5. Arquitetura de telas (rotas que precisam continuar existindo)",
+      "level": 2,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#publico-sem-login",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "Público — sem login",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#autenticacao",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "Autenticação",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#area-logada",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "Área logada",
+      "level": 3,
+      "excerpt": ""
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#6-direcao-visual-sugerida",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "6. Direção visual sugerida",
+      "level": 2,
+      "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#7-regras-de-interacao-obrigatorias",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "7. Regras de interação obrigatórias",
+      "level": 2,
+      "excerpt": "- Todas as mensagens e labels em **pt-BR**."
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#8-essencia-tecnica-que-o-novo-front-precisa-respeitar",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "8. Essência técnica que o novo front precisa respeitar",
+      "level": 2,
+      "excerpt": "- Stack atual: **React 19 + Vite + TypeScript + Tailwind 4 + React Router 7 +"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#9-coisas-que-nao-fazer",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "9. Coisas que **não** fazer",
+      "level": 2,
+      "excerpt": "- Não exigir login antes de mostrar oportunidades."
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#10-o-que-entregar-de-volta",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "10. O que entregar de volta",
+      "level": 2,
+      "excerpt": "1. Novos componentes/telas dentro da estrutura atual, mantendo as rotas."
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#11-prompt-resumido-para-repassar",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "11. Prompt resumido para repassar",
+      "level": 2,
+      "excerpt": "> Reformule o frontend do LIA, uma plataforma de empregabilidade comunitária que"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630#related-documents",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-frontend-brief-d23630",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md",
+      "heading": "Related Documents",
+      "level": 2,
+      "excerpt": "- [Status](../STATUS.md)"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#overview",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Overview",
+      "level": 2,
+      "excerpt": "O **LIA (Local Intelligence for Assistance)** é uma praça digital bem cuidada para a comunidade de Parque Mambucaba (Angra dos Reis). O sistema visual equilibra **proximidade humana** e **confiança profissional**: evita a frieza de dashboards corporativos cinzas e abraça uma pale"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#colors",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Colors",
+      "level": 2,
+      "excerpt": "A paleta combina um azul-petróleo profundo (`primary`) para transmitir estabilidade e confiança institucional, com terracota suave (`secondary`) para calor humano e destaques de comunidade, e verde-lagoa (`tertiary`) para ações de sucesso e crescimento. Os fundos usam tons de are"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#typography",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Typography",
+      "level": 2,
+      "excerpt": "A tipografia une **Instrument Serif** para títulos de impacto e aberturas editoriais com **Instrument Sans** para toda a leitura funcional, botões, filtros e cartões — garantindo legibilidade imediata em telas de 360px. **Spline Sans Mono** é reservada para códigos de verificação"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#layout-spacing",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Layout & Spacing",
+      "level": 2,
+      "excerpt": "O sistema adota **Mobile-First** estrito em grade fluida de 4 colunas com margens de `16px` (`page-margin`) para smartphones (360px–390px), expandindo para 8 colunas em tablet e 12 colunas centralizadas (máximo `1200px`) em desktop. A escala de espaçamento segue múltiplos de `4px"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#elevation-depth",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Elevation & Depth",
+      "level": 2,
+      "excerpt": "A profundidade é construída por **camadas tonais** (`surface` → `surface-container-low` → `surface-container-lowest`) combinadas com bordas sutis (`outline-variant` com baixa opacidade). Cartões principais sobre o fundo de areia utilizam `surface-container-lowest` (`#FFFFFF`) com"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#shapes",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Shapes",
+      "level": 2,
+      "excerpt": "Os cantos são moderadamente arredondados para transmitir acolhimento sem parecerem infantis. Cartões de oportunidade usam `lg` (`16px`), botões e campos de entrada usam `md` (`12px`), e badges/chips de filtro usam `full` (`9999px`) para facilitar a leitura rápida em listas densas"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#motion-micro-interaction",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Motion & Micro-interaction",
+      "level": 2,
+      "excerpt": "As transições são rápidas, funcionais e discretas — apenas `transform`, `opacity` e `color` são animados, respeitando `prefers-reduced-motion`. Feedbacks de toque e hover respondem em `120ms`, enquanto aberturas de modais e gavetas desaceleram em `240ms`. Nenhuma animação decorat"
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#voice-content-strategy",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Voice & Content Strategy",
+      "level": 2,
+      "excerpt": "- **Tom de voz:** Brasileiro, direto, humano e respeitoso. Fala como um vizinho prestativo, nunca como um sistema burocrático."
+    },
+    {
+      "id": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system#components",
+      "documentId": "docs-frontdofront-stitch-powerhouse-workspace-ready-lia-design-system",
+      "path": "docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md",
+      "heading": "Components",
+      "level": 2,
+      "excerpt": "Component implementations live as individual HTML sticker sheet files in"
+    },
+    {
       "id": "docs-frontend-brief#1-a-essencia-em-uma-frase",
       "documentId": "docs-frontend-brief",
       "path": "docs/frontend-brief.md",
@@ -13942,12 +14589,12 @@
       "excerpt": ""
     },
     {
-      "id": "docs-frontend-brief#6-direcao-visual-sugerida",
+      "id": "docs-frontend-brief#6-direcao-visual-vigente",
       "documentId": "docs-frontend-brief",
       "path": "docs/frontend-brief.md",
-      "heading": "6. Direção visual sugerida",
+      "heading": "6. Direção visual vigente",
       "level": 2,
-      "excerpt": "O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,"
+      "excerpt": "O front anterior era funcional, mas visualmente genérico. A identidade agora é"
     },
     {
       "id": "docs-frontend-brief#7-regras-de-interacao-obrigatorias",
@@ -14655,8 +15302,8 @@
     }
   ],
   "stats": {
-    "documents": 133,
-    "sections": 853,
+    "documents": 137,
+    "sections": 893,
     "implemented": 10,
     "planned": 0
   }

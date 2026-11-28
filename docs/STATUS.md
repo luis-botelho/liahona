@@ -19,12 +19,14 @@ last-reviewed: 2026-11-28
   trabalho direto.
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
-- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
+- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
-  Correções de UX/acessibilidade aplicadas e validadas.
+  Design system “Praça Digital” aplicado, com fontes locais e correções de
+  UX/acessibilidade validadas.
 - **Última entrega integrada em `develop`:** PR #64 —
   `docs: add frontend redesign briefing (#64)`.
-- **State:** PRs #61 a #64 mergeados em `develop`; sem trabalho em andamento.
+- **State:** PRs #61 a #64 mergeados em `develop`. Trabalho em andamento na
+  branch `feature/front-do-front-local-stack` (redesenho do front + stack local).
   A linha de base do MVP anterior é `cd121f1` (#60).
 
 ## Entregas recentes em `develop`
@@ -70,6 +72,23 @@ last-reviewed: 2026-11-28
   404, estados de carregamento/erro/vazio, ADMIN sem links de WORKER e consentimento
   de WhatsApp do recrutador no formulário de perfil.
 
+## Redesenho em integração
+
+- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,
+  `pi.txt`, o design system “Praça Digital”, o briefing resumido e 27 mockups
+  HTML. É referência visual/de produto; contratos continuam em `docs/10-api.md`.
+- **Frontend:** tokens institucionais, fontes locais (Instrument Serif/Sans e
+  Spline Sans Mono), raios de 12/16 px, alvos de toque de 44 px, menu e
+  navegação inferior no mobile, feed, busca, detalhe, auth e estados vazios/de
+  erro alinhados ao material entregue.
+- **Fora de escopo:** “Minha loja”, moderação/denúncia, auditoria consultável e
+  campos de autorização/expiração de vagas externas não têm contrato no backend
+  e não foram implementados. Cursos, certificados e avaliações já existiam e
+  apenas receberam alinhamento de copy visual.
+- **Riscos:** `[BLOQUEIO]`/`[ALERTA]` de LGPD, menores, sessão em `localStorage`
+  vs cookie HttpOnly e Tailwind vs Sass registrados em
+  `docs/frontDoFront/README.md` e `docs/18-security.md`.
+
 ## Decisões vigentes
 
 - **ADR-019** — Bearer JWT em `localStorage` com revogação por `jti`/`tokenVersion`.
@@ -78,13 +97,15 @@ last-reviewed: 2026-11-28
 - **ADR-022** — `develop` como branch de integração.
 - **ADR-023** — Índice de conhecimento determinístico para RAG.
 - **ADR-024** — Endurecimento de segurança da API.
+- **ADR-025** — PGlite local para desenvolvimento; produção segue em PostgreSQL.
 - **ADR-018** — Modelo de capacidades: proposta, **não implementada**.
 - ADR-017 e ADR-009 foram substituídas; consulte `docs/decisions/INDEX.md`.
 
 ## O que NÃO foi validado localmente
 
-- **Integração com PostgreSQL:** não há banco/Docker no ambiente local; o novo job
-  `integration` do CI cobre migrations/seed/bootstrap.
+- **Integração com PostgreSQL real:** o ambiente local usa PGlite (ADR-025) com
+  o mesmo protocolo; o job `integration` do CI cobre migrations/seed/bootstrap em
+  PostgreSQL efêmero real.
 - **Envio real de WhatsApp/e-mail:** modo simulado; exige credenciais e provedor.
 - **Deploy:** `docs/19-deployment.md` descreve o fluxo desejado; não existe workflow
   de deploy no GitHub Actions ainda.
@@ -94,7 +115,7 @@ last-reviewed: 2026-11-28
 - **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
 - **`npm audit` do backend:** 0 `critical`; restam 3 `high` na cadeia Prisma 7.
 - **Build do frontend:** único aviso restante é o tamanho do bundle principal
-  (~688 kB); sem erro. Code-splitting fica como melhoria futura.
+  (~713 kB, incluindo fontes locais); sem erro. Code-splitting fica como melhoria futura.
 
 ## Próximos passos priorizados
 

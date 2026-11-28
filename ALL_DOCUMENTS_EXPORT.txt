@@ -1,6 +1,6 @@
 === LIAHONA DOCUMENTS EXPORT ===
 Generated from repository: luis-botelho/liahona
-Total text documents: 133
+Total text documents: 137
 
 ===== FILE: .github/PULL_REQUEST_TEMPLATE.md =====
 
@@ -426,6 +426,10 @@ scripts/               geração do índice de conhecimento e do export de docs
 ### Backend (`cd backend`)
 
 ```sh
+# Sem PostgreSQL/Docker: sobe PGlite, migra, semeia e inicia a API na :3333
+npm run dev:local
+
+# Com PostgreSQL disponível:
 cp .env.example .env               # ajustar DATABASE_URL, JWT_SECRET (>= 32 chars)
 npm ci
 DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate
@@ -489,8 +493,8 @@ node scripts/build-knowledge-index.mjs --check  # falha se estiver desatualizado
 
 - O cliente Prisma é gerado em `backend/src/generated/prisma` (ignore):
   se o build reclamar de tipos, rode `prisma generate` novamente.
-- Não há PostgreSQL/Docker no ambiente local de desenvolvimento atual; testes
-  integrados com banco dependem de CI ou de um serviço externo.
+- Não há PostgreSQL/Docker no ambiente local de desenvolvimento atual; use
+  `npm run dev:local` (PGlite, ADR-025). CI e produção usam PostgreSQL real.
 - O repositório é acessado por HTTPS com token: se `git push` pedir usuário,
   use um helper de credential com `x-access-token` ou o GitHub CLI autenticado.
   Nunca grave o token dentro do repositório.
@@ -597,7 +601,7 @@ Princípios adotados:
 ### Pré-requisitos
 
 - Node.js 22+
-- PostgreSQL
+- PostgreSQL **ou** `npm run dev:local` (PGlite efêmero, sem Docker)
 
 ### Backend
 
@@ -610,6 +614,10 @@ npx prisma migrate deploy   # aplicar migrations no banco
 npm run db:seed            # opcional, APENAS desenvolvimento (cria contas demo)
 npm run dev                # sobe a API em http://localhost:3333
 ```
+
+Sem PostgreSQL/Docker na máquina, use `npm run dev:local`: ele sobe o banco
+PGlite em `.local-db/`, aplica migrações, roda o seed e inicia a API na `:3333`.
+O segredo local é gerado automaticamente e nunca é versionado (ADR-025).
 
 Variáveis de ambiente (backend/.env):
 
@@ -3268,7 +3276,7 @@ area: product
 tags: [product, 08-design-system]
 used-by: [analysis, development, review]
 priority: medium
-last-reviewed: 2026-07-18
+last-reviewed: 2026-11-28
 ---
 
 # 🎨 Design System
@@ -3391,6 +3399,50 @@ Priorizar:
 - Hierarquia
 - Legibilidade
 - Organização
+
+---
+
+# Tokens vigentes (2026-11)
+
+Os tokens abaixo vivem em `frontend/src/index.css` e são mapeados para o
+Tailwind em `@theme inline`. Os nomes são estáveis; altere os valores, não os
+nomes, ao ajustar a identidade visual.
+
+Fonte visual: `docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`.
+Os nomes dos tokens abaixo são os consumidos pelo Tailwind/shadcn; os valores
+seguem o design system “Praça Digital”.
+
+| Token | Uso | Valor/direção atual |
+|---|---|---|
+| `--background` / `--foreground` | fundo e texto | areia `#FBF9F5` / `#1B1C1A` |
+| `--card` / `--card-foreground` | superfícies | branco com borda suave e sombra discreta |
+| `--primary` / `--primary-foreground` | marca, navegação ativa, CTA principal | azul-petróleo `#003441` / branco |
+| `--secondary` / `--secondary-foreground` | acento comunitário e CTA secundário | terracota `#97472E` / branco |
+| `--tertiary` / `--tertiary-container` | progresso e confirmação | verde-lagoa `#003630` / `#004F46` |
+| `--success` / `--success-foreground` | interesse, compatibilidade, confirmação | `#1E7A6E` / branco |
+| `--warning` / `--warning-container` | atenção e origem externa | `#B45309` / `#FFEDD5` |
+| `--muted` / `--muted-foreground` | texto de apoio e estados vazios | `#EFEEEA` / `#40484B` |
+| `--destructive` | erros e exclusões | `#BA1A1A` / branco |
+| `--border` / `--input` / `--ring` | contornos, campos, foco | `#C0C8CB` / `#C0C8CB` / `#003441` |
+| `--radius` | raio-base | `0.75rem`; campos/botões `0.75rem`, cards `1rem`, badges `9999px` |
+| `--font-display` / `--font-headline` | títulos de impacto | Instrument Serif |
+| `--font-title` / `--font-body` / `--font-label` | leitura funcional e ações | Instrument Sans |
+| `--font-mono` | códigos e identificadores técnicos | Spline Sans Mono |
+
+Regras de uso:
+
+- Mobile-first: 16 px de margem no celular, 24 px no tablet e no máximo
+  1200 px no desktop; sem largura fixa.
+- Área de toque mínima de 44 px em todos os controles interativos.
+- Um `<h1>` por página; títulos em serif e texto funcional em sans.
+- Sentence case em títulos, botões, badges e navegação; “Emprego” e “Serviço”
+  na UI, nunca `JOB`/`SERVICE`.
+- Identifique oportunidades de fonte externa e nunca exponha WhatsApp sem
+  consentimento explícito.
+- Transições de estado em 120 ms, entrada/saída de superfície em 240/160 ms,
+  sempre respeitando `prefers-reduced-motion`.
+- Dark mode usa os mesmos nomes de token, com contraste verificado.
+- Estado vazio sempre oferece uma ação; erro sempre oferece nova tentativa.
 
 ---
 
@@ -3796,6 +3848,9 @@ last-reviewed: 2026-11-28
 > **Segurança:** rate limit global de 100 req/min por IP; 5 req/15 min em
 > `/register`, `/login`, `/auth/forgot-password` e `/auth/reset-password`.
 > Em produção, `FRONTEND_URL` é obrigatório e o erro 500 nunca expõe detalhes internos.
+>
+> **Ambiente local:** `npm run dev:local` sobe a API contra PGlite (protocolo
+> Postgres) sem alterar contratos, papéis ou respostas descritas aqui (ADR-025).
 
 ---
 
@@ -4579,6 +4634,16 @@ Sempre que aplicável.
 - **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
 - **Added:** `docs/frontend-brief.md` com a essência do produto, personas, rotas, direção visual, regras de acessibilidade/consentimento, restrições técnicas e prompt resumido para redesenhar o frontend.
 
+### Reformulação do front e stack local (28/11)
+
+- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável.
+- **Added:** tokens do design system “Praça Digital” (areia, azul-petróleo, terracota, verde-lagoa; Instrument Serif/Sans e Spline Sans Mono), mobile-first real, menu responsivo, rodapé, página 403 e `EmptyState`.
+- **Added:** material completo em `docs/frontDoFront/`: `CONTEXTO_IA_LIAHONA.txt`, `pi.txt` e 27 mockups HTML, com README que separa referência visual de contrato implementado.
+- **Changed:** feed inicial com herói, busca simples e atalhos para empregos/serviços; cópia pt-BR uniformizada (“Emprego”, “Criar conta”, “Candidatura enviada”, “Habilidades”).
+- **Changed:** botões, campos e cards com raios de 12/16 px, áreas de toque de 44 px e estados de erro/vazio padronizados.
+- **Changed:** riscos de LGPD, menores, moderação, `localStorage` vs cookie HttpOnly e Tailwind vs Sass registrados como `[ALERTA]`/`[BLOQUEIO]`; cursos, certificados e “Minha loja” permanecem fora desta entrega por falta de contrato.
+- **Security:** auditoria de segredos no histórico completo sem achados de alta confiança; `.gitignore` endurecido; `JWT_SECRET` do CI gerado em tempo de execução; nenhum segredo local versionado.
+
 ---
 
 # [0.1.2] - 2026-07-11
@@ -5195,6 +5260,29 @@ cp .env.example .env   # VITE_API_URL=http://localhost:3333
 npm ci && npm run dev  # app em http://localhost:5173
 ```
 
+### 1.1 Tudo local, sem Docker nem PostgreSQL externo
+
+Quando não houver PostgreSQL/Docker disponível, use o banco efêmero PGlite
+(ADR-025). Ele fala o protocolo do Postgres, então schema, enums e migrações
+continuam idênticos aos de produção:
+
+```sh
+cd backend
+npm ci
+npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3333
+```
+
+```sh
+cd frontend
+npm run dev            # app em http://localhost:5173
+```
+
+- O banco fica em `backend/.local-db/` e o segredo JWT local em
+  `.local-db/jwt-secret`; ambos são ignorados pelo Git.
+- `PORT=3344 npm run dev:local` troca a porta da API quando `3333` estiver ocupada.
+- Para recomeçar do zero, pare o processo e apague `.local-db/`.
+- Em paralelo, abra outra sessão e use `npm run db:local` se quiser apenas o banco.
+
 O seed cria (somente em desenvolvimento):
 
 | E-mail | Senha | Papel |
@@ -5683,6 +5771,10 @@ cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx p
 cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
 ```
+
+Sem PostgreSQL/Docker na máquina, substitua o comando do backend por
+`cd backend && npm run dev:local` (banco PGlite efêmero + migrações + seed +
+API). Veja o [runbook](13-runbook.md) e a ADR-025.
 
 ## Como entregar uma mudança
 
@@ -6880,6 +6972,57 @@ Pendente / monitorado:
 - [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
 - [ ] Um token ativo por usuário no reset de senha não é serializado sob concorrência; impacto limitado porque o consumo é atômico
 - [ ] Workflow de deploy e checagem pós-deploy
+
+---
+
+# Auditoria de segredos (28/11)
+
+Varredura somente leitura da árvore rastreada e de todo o histórico Git (46 refs
+no momento da checagem), sem imprimir valores:
+
+- **Nenhum segredo de alta confiança vazou**: não há chaves de nuvem, tokens de
+  GitHub/Slack/Google/SendGrid, JWTs reais, chaves privadas nem arquivos de
+  credencial versionados em qualquer commit.
+- Os únicos valores literais encontrados são placeholders de desenvolvimento,
+  credenciais dummy de `localhost` no CI e contas demo públicas documentadas.
+  Não há evidência que justifique reescrita de histórico.
+- `.gitignore` da raiz, backend e frontend agora bloqueia `.env`, `.env.*`
+  (exceto `.env.example`), chaves privadas e diretórios de banco local.
+- O `JWT_SECRET` do job de integração deixou de ser literal no YAML: é gerado
+  por `openssl rand -hex 32` durante o job e injetado em `$GITHUB_ENV`.
+- O segredo do `dev:local` é gerado por máquina em `.local-db/jwt-secret`
+  (ignorado pelo Git, ADR-025).
+
+Se qualquer valor histórico citado acima tiver sido usado em ambiente real,
+rote-o; caso contrário, basta mantê-lo como placeholder.
+
+---
+
+# Riscos de produto registrados (28/11)
+
+O material em `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` foi lido como
+referência de risco, não como fonte de funcionalidade. Pontos que permanecem em
+decisão:
+
+- `[ALERTA]` **Sessão web:** ADR-019 mantém Bearer JWT em `localStorage`; o
+  material recomenda cookie HttpOnly + Secure + SameSite com proteção CSRF.
+  A troca exige nova ADR, plano de revogação e testes de sessão. Nada mudou nesta
+  entrega.
+- `[BLOQUEIO]` **Publicações de grupos:** copiar vaga sem autorização
+  registrada, criar perfil de terceiro a partir da publicação ou guardar prints
+  com dados pessoais. A UI identifica origem e consentimento de WhatsApp, mas o
+  processo de autorização ainda é responsabilidade operacional.
+- `[BLOQUEIO]` **LGPD e menores:** não há declaração de conformidade. Antes do
+  lançamento é preciso inventário de dados, aviso de privacidade, canal do
+  titular, política de retenção, análise de fornecedores e análise de acesso
+  provável por menores (ECA Digital). O material recomenda MVP 18+, sem chat e
+  sem jovem aprendiz.
+- `[BLOQUEIO]` **Moderação:** denúncia e remoção não existem no contrato atual.
+  Um botão sem fila, protocolo, histórico, motivo e responsável não reduz risco e
+  pode criar expectativa falsa.
+
+Nenhum desses pontos foi marcado como implementado. Consulte
+`docs/frontDoFront/README.md` para o inventário completo do material entregue.
 
 ---
 
@@ -8316,12 +8459,14 @@ last-reviewed: 2026-11-28
   trabalho direto.
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
-- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
+- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
-  Correções de UX/acessibilidade aplicadas e validadas.
+  Design system “Praça Digital” aplicado, com fontes locais e correções de
+  UX/acessibilidade validadas.
 - **Última entrega integrada em `develop`:** PR #64 —
   `docs: add frontend redesign briefing (#64)`.
-- **State:** PRs #61 a #64 mergeados em `develop`; sem trabalho em andamento.
+- **State:** PRs #61 a #64 mergeados em `develop`. Trabalho em andamento na
+  branch `feature/front-do-front-local-stack` (redesenho do front + stack local).
   A linha de base do MVP anterior é `cd121f1` (#60).
 
 ## Entregas recentes em `develop`
@@ -8367,6 +8512,23 @@ last-reviewed: 2026-11-28
   404, estados de carregamento/erro/vazio, ADMIN sem links de WORKER e consentimento
   de WhatsApp do recrutador no formulário de perfil.
 
+## Redesenho em integração
+
+- **Material de origem:** `docs/frontDoFront/` contém `CONTEXTO_IA_LIAHONA.txt`,
+  `pi.txt`, o design system “Praça Digital”, o briefing resumido e 27 mockups
+  HTML. É referência visual/de produto; contratos continuam em `docs/10-api.md`.
+- **Frontend:** tokens institucionais, fontes locais (Instrument Serif/Sans e
+  Spline Sans Mono), raios de 12/16 px, alvos de toque de 44 px, menu e
+  navegação inferior no mobile, feed, busca, detalhe, auth e estados vazios/de
+  erro alinhados ao material entregue.
+- **Fora de escopo:** “Minha loja”, moderação/denúncia, auditoria consultável e
+  campos de autorização/expiração de vagas externas não têm contrato no backend
+  e não foram implementados. Cursos, certificados e avaliações já existiam e
+  apenas receberam alinhamento de copy visual.
+- **Riscos:** `[BLOQUEIO]`/`[ALERTA]` de LGPD, menores, sessão em `localStorage`
+  vs cookie HttpOnly e Tailwind vs Sass registrados em
+  `docs/frontDoFront/README.md` e `docs/18-security.md`.
+
 ## Decisões vigentes
 
 - **ADR-019** — Bearer JWT em `localStorage` com revogação por `jti`/`tokenVersion`.
@@ -8375,13 +8537,15 @@ last-reviewed: 2026-11-28
 - **ADR-022** — `develop` como branch de integração.
 - **ADR-023** — Índice de conhecimento determinístico para RAG.
 - **ADR-024** — Endurecimento de segurança da API.
+- **ADR-025** — PGlite local para desenvolvimento; produção segue em PostgreSQL.
 - **ADR-018** — Modelo de capacidades: proposta, **não implementada**.
 - ADR-017 e ADR-009 foram substituídas; consulte `docs/decisions/INDEX.md`.
 
 ## O que NÃO foi validado localmente
 
-- **Integração com PostgreSQL:** não há banco/Docker no ambiente local; o novo job
-  `integration` do CI cobre migrations/seed/bootstrap.
+- **Integração com PostgreSQL real:** o ambiente local usa PGlite (ADR-025) com
+  o mesmo protocolo; o job `integration` do CI cobre migrations/seed/bootstrap em
+  PostgreSQL efêmero real.
 - **Envio real de WhatsApp/e-mail:** modo simulado; exige credenciais e provedor.
 - **Deploy:** `docs/19-deployment.md` descreve o fluxo desejado; não existe workflow
   de deploy no GitHub Actions ainda.
@@ -8391,7 +8555,7 @@ last-reviewed: 2026-11-28
 - **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
 - **`npm audit` do backend:** 0 `critical`; restam 3 `high` na cadeia Prisma 7.
 - **Build do frontend:** único aviso restante é o tamanho do bundle principal
-  (~688 kB); sem erro. Code-splitting fica como melhoria futura.
+  (~713 kB, incluindo fontes locais); sem erro. Code-splitting fica como melhoria futura.
 
 ## Próximos passos priorizados
 
@@ -10457,6 +10621,91 @@ ADR-019.
 - [Security checklist](../18-security.md)
 
 
+===== FILE: docs/decisions/ADR-025-local-database.md =====
+
+---
+title: ADR-025 - Banco local efêmero para desenvolvimento
+description: Documento de architecture do projeto LIA.
+area: architecture
+tags: [architecture, database, local, pglite, adr-025-local-database]
+used-by: [development, review, operations]
+priority: high
+last-reviewed: 2026-11-28
+---
+
+# ADR-025 — Banco local efêmero para desenvolvimento
+
+## Status
+
+✅ Aceita
+
+---
+
+## Contexto
+
+O schema do LIA usa PostgreSQL (enums, `String[]`, índices e migrações já
+aplicadas). Migrar para SQLite exigiria reescrever o schema, as migrações e as
+consultas — risco desnecessário para uma necessidade apenas local. Ao mesmo
+tempo, o ambiente de desenvolvimento atual não tem PostgreSQL nem Docker
+utilizáveis, o que impedia login, cadastro, busca e seed de funcionarem sem um
+serviço externo.
+
+---
+
+## Decisão
+
+1. Manter **PostgreSQL como contrato de banco** (ADR-002), inclusive em produção.
+2. Para desenvolvimento local, usar **PGlite** (PostgreSQL em WebAssembly) com o
+   adaptador de socket `@electric-sql/pglite-socket`, exposto em
+   `127.0.0.1:55432` com o mesmo protocolo wire do Postgres.
+3. `npm run dev:local` sobe o banco efêmero em `backend/.local-db/`, injeta
+   `DATABASE_URL`, aplica migrações, roda o seed demo e inicia a API na porta
+   `3333` (configurável por `PORT`).
+4. O segredo JWT local é gerado no primeiro `dev:local` e guardado apenas em
+   `.local-db/jwt-secret` (ignorado pelo Git). Nenhum valor é versionado.
+5. O backend continua lendo `DATABASE_URL`/`JWT_SECRET` por ambiente; nenhuma
+   mudança de contrato de API, schema ou migração é necessária.
+6. CI e produção seguem usando PostgreSQL real — a decisão é estritamente local.
+
+---
+
+## Consequências
+
+### Positivas
+
+- Fluxo completo (registro, login, busca, candidaturas, admin) validável sem
+  Docker, serviços externos ou credenciais.
+- Migrações e enums continuam idênticos aos de produção.
+- Nenhum segredo local entra no repositório.
+
+### Custos
+
+- Dois novos devDependencies no backend (`@electric-sql/pglite` e
+  `@electric-sql/pglite-socket`).
+- PGlite é mono-processo e não substitui Postgres em carga/concorrência; serve
+  apenas para desenvolvimento.
+- O banco local é descartável: apagar `.local-db/` recomeça do zero.
+
+---
+
+## Alternativas consideradas
+
+- **SQLite:** rejeitada por não suportar enums nem listas de primitivos do schema
+  atual; exigiria migração ampla e risco de divergência com produção.
+- **Postgres via Docker:** rejeitada porque Docker não está disponível neste
+  ambiente local; continua válido em quem tiver o serviço.
+- **Servidor Postgres remoto compartilhado:** rejeitada para manter tudo local,
+  conforme pedido do produto.
+
+---
+
+## Related Documents
+
+- [ADR-002 - PostgreSQL](ADR-002-postgresql.md)
+- [Runbook](../13-runbook.md)
+- [AGENTS.md](../../AGENTS.md)
+
+
 ===== FILE: docs/decisions/INDEX.md =====
 
 ---
@@ -10499,6 +10748,7 @@ Legenda: `Accepted` = vigente; `Proposed` = proposta não implantada; `Supersede
 | ADR-022 | [ADR-022 — `develop` como branch de integração](./ADR-022-git-develop.md) | develop como branch de integração; main reservada para releases. | Accepted | — |
 | ADR-023 | [ADR-023 — Índice de conhecimento determinístico para RAG](./ADR-023-knowledge-index.md) | Índice determinístico de documentos para RAG com checagem no CI. | Accepted | — |
 | ADR-024 | [ADR-024 - Endurecimento de segurança da API](./ADR-024-api-security-hardening.md) | Rate limit, headers, CORS fail-fast, erros sem vazamento e reset atômico. | Accepted | — |
+| ADR-025 | [ADR-025 - Banco local efêmero para desenvolvimento](./ADR-025-local-database.md) | PGlite local com protocolo Postgres; produção continua em PostgreSQL real. | Accepted | — |
 
 ---
 
@@ -12803,7 +13053,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado.
+Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado. Redesenho visual do mural público aplicado em 2026-11-28.
 
 🏁 **Milestone**
 
@@ -13326,7 +13576,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-27) — busca paginada de oportunidades e profissionais com filtros e ordenação.
+Implemented (2026-11-27) — busca paginada de oportunidades e profissionais com filtros e ordenação. Feed público passa a oferecer busca simples e atalhos para a busca existente em 2026-11-28.
 
 🏁 **Milestone**
 
@@ -14182,7 +14432,99 @@ Assim garantimos consistência durante toda a evolução do produto.
 - [Context Map](../context-map.yaml)
 
 
-===== FILE: docs/frontend-brief.md =====
+===== FILE: docs/frontDoFront/README.md =====
+
+---
+title: Especificação frontDoFront
+description: Material original entregue para a reformulação do frontend do LIA
+area: product
+tags: [frontend, design, ux, specification, handoff]
+used-by: [development, analysis, review]
+priority: high
+last-reviewed: 2026-11-28
+---
+
+# Especificação `frontDoFront`
+
+Este diretório guarda o material original usado como direção da reformulação do
+frontend. Ele é **referência de produto e linguagem visual**, não fonte
+autoritativa de contrato de API nem de estado do código.
+
+## Material entregue
+
+| Arquivo/diretório | Papel |
+|---|---|
+| [`CONTEXTO_IA_LIAHONA.txt`](CONTEXTO_IA_LIAHONA.txt) | Travas de segurança, LGPD, menores, moderação e formato `[BLOQUEIO]`/`[ALERTA]`. |
+| [`pi.txt`](pi.txt) | Especificação original do produto (1024 linhas). Usar como histórico de intenção. |
+| `stitch_powerhouse_workspace_ready/pi_13a241.txt` | Cópia idêntica de `pi.txt`; não é uma versão alternativa. |
+| [`stitch_powerhouse_workspace_ready/lia_design_system.md`](stitch_powerhouse_workspace_ready/lia_design_system.md) | Design system “Praça Digital”: paleta, tipografia, espaçamento, raios e motion. |
+| [`stitch_powerhouse_workspace_ready/frontend_brief_d23630.md`](stitch_powerhouse_workspace_ready/frontend_brief_d23630.md) | Resumo executivo com essência, personas, rotas e restrições. |
+| `stitch_powerhouse_workspace_ready/*/code.html` | 27 mockups HTML (mural, busca, detalhe, auth, dashboards, perfis, notificações, cursos, admin e estados). |
+
+## Como usar
+
+- Em conflito, prevalecem `docs/STATUS.md`, o código em `develop` e
+  `docs/10-api.md`. Este material orienta **como** mostrar; não cria contratos.
+- `pi.txt` mistura o MVP atual com evoluções futuras e blocos genéricos de
+  prompt. Papéis `EMPLOYER`/`BOTH`, status `OPEN/IN_PROGRESS`/`PENDING`, chat,
+  empresas separadas, ATS e curadoria automática **não** fazem parte do escopo
+  implementado.
+- O modelo vigente continua `WORKER`/`RECRUITER`/`ADMIN`, com ADR-018 apenas
+  proposta.
+- Os mockups de cursos/certificados, moderação/denúncia e “Minha loja” mostram
+  intenção de produto, mas não têm contrato confirmado no backend desta entrega.
+  Não foram implementados.
+
+## O que foi aproveitado
+
+- Linguagem humana e pt-BR: “Tenho interesse”, “contratante”, “Criar conta”,
+  “Ver detalhes” e “Publicar oportunidade”.
+- Acesso público às oportunidades: feed, busca, detalhe e avaliações sem login.
+- Mobile-first, cards com respiro, contraste real e estados de carregamento,
+  erro e vazio.
+- Design system “Praça Digital”: areia `#FBF9F5`, azul-petróleo `#003441`,
+  terracota `#97472E`, verde-lagoa `#003630`, Instrument Serif/Sans e
+  Spline Sans Mono; raios de 12/16 px e área de toque de 44 px.
+- Metáfora sutil de orientação (bússola/caminho), sem iconografia religiosa.
+
+## Riscos registrados para decisão futura
+
+Os itens abaixo vêm do material entregue e **não** foram resolvidos nesta
+entrega. Eles ficam registrados aqui para não serem tratados como funcionalidade
+pronta.
+
+- `[BLOQUEIO]` Publicar vagas copiadas de grupos sem autorização registrada do
+  autor/empresa, criar perfil de terceiro a partir dessas postagens ou expor
+  telefone/print sem base legal definida. Alternativa segura: manter origem e
+  data visíveis, coletar o mínimo e revisar antes de publicar.
+- `[BLOQUEIO]` Não afirmar conformidade com LGPD: inventário de dados, aviso de
+  privacidade, canal do titular, retenção/exclusão e análise de fornecedores
+  ainda precisam de decisão e revisão jurídica.
+- `[BLOQUEIO]` Não lançar para menores sem análise de acesso provável prevista
+  no ECA Digital. A recomendação do material é MVP 18+, sem jovem aprendiz e sem
+  chat; autodeclaração não basta para conteúdo proibido a menores.
+- `[BLOQUEIO]` Não implementar denúncia/moderação “de fachada”: sem fila,
+  protocolo, histórico, motivo, contestação e responsável, o botão não protege
+  ninguém. Requer contrato, backend e decisão operacional.
+- `[ALERTA]` ADR-019 mantém Bearer JWT em `localStorage`; o material recomenda
+  cookie HttpOnly + Secure + SameSite com CSRF. Não alterar a auth sem uma ADR
+  nova e plano de revogação de sessões.
+- `[ALERTA]` O dono prefere Sass/CSS puro; o projeto usa Tailwind 4 + shadcn/ui
+  sobre `@base-ui/react`. Migrar agora exige substituir primitivos, tokens e
+  utilitários. Custo/benefício deve ser apresentado antes de qualquer migração.
+- `[ALERTA]` Cursos, certificados e “Minha loja” aparecem nos mockups/spec;
+  implementação depende de contrato, licença de conteúdo e decisão de produto.
+
+## Related Documents
+
+- [Briefing de frontend](../frontend-brief.md)
+- [Design System](../08-design-system.md)
+- [Status](../STATUS.md)
+- [API](../10-api.md)
+- [Segurança](../18-security.md)
+
+
+===== FILE: docs/frontDoFront/stitch_powerhouse_workspace_ready/frontend_brief_d23630.md =====
 
 ---
 title: LIA — Briefing para uma nova interface
@@ -14367,6 +14709,499 @@ cuidada".
 - Não aceitar `ADMIN` no cadastro nem criar auto promoção.
 - Não logar token/senha nem expor dados de terceiros.
 - Não quebrar as rotas atuais sem atualizar o router e os links de navegação.
+
+## 10. O que entregar de volta
+
+1. Novos componentes/telas dentro da estrutura atual, mantendo as rotas.
+2. Tokens de design (cores, tipografia, espaçamento, raio, sombras) documentados
+   em `src/index.css` ou arquivo equivalente.
+3. Estados de loading/erro/vazio padronizados.
+4. Responsividade real em 360px, 768px e desktop.
+5. Validação final: `npm run lint && npm test && npm run build`.
+6. Se mexer em docs, rodar `node scripts/build-knowledge-index.mjs`.
+
+## 11. Prompt resumido para repassar
+
+> Reformule o frontend do LIA, uma plataforma de empregabilidade comunitária que
+> conecta trabalhadores, recrutadores e moradores a oportunidades, serviços,
+> cursos e avaliações locais, começando em Mambucaba. A regra central é:
+> **visitante descobre oportunidades sem login; a conta existe para o LIA
+> trabalhar por você**. Personas: João (primeiro emprego, só celular), Dona
+> Maria (comerciante, pouco tempo, WhatsApp), Carlos (autônomo buscando
+> reputação), Juliana (RH) e Pedro (morador querendo contratar alguém confiável).
+> Quero uma interface mobile-first, acolhedora, confiável, moderna e com
+> identidade própria — menos dashboard cinza, mais praça digital bem cuidada, com
+> paleta quente/natural e metáfora sutil de caminho/orientação. Mantenha todas as
+> rotas atuais (`/`, `/search`, `/opportunities/:id`, `/users/:userId/reviews`,
+> auth, `/dashboard`, `/profile`, `/applications`, `/learning`, `/notifications`,
+> `/admin`, etc.), os papéis WORKER/RECRUITER/ADMIN, os fluxos de candidatura e os
+> consentimentos de WhatsApp/LGPD. Respeite a stack React 19 + Vite + Tailwind +
+> React Router + React Query + RHF/Zod, a estrutura
+> `features/{types,services,hooks,components,pages}`, o `api.ts` com
+> Bearer/returnTo e a acessibilidade pt-BR (labels, erros inline, foco,
+> loading/erro/vazio, confirmação para ações destrutivas). Não invente chat,
+> empresas, modelo de capacidades nem exija cadastro para ver oportunidades.
+> Entregue tokens visuais, telas responsivas e valide com lint/test/build.
+
+## Related Documents
+
+- [Status](../STATUS.md)
+- [Visão](01-vision.md)
+- [Design System](08-design-system.md)
+- [Personas](16-personas.md)
+- [User Flows](14-user-flows.md)
+- [API](10-api.md)
+- [Segurança](18-security.md)
+
+
+===== FILE: docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md =====
+
+---
+name: "LIA — Praça Digital"
+description: "Design system acolhedor, confiável e comunitário para o LIA (Local Intelligence for Assistance), conectando trabalhadores, comerciantes e oportunidades locais em Mambucaba."
+---
+
+## Overview
+
+O **LIA (Local Intelligence for Assistance)** é uma praça digital bem cuidada para a comunidade de Parque Mambucaba (Angra dos Reis). O sistema visual equilibra **proximidade humana** e **confiança profissional**: evita a frieza de dashboards corporativos cinzas e abraça uma paleta quente e natural inspirada no litoral e na vizinhança.
+
+- **Personalidade:** Acolhedora, prática, confiável e direta.
+- **Público-alvo:** Jovens em busca do primeiro emprego (uso exclusivo no celular), comerciantes locais com pouco tempo, profissionais autônomos construindo reputação e recrutadores regionais.
+- **Estilo:** Minimalismo orgânico e funcional — superfícies em areia clara (`#FBF9F5`), hierarquia tipográfica clara, cartões com respiro e metáfora sutil de bússola e caminho (orientação sem conotação religiosa).
+
+## Colors
+
+A paleta combina um azul-petróleo profundo (`primary`) para transmitir estabilidade e confiança institucional, com terracota suave (`secondary`) para calor humano e destaques de comunidade, e verde-lagoa (`tertiary`) para ações de sucesso e crescimento. Os fundos usam tons de areia quente em vez de cinza industrial.
+
+- **Primary (Azul-Petróleo):** Âncora de confiança para cabeçalhos, navegação ativa e ações principais.
+- **Secondary (Terracota):** Acento acolhedor para badges de destaque, recomendações e momentos de conexão.
+- **Tertiary (Verde-Lagoa):** Sinaliza progresso, vagas compatíveis, certificados e confirmações positivas.
+- **Neutral (Areia Quente):** Superfícies respiráveis que garantem conforto de leitura sob luz natural no celular.
+
+```yaml
+colors:
+  success: "#1E7A6E"
+  warning: "#B45309"
+  light:
+    primary: "#003441"
+    on-primary: "#FFFFFF"
+    primary-container: "#0F4C5C"
+    on-primary-container: "#87BBCE"
+    secondary: "#97472E"
+    on-secondary: "#FFFFFF"
+    secondary-container: "#FE997A"
+    on-secondary-container: "#772F18"
+    tertiary: "#003630"
+    on-tertiary: "#FFFFFF"
+    tertiary-container: "#004F46"
+    on-tertiary-container: "#6FC2B4"
+    error: "#BA1A1A"
+    on-error: "#FFFFFF"
+    error-container: "#FFDAD6"
+    on-error-container: "#93000A"
+    background: "#FBF9F5"
+    on-background: "#1B1C1A"
+    surface: "#FBF9F5"
+    surface-dim: "#DBDAD6"
+    surface-bright: "#FBF9F5"
+    surface-container-lowest: "#FFFFFF"
+    surface-container-low: "#F5F3EF"
+    surface-container: "#EFEEEA"
+    surface-container-high: "#EAE8E4"
+    surface-container-highest: "#E4E2DE"
+    on-surface: "#1B1C1A"
+    surface-variant: "#DCE4E7"
+    on-surface-variant: "#40484B"
+    outline: "#70787C"
+    outline-variant: "#C0C8CB"
+    inverse-surface: "#30312E"
+    inverse-on-surface: "#F2F0ED"
+    inverse-primary: "#9ACEE1"
+    shadow: "#000000"
+    scrim: "#000000"
+  dark:
+    primary: "#9ACEE1"
+    on-primary: "#003542"
+    primary-container: "#0F4C5C"
+    on-primary-container: "#87BBCE"
+    secondary: "#FFB59F"
+    on-secondary: "#5B1A05"
+    secondary-container: "#793019"
+    on-secondary-container: "#FF9B7D"
+    tertiary: "#82D5C7"
+    on-tertiary: "#003731"
+    tertiary-container: "#004F46"
+    on-tertiary-container: "#6FC2B4"
+    error: "#FFB4AB"
+    on-error: "#690005"
+    error-container: "#93000A"
+    on-error-container: "#FFDAD6"
+    background: "#131412"
+    on-background: "#E4E2DE"
+    surface: "#131412"
+    surface-dim: "#131412"
+    surface-bright: "#393937"
+    surface-container-lowest: "#0E0E0D"
+    surface-container-low: "#1B1C1A"
+    surface-container: "#1F201E"
+    surface-container-high: "#2A2A28"
+    surface-container-highest: "#343533"
+    on-surface: "#E4E2DE"
+    surface-variant: "#40484B"
+    on-surface-variant: "#C0C8CB"
+    outline: "#8A9295"
+    outline-variant: "#40484B"
+    inverse-surface: "#E4E2DE"
+    inverse-on-surface: "#30312E"
+    inverse-primary: "#306576"
+    shadow: "#000000"
+    scrim: "#000000"
+```
+
+## Typography
+
+A tipografia une **Instrument Serif** para títulos de impacto e aberturas editoriais com **Instrument Sans** para toda a leitura funcional, botões, filtros e cartões — garantindo legibilidade imediata em telas de 360px. **Spline Sans Mono** é reservada para códigos de verificação de certificados e identificadores técnicos.
+
+```yaml
+typography:
+  display-lg:
+    fontFamily: "Instrument Serif"
+    fontSize: 44px
+    fontWeight: 400
+    lineHeight: 48px
+    letterSpacing: -0.5px
+  display-lg-mobile:
+    fontFamily: "Instrument Serif"
+    fontSize: 32px
+    fontWeight: 400
+    lineHeight: 36px
+    letterSpacing: -0.25px
+  headline-lg:
+    fontFamily: "Instrument Serif"
+    fontSize: 36px
+    fontWeight: 400
+    lineHeight: 42px
+    letterSpacing: -0.25px
+  headline-lg-mobile:
+    fontFamily: "Instrument Serif"
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 34px
+    letterSpacing: -0.25px
+  headline-md:
+    fontFamily: "Instrument Sans"
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 28px
+    letterSpacing: -0.2px
+  title-lg:
+    fontFamily: "Instrument Sans"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 24px
+    letterSpacing: 0px
+  title-md:
+    fontFamily: "Instrument Sans"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 22px
+    letterSpacing: 0px
+  body-lg:
+    fontFamily: "Instrument Sans"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0px
+  body-md:
+    fontFamily: "Instrument Sans"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0.1px
+  label-lg:
+    fontFamily: "Instrument Sans"
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: 0.1px
+  label-md:
+    fontFamily: "Instrument Sans"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    letterSpacing: 0.2px
+  label-sm:
+    fontFamily: "Instrument Sans"
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 14px
+    letterSpacing: 0.3px
+  mono-sm:
+    fontFamily: "Spline Sans Mono"
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 16px
+    letterSpacing: 0.4px
+```
+
+## Layout & Spacing
+
+O sistema adota **Mobile-First** estrito em grade fluida de 4 colunas com margens de `16px` (`page-margin`) para smartphones (360px–390px), expandindo para 8 colunas em tablet e 12 colunas centralizadas (máximo `1200px`) em desktop. A escala de espaçamento segue múltiplos de `4px` e `8px`, com áreas de toque mínimas de `44x44px` em todos os controles interativos.
+
+```yaml
+spacing:
+  gutter-xs: 4px
+  gutter-sm: 8px
+  gutter-md: 16px
+  gutter-lg: 24px
+  gutter-xl: 32px
+  section: 40px
+  page-margin: 16px
+```
+
+## Elevation & Depth
+
+A profundidade é construída por **camadas tonais** (`surface` → `surface-container-low` → `surface-container-lowest`) combinadas com bordas sutis (`outline-variant` com baixa opacidade). Cartões principais sobre o fundo de areia utilizam `surface-container-lowest` (`#FFFFFF`) com borda discreta de `1px` e sombra ambiente quase imperceptível, evitando sombras pesadas ou efeitos de vidro borrado (`backdrop-blur`). Modais e folhas de ação usam elevação limpa com scrim escuro semitransparente.
+
+## Shapes
+
+Os cantos são moderadamente arredondados para transmitir acolhimento sem parecerem infantis. Cartões de oportunidade usam `lg` (`16px`), botões e campos de entrada usam `md` (`12px`), e badges/chips de filtro usam `full` (`9999px`) para facilitar a leitura rápida em listas densas.
+
+```yaml
+rounded:
+  sm: 4px
+  DEFAULT: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  full: 9999px
+```
+
+## Motion & Micro-interaction
+
+As transições são rápidas, funcionais e discretas — apenas `transform`, `opacity` e `color` são animados, respeitando `prefers-reduced-motion`. Feedbacks de toque e hover respondem em `120ms`, enquanto aberturas de modais e gavetas desaceleram em `240ms`. Nenhuma animação decorativa ou em loop é permitida.
+
+```yaml
+motion:
+  state-change:
+    duration: 120ms
+    delay: 0ms
+    timingFunction: ease-out
+  surface-enter:
+    duration: 240ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  surface-exit:
+    duration: 160ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.3, 0, 1, 1)
+```
+
+## Voice & Content Strategy
+
+- **Tom de voz:** Brasileiro, direto, humano e respeitoso. Fala como um vizinho prestativo, nunca como um sistema burocrático.
+- **Capitalização:** Sentence case em títulos, botões, badges e navegação ("Encontrar oportunidades", "Tenho interesse", "Publicar oportunidade").
+- **Terminologia:** Use "Emprego" e "Serviço" (nunca `JOB` ou `SERVICE` na UI); "Trabalhador" e "Recrutador" (nunca `WORKER` ou `RECRUITER`).
+- **Botões e ações:** Sempre verbos claros orientados ao resultado ("Tenho interesse", "Ver detalhes", "Entrar no LIA", "Candidatar-se").
+- **Estados vazios e erro:** Sempre em pt-BR, explicando o que aconteceu e oferecendo uma ação clara de recuperação ("Tentar novamente", "Limpar filtros").
+- **Privacidade e procedência:** Sempre identificar claramente quando uma oportunidade é de fonte externa e nunca expor contato de WhatsApp sem consentimento explícito.
+
+## Components
+
+Component implementations live as individual HTML sticker sheet files in
+`components/`. Each file contains the canonical, styled HTML components with
+`<!-- COMPONENT: name -->` comment markers. Read each file before use.
+
+- **Badge** → `@components/badge.html` — `badge-numeric`, `badge-dot`
+- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
+- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
+- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`
+- **Modal** → `@components/modal.html` — `modal-standard`, `modal-alert`, `modal-drawer`
+
+
+===== FILE: docs/frontend-brief.md =====
+
+---
+title: LIA — Briefing para uma nova interface
+description: Essência do produto, personas, rotas, regras visuais e restrições técnicas para reformular o frontend do LIA
+area: product
+tags: [frontend, design, ux, ui, branding, handoff]
+used-by: [development, analysis, review]
+priority: high
+last-reviewed: 2026-11-28
+---
+
+# LIA — Briefing para uma nova interface
+
+Este documento consolida a ideia central do produto para quem for criar uma
+interface nova. Ele deve ser entregue junto com os arquivos do novo frontend.
+Em caso de conflito com documentação antiga, prevalecem `docs/STATUS.md`, o
+código em `develop` e este briefing.
+
+## 1. A essência em uma frase
+
+**O LIA é uma plataforma de empregabilidade comunitária que conecta pessoas,
+talentos, serviços e oportunidades locais — começando em Mambucaba — para que
+oportunidades encontrem pessoas, sem depender de indicações informais, sorte ou
+grandes centros urbanos.**
+
+Frase-síntese para usar na landing:
+
+> **LIA — Oportunidades que transformam.** Encontre empregos, serviços, cursos e
+> conexões na sua comunidade.
+
+## 2. Regras de ouro do produto
+
+1. **Não exija cadastro para entregar valor.** Visitante pode ver o mural,
+   buscar oportunidades, abrir detalhe e ver avaliações sem login.
+2. **A oportunidade deve encontrar a pessoa.** Não é só uma lista: há busca,
+   recomendação por matching, notificações e caminhos de qualificação.
+3. **Confiança local vem antes de escala.** O foco é comunidade, proximidade,
+   reputação e consentimento — não volume global.
+4. **A interface é uma ferramenta, nunca um obstáculo.** Simples, clara, rápida,
+   acessível. Toda tela precisa responder: onde estou, o que posso fazer, o que
+   acontece se eu clicar.
+5. **Nome e símbolo:** LIA vem de Liahona, um guia que aponta o caminho. Usar
+   como metáfora de **direção/orientação** (bússola, caminho, encontro), jamais
+   como tema religioso.
+
+## 3. Quem usa
+
+| Persona | Quem é | O que quer | Dor |
+|---|---|---|---|
+| **João** | 18 anos, primeiro emprego, só tem smartphone | Vaga perto, perfil simples, currículo digital | Não tem currículo, não conhece empresários |
+| **Dona Maria** | 47 anos, comerciante, usa WhatsApp o dia todo | Publicar vaga em minutos e ver candidatos | Perde tempo com indicações desencontradas |
+| **Carlos** | 29 anos, eletricista autônomo | Mais clientes e reputação | Vive de indicação, trabalho irregular |
+| **Juliana** | RH, empresa média | Banco de talentos e filtros | Muitos currículos, processo manual |
+| **Pedro** | Morador que precisa contratar alguém | Profissional confiável perto | Medo de contratar desconhecido |
+
+**Implicação de design:** mobile-first de verdade. O João tem só o celular. A
+Dona Maria tem pouco tempo. O Pedro precisa ver avaliação antes de contato.
+
+## 4. Papéis e permissões
+
+- **WORKER** — procura oportunidades, se candidata, edita perfil, faz cursos,
+  recebe avaliações.
+- **RECRUITER** — publica vagas/serviços, busca profissionais, gerencia
+  candidaturas.
+- **ADMIN** — papel operacional temporário de governança: usuários,
+  publicações, configurações e métricas. **Nunca pode ser escolhido no
+  cadastro**, nunca pode se auto rebaixar/excluir e nunca pode remover o último
+  ADMIN.
+
+## 5. Arquitetura de telas (rotas que precisam continuar existindo)
+
+### Público — sem login
+
+| Rota | Tela | O que precisa comunicar |
+|---|---|---|
+| `/` | Mural/feed inicial | Hero com propósito, busca evidente, filtros rápidos, cards de oportunidades, CTA para ver detalhe. **Sem bloqueio de login.** |
+| `/search` | Busca | Filtros por palavra-chave, tipo, categoria, localização e ordenação. Também permite encontrar profissionais (para recrutadores logados). |
+| `/opportunities/:id` | Detalhe da oportunidade | Descrição, local, tipo, autor, reputação, botão de interesse/candidatura. Contato do autor só aparece se houver consentimento. |
+| `/users/:userId/reviews` | Avaliações públicas | Nota média, total de avaliações, histórico com comentários. Prova social para o Pedro. |
+| `/certificates/:code` | Certificado público | Verificação de certificado emitido pela plataforma. |
+
+### Autenticação
+
+| Rota | Tela |
+|---|---|
+| `/login` | Entrar, com link para "esqueci minha senha" e preservação do destino (`returnTo`) |
+| `/register` | Cadastro **apenas** como WORKER ou RECRUITER |
+| `/forgot-password` | Recuperação com mensagem genérica (não revela se o e-mail existe) |
+| `/reset-password` | Nova senha via token |
+
+### Área logada
+
+| Rota | Tela | Essência |
+|---|---|---|
+| `/dashboard` | Painel inicial | "O que fazer agora": oportunidades recomendadas, candidaturas, notificações, progresso do perfil, cursos |
+| `/profile` | Meu perfil | Perfil WORKER ou RECRUITER, foto por URL, habilidades, cidade, bio, toggles de consentimento/visibilidade |
+| `/applications` | Minhas candidaturas | Pipeline: `APPLIED → REVIEWING → INTERVIEW → APPROVED/REJECTED`, com `WITHDRAWN` quando o worker retira |
+| `/opportunities/new` | Nova oportunidade | Formulário rápido para publicar vaga (recrutador) ou serviço (worker) |
+| `/opportunities/:id/edit` | Editar oportunidade | Mesmo formulário, com reabertura/encerramento e exclusão com confirmação |
+| `/opportunities/:id/applications` | Candidatos da vaga | Somente recrutador autor; lista de candidatos e controle de status |
+| `/notifications` | Central de notificações | Caixa paginada, não lidas, marcar como lida, preferências de e-mail/WhatsApp |
+| `/learning` | Catálogo de cursos | Cursos, aulas, progresso e recomendações por lacuna de habilidade |
+| `/learning/:id` | Detalhe do curso | Aulas, matrícula, conclusão e emissão de certificado |
+| `/admin` | Governança | Métricas, usuários, oportunidades e configurações — com proteções de ADMIN |
+
+## 6. Direção visual vigente
+
+O front anterior era funcional, mas visualmente genérico. A identidade agora é
+definida pelo material entregue em
+`docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`:
+**“Praça Digital”** — acolhedora, confiável, comunitária, prática e direta.
+
+- **Paleta:** superfície areia `#FBF9F5`; azul-petróleo `#003441` para
+  confiança; terracota `#97472E` para calor comunitário; verde-lagoa `#003630`
+  para progresso e confirmação.
+- **Tipografia:** Instrument Serif em títulos de impacto, Instrument Sans para
+  leitura funcional e ações, Spline Sans Mono em códigos/identificadores.
+- **Forma:** cards em 16 px, botões e campos em 12 px, badges em `full`; bordas
+  sutis e sombra quase imperceptível. Sem vidro borrado.
+- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet e
+  máximo de 1200 px no desktop; áreas de toque de 44 px.
+- **Voz:** sentence case, pt-BR humano, “Emprego”/“Serviço”, “Tenho interesse”.
+- **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.
+- **Estados vivos:** loading, erro com retry e vazio com ação clara, com
+  `role="status"`/`role="alert"`.
+- **Motion:** mudanças de estado em 120 ms; entrada/saída de superfície em
+  240/160 ms; respeitar `prefers-reduced-motion`.
+- **Dark mode:** usa os mesmos nomes de token, com contraste real.
+
+**Referência mental:** menos "dashboard SaaS cinza", mais "praça digital bem
+cuidada".
+
+## 7. Regras de interação obrigatórias
+
+- Todas as mensagens e labels em **pt-BR**.
+- Todo campo com `<label>` associado; erros inline com `aria-invalid` +
+  `role="alert"`.
+- Navegação por teclado funcional; foco visível; foco movido ao trocar de rota e
+  ao abrir/fechar modal (Escape fecha).
+- Um `<h1>` por página; headings hierárquicos.
+- Ações destrutivas (excluir oportunidade, excluir conta) pedem **confirmação**.
+- URLs externas e avatar: apenas http(s) validadas, com
+  `rel="noopener noreferrer"`.
+- **Nunca** usar `dangerouslySetInnerHTML`.
+- Contato de WhatsApp só aparece quando há consentimento explícito:
+  - trabalhador: `whatsappOptIn` **e** `discoverableByRecruiters`;
+  - recrutador: `whatsappOptIn`.
+- LGPD: `GET /account/data` (exportar) e `POST /account/delete` (excluir em
+  cascata) precisam estar acessíveis no perfil.
+
+## 8. Essência técnica que o novo front precisa respeitar
+
+- Stack atual: **React 19 + Vite + TypeScript + Tailwind 4 + React Router 7 +
+  React Query 5 + Axios + react-hook-form + Zod**.
+- Estrutura: `src/features/<domínio>/{types,services,hooks,components,pages}`.
+- Rotas continuam em `src/app/router.tsx`; novas páginas precisam ser
+  registradas lá.
+- Sessão: Bearer JWT no `localStorage`, lido/escrito **somente** por
+  `src/services/auth-storage.ts`. Componentes usam `useAuth()` — nunca
+  manipulam token direto.
+- API: `src/services/api.ts` já injeta Bearer e trata 401 preservando
+  `returnTo`. **Não mudar esse comportamento.**
+- Serviços ficam em `services/`, hooks React Query com chaves em array e
+  invalidação após mutação.
+- Nenhum componente chama Axios diretamente.
+- Variável de API: `VITE_API_URL` (padrão `http://localhost:3333`).
+- Respostas da API: sucesso `{ success: true, data }`, erro
+  `{ success: false, message }`.
+- Depois de mutar dados do usuário, chamar `refreshUser()`.
+
+## 9. Coisas que **não** fazer
+
+- Não exigir login antes de mostrar oportunidades.
+- Não criar telas de chat/mensagens, empresas separadas, categorias como tabela
+  ou "web/mobile separados" — isso não existe no MVP.
+- Não implementar modelo de capacidades (ADR-018 é só proposta); o modelo é
+  baseado em papéis.
+- Não aceitar `ADMIN` no cadastro nem criar auto promoção.
+- Não logar token/senha nem expor dados de terceiros.
+- Não quebrar as rotas atuais sem atualizar o router e os links de navegação.
+- Não tratar os mockups de cursos/certificados, moderação/denúncia ou “Minha
+  loja” como contrato: eles permanecem fora desta entrega até decisão explícita.
 
 ## 10. O que entregar de volta
 
