@@ -4,6 +4,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PublicOpportunityCard } from "@/features/opportunities/components/public-opportunity-card";
@@ -216,22 +217,13 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
           </h2>
 
           {opportunitiesQuery.isPending && (
-            <p className="text-sm text-muted-foreground">Buscando...</p>
+            <LoadingState>Buscando oportunidades...</LoadingState>
           )}
 
           {opportunitiesQuery.isError && (
-            <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-              <p className="text-destructive">
-                Não foi possível concluir a busca.
-              </p>
-              <Button
-                className="mt-4"
-                variant="outline"
-                onClick={() => opportunitiesQuery.refetch()}
-              >
-                Tentar novamente
-              </Button>
-            </div>
+            <ErrorState onRetry={() => opportunitiesQuery.refetch()}>
+              Não foi possível concluir a busca.
+            </ErrorState>
           )}
 
           {opportunitiesQuery.isSuccess &&
@@ -267,7 +259,13 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
             </h2>
 
             {workersQuery.isPending && (
-              <p className="text-sm text-muted-foreground">Buscando...</p>
+              <LoadingState>Buscando profissionais...</LoadingState>
+            )}
+
+            {workersQuery.isError && (
+              <ErrorState onRetry={() => workersQuery.refetch()}>
+                Não foi possível carregar os profissionais.
+              </ErrorState>
             )}
 
             {workersQuery.data?.data.length === 0 && (

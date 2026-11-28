@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { AvatarPanel } from "@/features/account/components/avatar-panel";
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
@@ -38,7 +39,7 @@ export function ProfilePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>
+            <CardTitle as="h2">
               {isWorker ? "Perfil de trabalhador" : "Perfil de recrutador"}
             </CardTitle>
           </CardHeader>
@@ -76,11 +77,15 @@ export function ProfilePage() {
 function WorkerProfileFormShell() {
   const query = useWorkerProfileQuery();
 
+  if (query.isPending) {
+    return <LoadingState>Carregando seu perfil...</LoadingState>;
+  }
+
   if (query.isError) {
     return (
-      <p className="py-6 text-center text-sm text-destructive">
+      <ErrorState className="py-6" onRetry={() => query.refetch()}>
         Não foi possível carregar seu perfil.
-      </p>
+      </ErrorState>
     );
   }
 
@@ -90,11 +95,15 @@ function WorkerProfileFormShell() {
 function RecruiterProfileFormShell() {
   const query = useRecruiterProfileQuery();
 
+  if (query.isPending) {
+    return <LoadingState>Carregando seu perfil...</LoadingState>;
+  }
+
   if (query.isError) {
     return (
-      <p className="py-6 text-center text-sm text-destructive">
+      <ErrorState className="py-6" onRetry={() => query.refetch()}>
         Não foi possível carregar seu perfil.
-      </p>
+      </ErrorState>
     );
   }
 

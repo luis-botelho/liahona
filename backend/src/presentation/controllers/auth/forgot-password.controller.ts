@@ -1,3 +1,4 @@
+import argon2 from 'argon2';
 import { randomBytes } from 'node:crypto';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
@@ -18,6 +19,19 @@ const GENERIC_RESPONSE = {
     'Se o e-mail estiver cadastrado, enviaremos as instruções para redefinir a senha.',
 };
 
+// Iguala o tempo de resposta entre e-mails existentes e inexistentes.
+const DUMMY_PASSWORD_HASH = await argon2.hash(
+  'timing-equalizer-not-a-real-password',
+  { type: argon2.argon2id },
+);
+
+function devTokenEnabled(): boolean {
+  return (
+    process.env.NODE_ENV !== 'production' &&
+    process.env.ENABLE_DEV_RESET_TOKEN === 'true'
+  );
+}
+
 export async function forgotPasswordController(
   request: FastifyRequest<{ Body: ForgotPasswordBody }>,
   reply: FastifyReply,
@@ -29,30 +43,40 @@ export async function forgotPasswordController(
     select: { id: true },
   });
 
+  // O token é sempre gerado e hashed, mesmo para e-mail inexistente, para
+  // reduzir a diferença de tempo que permitiria enumerar contas cadastradas.
+  const token = randomBytes(32).toString('hex');
+  const tokenHash = hashResetToken(token);
+
   if (!user) {
+    await argon2.verify(DUMMY_PASSWORD_HASH, 'timing-equalizer');
     return reply.status(202).send(GENERIC_RESPONSE);
   }
 
-  const token = randomBytes(32).toString('hex');
+  await prisma.$transaction([
+    // Um único token válido por usuário: pedidos anteriores são invalidados.
+    prisma.passwordResetToken.updateMany({
+      where: { userId: user.id, usedAt: null },
+      data: { usedAt: new Date() },
+    }),
+    prisma.passwordResetToken.create({
+      data: {
+        userId: user.id,
+        tokenHash,
+        expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
+      },
+    }),
+  ]);
 
-  await prisma.passwordResetToken.create({
-    data: {
-      userId: user.id,
-      tokenHash: hashResetToken(token),
-      expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
-    },
-  });
-
-  const frontendOrigin =
-    process.env.FRONTEND_URL?.split(',')[0]?.trim() || 'http://localhost:5173';
-  const resetLink = `${frontendOrigin}/reset-password?token=${token}`;
-
-  // Sem provedor de e-mail configurado, o link é entregue ao operador em dev.
-  // Em produção, este ponto deve ser substituído pelo serviço de e-mail.
-  request.log.warn(`[auth] link de recuperação (simulado): ${resetLink}`);
+  // Nunca logar o link nem o token: com acesso a logs seria possível trocar a
+  // senha de qualquer conta. Sem provedor de e-mail, o fluxo é apenas simulado.
+  request.log.info(
+    { userId: user.id },
+    '[auth] solicitação de recuperação de senha registrada',
+  );
 
   return reply.status(202).send({
     ...GENERIC_RESPONSE,
-    ...(process.env.NODE_ENV === 'development' ? { devToken: token } : {}),
+    ...(devTokenEnabled() ? { devToken: token } : {}),
   });
 }

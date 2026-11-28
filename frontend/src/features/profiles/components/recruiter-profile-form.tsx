@@ -18,6 +18,7 @@ interface RecruiterProfileFormProps {
     | {
         organizationName?: string | null;
         whatsapp?: string | null;
+        whatsappOptIn?: boolean | null;
         city?: string | null;
         neighborhood?: string | null;
         description?: string | null;
@@ -38,6 +39,7 @@ export function RecruiterProfileForm({ profile }: RecruiterProfileFormProps) {
     defaultValues: {
       organizationName: "",
       whatsapp: "",
+      whatsappOptIn: false,
       city: "",
       neighborhood: "",
       description: "",
@@ -50,6 +52,7 @@ export function RecruiterProfileForm({ profile }: RecruiterProfileFormProps) {
     reset({
       organizationName: profile.organizationName ?? "",
       whatsapp: profile.whatsapp ?? "",
+      whatsappOptIn: Boolean(profile.whatsappOptIn),
       city: profile.city ?? "",
       neighborhood: profile.neighborhood ?? "",
       description: profile.description ?? "",
@@ -61,6 +64,7 @@ export function RecruiterProfileForm({ profile }: RecruiterProfileFormProps) {
       await mutation.mutateAsync({
         organizationName: data.organizationName,
         whatsapp: data.whatsapp || undefined,
+        whatsappOptIn: data.whatsappOptIn,
         city: data.city || undefined,
         neighborhood: data.neighborhood || undefined,
         description: data.description || undefined,
@@ -100,6 +104,21 @@ export function RecruiterProfileForm({ profile }: RecruiterProfileFormProps) {
         {errors.whatsapp && (
           <p className="text-sm text-destructive">{errors.whatsapp.message}</p>
         )}
+      </div>
+
+      <div className="space-y-2">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-sm text-foreground">
+          <input
+            type="checkbox"
+            className="mt-1"
+            {...register("whatsappOptIn")}
+          />
+          <span>Autorizo exibir meu WhatsApp em oportunidades públicas</span>
+        </label>
+        <p className="text-xs text-muted-foreground">
+          Só exibiremos seu contato em oportunidades públicas se você autorizar.
+          Você pode retirar a autorização quando quiser.
+        </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">

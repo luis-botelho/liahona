@@ -4,17 +4,23 @@ description: Documento de product do projeto LIA.
 area: product
 tags: [product, 10-api]
 used-by: [analysis, development, review]
-priority: medium
-last-reviewed: 2026-07-18
+priority: high
+last-reviewed: 2026-11-28
 ---
 
 # 📡 API
 
 > **Projeto:** LIA — Local Intelligence for Assistance
 >
-> **Versão:** 1.0.0
+> **Versão:** 1.2.0
 >
 > **Status:** Ativo
+>
+> **Contratos detalhados:** [docs/api/auth.md](api/auth.md)
+>
+> **Segurança:** rate limit global de 100 req/min por IP; 5 req/15 min em
+> `/register`, `/login`, `/auth/forgot-password` e `/auth/reset-password`.
+> Em produção, `FRONTEND_URL` é obrigatório e o erro 500 nunca expõe detalhes internos.
 
 ---
 
@@ -244,8 +250,10 @@ Referência rápida dos endpoints implementados no MVP.
 | POST | `/login` | público | Retorna `{ token, user }`; token com `jti`, `iss`, `aud` e `exp` |
 | GET | `/auth/me` | autenticado | Valida a sessão e retorna os dados do usuário |
 | POST | `/auth/logout` | autenticado | Revoga o `jti` do token atual |
-| POST | `/auth/forgot-password` | público | Emite token opaco de 30 min (hash SHA-256 no banco) |
-| POST | `/auth/reset-password` | público | Redefine a senha e incrementa `tokenVersion` |
+| POST | `/auth/forgot-password` | público | Emite token opaco de 30 min (hash SHA-256 no banco); invalida pedidos anteriores e nunca loga o token |
+| POST | `/auth/reset-password` | público | Consome o token de forma atômica, redefine a senha e incrementa `tokenVersion` |
+
+Contratos completos (payloads/respostas) em [docs/api/auth.md](api/auth.md).
 
 ## Avaliações e usuários
 
@@ -418,6 +426,7 @@ Logs estruturados do Fastify incluem `requestId` propagado pelo cabeçalho `x-re
 |-------|---------|-----------|
 | 03/07/2026 | 1.0.0 | Criação do documento |
 | 11/09/2026 | 1.1.0 | Adição de referência dos endpoints atuais do MVP (auth, opportunities, profiles, health) |
+| 28/11/2026 | 1.2.0 | Contratos de auth, rate limit, CORS, headers e consentimento de WhatsApp do recrutador |
 
 ---
 

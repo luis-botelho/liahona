@@ -5,6 +5,10 @@ interface OpportunityNotificationData {
 
 const whatsappEnabled = () => process.env.WHATSAPP_ENABLED === 'true';
 
+function maskPhone(phone: string): string {
+  return phone.length <= 4 ? '***' : `***${phone.slice(-4)}`;
+}
+
 function buildMessage(data: OpportunityNotificationData): string {
   const location = data.location ? `📍 ${data.location}` : '';
   return (
@@ -24,7 +28,7 @@ export async function sendWhatsAppOpportunityNotification(
 
   if (!whatsappEnabled()) {
     console.log(
-      `[whatsapp] Notificação simulada para ${to}: ${message.replace(/\n/g, ' | ')}`,
+      `[whatsapp] Notificação simulada para ${maskPhone(to)}: ${message.replace(/\n/g, ' | ')}`,
     );
     return;
   }

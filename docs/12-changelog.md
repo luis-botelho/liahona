@@ -100,6 +100,19 @@ Sempre que aplicável.
 - Troca de senha invalida todas as sessões anteriores.
 - Transições de candidatura passam a respeitar o pipeline (APPLIED → REVIEWING → INTERVIEW → APPROVED/REJECTED).
 
+### Handoff, segurança e acessibilidade (28/11)
+
+- **Added:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com agentes, comandos e skills; `docs/STATUS.md`, `docs/13-runbook.md`, `docs/15-development-guide.md`, `docs/ai/` e `scripts/build-knowledge-index.mjs` com modo `--check`.
+- **Added:** bootstrap operacional do primeiro ADMIN (`npm run db:bootstrap-admin`, ADR-021), seed demo com ADMIN e CI com Postgres efêmero.
+- **Added:** rate limiting global e em rotas de auth, headers de segurança, error handler sem vazamento de erros, limpeza de tokens expirados e logs de auditoria ADMIN.
+- **Added:** ADR-022 (`develop` como integração), ADR-023 (índice RAG) e ADR-024 (endurecimento da API); templates do GitHub preenchidos.
+- **Changed:** Fastify, `@fastify/jwt`, Prisma e `@fastify/rate-limit` atualizados; `fastify-plugin` declarado; CORS fail-fast em produção; `whatsappOptIn` do recrutador passa a proteger o contato público.
+- **Fixed:** token de recuperação não é mais logado, `devToken` exige flag explícita, consumo do token é atômico e pedidos anteriores são invalidados; exportação LGPD não expõe e-mail de terceiros; seed bloqueado fora de `NODE_ENV=development`.
+- **Fixed:** documentação legada sincronizada (`knowledge-gaps`, `api/auth`, `repository-manifest`, rotas, testes, estratégia de branches, contratos de API); README do frontend substituído.
+- **Fixed (UX/a11y):** `lang`/título pt-BR, CSS global em `@layer base`, skip links e foco após navegação, `<h1>` por página, erros inline com `aria-invalid`/`role="alert"`, modal com Escape e foco, confirmação antes de exclusões, URLs externas validadas, rota 404 e estados de carregamento/erro/vazio anunciados.
+- **Security:** placeholders de `JWT_SECRET` rejeitados no startup; `JWT_EXPIRES_IN` restrito; número de WhatsApp mascarado em logs; CI falha em advisories `critical` no backend e `high` no frontend.
+- **Changed:** dependências do frontend atualizadas (Vitest 5, Zod 4.6.7 com override, Vite 8.4, React Router 7.18.7); nenhum advisory `high`/`critical` restante no frontend.
+
 ---
 
 # [0.1.2] - 2026-07-11

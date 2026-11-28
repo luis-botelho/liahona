@@ -1,0 +1,11 @@
+# Dono padrão de todas as áreas do repositório.
+* @luis-botelho
+
+# Domínios com revisão obrigatória.
+/backend/           @luis-botelho
+/frontend/          @luis-botelho
+/docs/              @luis-botelho
+/.github/workflows/ @luis-botelho
+/scripts/           @luis-botelho
+/AGENTS.md          @luis-botelho
+/.opencode/         @luis-botelho

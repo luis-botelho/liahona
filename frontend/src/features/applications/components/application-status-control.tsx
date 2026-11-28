@@ -10,11 +10,13 @@ import {
 interface ApplicationStatusControlProps {
   applicationId: string;
   currentStatus: ApplicationStatus;
+  workerName?: string;
 }
 
 export function ApplicationStatusControl({
   applicationId,
   currentStatus,
+  workerName,
 }: ApplicationStatusControlProps) {
   const mutation = useUpdateApplicationStatusMutation();
   const options = RECRUITER_TRANSITIONS[currentStatus];
@@ -42,6 +44,11 @@ export function ApplicationStatusControl({
     <div className="flex items-center gap-2">
       <select
         value={currentStatus}
+        aria-label={
+          workerName
+            ? `Status da candidatura de ${workerName}`
+            : "Status da candidatura"
+        }
         disabled={mutation.isPending}
         onChange={(event) => handleChange(event.target.value as ApplicationStatus)}
         className="rounded-xl border border-input bg-input/30 px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"

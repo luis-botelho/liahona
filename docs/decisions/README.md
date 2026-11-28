@@ -32,10 +32,18 @@ Este diretório reúne os registros de decisões arquiteturais do projeto LIA.
 | ADR-014 | Frontend Stack | Accepted |
 | ADR-015 | Design System Foundation | Accepted |
 | ADR-016 | Estratégia de Data Fetching | Accepted |
-| ADR-017 | Authentication Session Strategy | Accepted |
-| ADR-018 | User Identity and Capability Model | Proposed |
+| ADR-017 | Authentication Session Strategy | Superseded by ADR-019 |
+| ADR-018 | User Identity and Capability Model | Proposed (fora do MVP) |
+| ADR-019 | Session Strategy Revision | Accepted |
+| ADR-020 | Admin Role and Platform Governance | Accepted |
+| ADR-021 | Bootstrap seguro do primeiro ADMIN | Accepted |
+| ADR-022 | `develop` como branch de integração | Accepted |
+| ADR-023 | Índice de conhecimento determinístico para RAG | Accepted |
 
-ADRs pendentes serão preenchidas na Sprint 0.
+| ADR-024 | Endurecimento de segurança da API | Accepted |
+
+Consulte o [índice com status completo](INDEX.md). ADRs marcadas como pendentes
+são documentação histórica da Sprint 0; não as use como fonte primária.
 
 O ADR-007 foi revisado e superado pela direção de produto v2 (ver Roadmap v2 e ADR-018).
 

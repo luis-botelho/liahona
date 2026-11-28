@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 
 import {
@@ -30,7 +31,7 @@ function LessonProgress({ course }: { course: CourseSummary }) {
 
   if (enrollment.status === "COMPLETED") {
     return (
-      <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-medium text-emerald-700">
+      <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
         Concluído
       </span>
     );
@@ -133,13 +134,11 @@ export function LearningCatalogPage() {
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Todos os cursos</h2>
-        {courses.isLoading && (
-          <p className="text-sm text-muted-foreground">Carregando cursos...</p>
-        )}
+        {courses.isLoading && <LoadingState>Carregando cursos...</LoadingState>}
         {courses.isError && (
-          <p className="text-sm text-destructive">
+          <ErrorState onRetry={() => courses.refetch()}>
             Não foi possível carregar os cursos.
-          </p>
+          </ErrorState>
         )}
         {courses.isSuccess && courses.data.length === 0 && (
           <p className="text-sm text-muted-foreground">

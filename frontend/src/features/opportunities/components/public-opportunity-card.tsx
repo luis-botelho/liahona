@@ -63,11 +63,13 @@ export function PublicOpportunityCard({
             )}
           </time>
 
-          <Link to={`/opportunities/${opportunity.id}`}>
-            <Button size="xs" variant="outline">
-              Ver oportunidade
-            </Button>
-          </Link>
+          <Button
+            render={<Link to={`/opportunities/${opportunity.id}`} />}
+            size="xs"
+            variant="outline"
+          >
+            Ver oportunidade
+          </Button>
         </div>
       </CardContent>
     </Card>

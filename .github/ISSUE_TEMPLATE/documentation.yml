@@ -1,0 +1,32 @@
+name: 📚 Documentação
+description: Documento ausente, desatualizado ou incorreto
+title: "[DOCS] "
+labels: [documentation]
+body:
+  - type: input
+    id: arquivo
+    attributes:
+      label: Arquivo afetado
+      placeholder: docs/10-api.md
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está incorreto?
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte de verdade (código, ADR, STATUS)
+      description: Inclua caminho e linha quando possível.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Vou rodar `node scripts/build-knowledge-index.mjs` na PR
+          required: true

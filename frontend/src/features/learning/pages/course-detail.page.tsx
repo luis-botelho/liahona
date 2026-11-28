@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { safeExternalHref } from "@/lib/safe-url";
 
 import {
   useCompleteLessonMutation,
@@ -28,6 +29,7 @@ export function CourseDetailPage() {
 
   const isWorker = user?.role === "WORKER";
   const data = course.data;
+  const externalHref = safeExternalHref(data?.externalUrl ?? "");
 
   async function handleEnroll() {
     try {
@@ -54,7 +56,9 @@ export function CourseDetailPage() {
   if (course.isLoading) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <p className="text-sm text-muted-foreground">Carregando curso...</p>
+        <p role="status" className="text-sm text-muted-foreground">
+          Carregando curso...
+        </p>
       </div>
     );
   }
@@ -62,12 +66,20 @@ export function CourseDetailPage() {
   if (course.isError || !data) {
     return (
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-        <p className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive">
           Não foi possível carregar o curso.
         </p>
-        <Link to="/learning" className="mt-4 inline-block">
-          <Button variant="outline">Voltar para Aprender</Button>
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button variant="outline" onClick={() => course.refetch()}>
+            Tentar novamente
+          </Button>
+          <Button
+            render={<Link to="/learning" />}
+            variant="ghost"
+          >
+            Voltar para Aprender
+          </Button>
+        </div>
       </div>
     );
   }
@@ -95,7 +107,7 @@ export function CourseDetailPage() {
             </span>
           )}
           {isCompleted && (
-            <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-medium text-emerald-700">
+            <span className="rounded-full bg-emerald-600/10 px-3 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
               Concluído
             </span>
           )}
@@ -112,10 +124,10 @@ export function CourseDetailPage() {
           {data.description}
         </p>
 
-        {data.externalUrl && (
+        {externalHref && (
           <p>
             <a
-              href={data.externalUrl}
+              href={externalHref}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-primary underline underline-offset-4"
@@ -130,7 +142,7 @@ export function CourseDetailPage() {
         <Card className="mt-8 border-emerald-600/30 bg-emerald-600/5">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 py-5">
             <div>
-              <p className="font-semibold text-emerald-800">
+              <p className="font-semibold text-emerald-600 dark:text-emerald-400">
                 Parabéns pela conclusão!
               </p>
               <p className="text-sm text-muted-foreground">
@@ -138,9 +150,13 @@ export function CourseDetailPage() {
               </p>
             </div>
             {data.certificate && (
-              <Link to={`/certificates/${data.certificate.code}`}>
-                <Button>Ver certificado</Button>
-              </Link>
+              <Button
+                render={
+                  <Link to={`/certificates/${data.certificate.code}`} />
+                }
+              >
+                Ver certificado
+              </Button>
             )}
           </CardContent>
         </Card>
@@ -175,7 +191,7 @@ export function CourseDetailPage() {
                 className={completed ? "border-muted bg-muted/40" : ""}
               >
                 <CardHeader className="py-4">
-                  <CardTitle className="flex items-center gap-3 text-base">
+                  <CardTitle as="h3" className="flex items-center gap-3 text-base">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
                       {index + 1}
                     </span>
@@ -197,7 +213,7 @@ export function CourseDetailPage() {
 
                   {completed && (
                     <CardAction>
-                      <span className="text-sm font-medium text-emerald-700">
+                      <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
                         ✓ Concluída
                       </span>
                     </CardAction>

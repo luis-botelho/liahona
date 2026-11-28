@@ -3,21 +3,28 @@ import jwt from '@fastify/jwt';
 
 import {
   DEFAULT_SESSION_EXPIRES_IN,
+  isAllowedSessionExpiresIn,
+  isWeakJwtSecret,
   SESSION_AUDIENCE,
   SESSION_ISSUER,
 } from '../../../shared/auth/session.js';
 
 export default fp(async (app) => {
-  const secret = process.env.JWT_SECRET;
+  const secret = process.env.JWT_SECRET ?? '';
 
-  if (!secret || secret.length < 32) {
+  if (isWeakJwtSecret(secret)) {
     throw new Error(
-      'JWT_SECRET obrigatório com pelo menos 32 caracteres. Configure backend/.env.',
+      'JWT_SECRET inválido: use um valor aleatório com pelo menos 32 caracteres ' +
+        '(ex.: openssl rand -hex 32). Nunca use o placeholder do .env.example.',
     );
   }
 
-  if (process.env.NODE_ENV === 'production' && secret === 'change-me') {
-    throw new Error('JWT_SECRET não pode usar o valor padrão em produção.');
+  const expiresIn = process.env.JWT_EXPIRES_IN || DEFAULT_SESSION_EXPIRES_IN;
+
+  if (!isAllowedSessionExpiresIn(expiresIn)) {
+    throw new Error(
+      `JWT_EXPIRES_IN inválido: ${expiresIn}. Use 15m, 1h ou 1d.`,
+    );
   }
 
   await app.register(jwt, {
@@ -25,7 +32,7 @@ export default fp(async (app) => {
     sign: {
       iss: SESSION_ISSUER,
       aud: SESSION_AUDIENCE,
-      expiresIn: process.env.JWT_EXPIRES_IN || DEFAULT_SESSION_EXPIRES_IN,
+      expiresIn,
     },
     verify: {
       allowedIss: SESSION_ISSUER,

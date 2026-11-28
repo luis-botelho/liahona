@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { prisma } from '../../../infrastructure/database/prisma.js';
+import { getOptionalUser } from '../../helpers/get-optional-user.js';
 
 export async function getOpportunityController(
   request: FastifyRequest<{ Params: { id: string } }>,
@@ -42,15 +43,17 @@ export async function getOpportunityController(
 
   let authorWhatsapp: string | null = null;
 
-  // O WhatsApp do recrutador é um contato comercial exposto apenas para
-  // oportunidades publicadas no LIA, e somente quando houver número configurado.
+  // Contato comercial exposto apenas para oportunidades do LIA e somente com
+  // consentimento explícito do recrutador (whatsappOptIn).
   if (opportunity.source === 'LIA') {
     const recruiterProfile = await prisma.recruiterProfile.findUnique({
       where: { userId: opportunity.authorId },
-      select: { whatsapp: true },
+      select: { whatsapp: true, whatsappOptIn: true },
     });
 
-    authorWhatsapp = recruiterProfile?.whatsapp ?? null;
+    authorWhatsapp = recruiterProfile?.whatsappOptIn
+      ? (recruiterProfile.whatsapp ?? null)
+      : null;
   }
 
   return reply.send({
@@ -62,22 +65,4 @@ export async function getOpportunityController(
       authorWhatsapp,
     },
   });
-}
-
-async function getOptionalUser(
-  request: FastifyRequest,
-): Promise<{ id: string; role: string } | null> {
-  if (!request.headers.authorization) return null;
-
-  try {
-    const payload = await request.jwtVerify<{ sub: string }>();
-    const user = await prisma.user.findUnique({
-      where: { id: payload.sub },
-      select: { id: true, role: true },
-    });
-
-    return user;
-  } catch {
-    return null;
-  }
 }

@@ -1,0 +1,28 @@
+name: 🗂️ Epic
+description: Macro-entrega com múltiplas histórias
+title: "[EPIC] "
+labels: [epic]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo e resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: historias
+    attributes:
+      label: Histórias / entregas
+      value: |
+        - [ ] #
+        - [ ] #
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Definition of Done
+      value: |
+        - [ ] Testes e lint passam no CI
+        - [ ] Documentação e ADRs atualizados
+        - [ ] Índice RAG regenerado
+    validations:
+      required: true

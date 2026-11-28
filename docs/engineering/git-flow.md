@@ -1,61 +1,48 @@
 ---
-title: Git Flow
-description: Fluxo de trabalho com Git do projeto LIA.
-area: engineering
-tags: [engineering, git-flow, conventional-commits]
-used-by: [development, gitops]
+title: Fluxo Git do LIA
+description: Fluxo operacional de entrega com develop, PRs e squash merge
+area: development
+tags: [git, workflow]
+used-by: [development, review]
 priority: high
-last-reviewed: 2026-07-19
+last-reviewed: 2026-11-28
 ---
 
-# Git Flow
+# Fluxo Git
 
-## Branch Principal
-
-- `main` — branch estável, sempre deployável.
-
-## Branches de Trabalho
-
-| Prefixo | Uso | Exemplo |
-|---|---|---|
-| `feature/` | Nova funcionalidade | `feature/EPIC-001-login` |
-| `fix/` | Correção de bug | `fix/EPIC-002-validation` |
-| `docs/` | Atualização de documentação | `docs/update-readme` |
-| `chore/` | Manutenção, dependências | `chore/dependencies` |
-
-## Conventional Commits
-
-```
-<type>(<scope>): <descrição>
-
-feat(auth): add login endpoint
-fix(api): validate email
-docs(playbook): update workflow
-refactor(user): simplify service
-test(auth): add login tests
-chore(release): publish v1.0.0
+```text
+develop ──> branch semântica ──> PR ──> squash merge em develop ──> develop
+                                             │
+                                             └──> main (somente em release)
 ```
 
-## Fluxo
+## Passo a passo
 
-1. Criar branch a partir de `main`.
-2. Desenvolver e commitar com mensagens convencionais.
-3. Abrir Pull Request para review.
-4. Após aprovação, fazer merge em `main`.
-5. Tags em releases.
+```sh
+git checkout develop
+git pull --ff-only
+git checkout -b feature/minha-entrega
+
+# implementar, testar, documentar
+git add -A
+git commit -m "feat(escopo): descrição"
+
+# push autenticado; abrir PR contra develop
+# após squash merge:
+git checkout develop
+git pull --ff-only
+```
 
 ## Regras
 
-- Nunca commitar direto em `main`.
-- Cada PR deve ser coeso (uma feature, um fix).
-- PR deve descrever: o que foi feito, por quê, impactos.
-
----
+- Uma entrega por branch; mudanças pequenas e coesas.
+- PR descreve o que mudou, como validar e quais documentos foram atualizados.
+- Título do squash: `tipo(escopo): descrição (#N)`.
+- Se o push HTTPS pedir usuário, use GitHub CLI autenticado ou credential helper
+  com `x-access-token`; nunca comite tokens.
 
 ## Related Documents
 
-- [Development Workflow](01-development-workflow.md)
-- [Development Playbook](00-development-playbook.md)
-- [Documentation Index](../README.md)
-- [Area Index](INDEX.md)
-- [Context Map](../context-map.yaml)
+- [Estratégia de branches](branch-strategy.md)
+- [ADR-022](../decisions/ADR-022-git-develop.md)
+- [Guia de desenvolvimento](../15-development-guide.md)

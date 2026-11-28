@@ -1,0 +1,45 @@
+name: 🐞 Bug
+description: Comportamento incorreto ou regressão no LIA
+title: "[BUG] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrir, verifique `docs/STATUS.md` e se já existe issue similar.
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo
+      description: O que aconteceu de errado?
+      placeholder: Ao tentar me candidatar, recebo 500.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Passos para reproduzir
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [backend, frontend, docs, ci, segurança, outros]
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência (logs, screenshot, requestId)
+      description: Nunca cole segredos, tokens ou dados pessoais reais.

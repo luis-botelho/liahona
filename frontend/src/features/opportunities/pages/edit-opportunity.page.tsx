@@ -1,7 +1,7 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { OpportunityForm } from "../components/opportunity-form";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
@@ -9,24 +9,31 @@ import { useOpportunityQuery } from "../hooks/use-opportunity-query";
 export function EditOpportunityPage() {
   const { id } = useParams<{ id: string }>();
   const query = useOpportunityQuery(id);
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   if (query.isPending) {
     return (
-      <main className="px-4 py-10 text-center text-muted-foreground">
+      <LoadingState className="px-4 py-10 text-center">
         Carregando oportunidade...
-      </main>
+      </LoadingState>
     );
   }
 
   if (query.isError || !query.data) {
     return (
-      <main className="px-4 py-10 text-center">
-        <p className="text-destructive">Oportunidade não encontrada.</p>
-        <Button className="mt-4" variant="outline" onClick={() => window.history.back()}>
-          Voltar
-        </Button>
-      </main>
+      <div className="px-4 py-10 text-center">
+        <p role="alert" className="text-destructive">
+          Oportunidade não encontrada.
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate("/dashboard")}
+          className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Voltar ao início
+        </button>
+      </div>
     );
   }
 
@@ -45,7 +52,7 @@ export function EditOpportunityPage() {
         </p>
         <Card>
           <CardHeader>
-            <CardTitle>Detalhes da oportunidade</CardTitle>
+            <CardTitle as="h2">Detalhes da oportunidade</CardTitle>
           </CardHeader>
           <CardContent>
             <OpportunityForm opportunity={query.data} />

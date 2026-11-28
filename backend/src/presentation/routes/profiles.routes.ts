@@ -47,6 +47,7 @@ const recruiterProfileSchema = {
     properties: {
       organizationName: { type: 'string', maxLength: 120 },
       whatsapp: { type: 'string', maxLength: 20 },
+      whatsappOptIn: { type: 'boolean' },
       city: { type: 'string', maxLength: 80 },
       neighborhood: { type: 'string', maxLength: 80 },
       description: { type: 'string', maxLength: 500 },

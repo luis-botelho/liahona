@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { Button } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/query-state";
 import { useOpportunitiesQuery } from "../hooks/use-opportunities-query";
 import { PublicOpportunityCard } from "../components/public-opportunity-card";
 
@@ -39,7 +39,8 @@ export function PublicFeedPage() {
 
         <section className="py-8">
           {query.isPending && (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div role="status" className="grid gap-4 md:grid-cols-2">
+              <span className="sr-only">Carregando oportunidades...</span>
               <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
@@ -47,18 +48,9 @@ export function PublicFeedPage() {
           )}
 
           {query.isError && (
-            <div className="rounded-2xl border border-destructive/30 p-8 text-center">
-              <p className="text-destructive">
-                Não foi possível carregar as oportunidades.
-              </p>
-              <Button
-                className="mt-4"
-                variant="outline"
-                onClick={() => query.refetch()}
-              >
-                Tentar novamente
-              </Button>
-            </div>
+            <ErrorState onRetry={() => query.refetch()}>
+              Não foi possível carregar as oportunidades.
+            </ErrorState>
           )}
 
           {query.isSuccess && query.data.length === 0 && (

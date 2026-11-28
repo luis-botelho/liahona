@@ -1,3 +1,5 @@
+import { useEffect, useId, useRef } from "react";
+
 import { Button } from "@/components/ui/button";
 
 interface InterestModalProps {
@@ -15,22 +17,59 @@ export function InterestModal({
   onLia,
   onClose,
 }: InterestModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  const titleId = useId();
+  const descriptionId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    dialogRef.current
+      ?.querySelector<HTMLElement>("a[href], button:not([disabled])")
+      ?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, []);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Como você quer continuar?"
-      onClick={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
         className="w-full max-w-md rounded-2xl bg-card p-6 shadow-lg"
-        onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="text-xl font-semibold tracking-tight">
+        <h2 id={titleId} className="text-xl font-semibold tracking-tight">
           Como você quer continuar?
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p id={descriptionId} className="mt-1 text-sm text-muted-foreground">
           {opportunityTitle}
         </p>
 
@@ -39,7 +78,7 @@ export function InterestModal({
             <a
               href={whatsappHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               onClick={onWhatsApp}
               className="rounded-2xl border p-4 text-left transition-colors hover:bg-secondary/50"
             >

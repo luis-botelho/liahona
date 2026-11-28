@@ -39,11 +39,14 @@ export interface PublicUser {
     interests: string[];
     availability: string | null;
     whatsapp: string | null;
+    whatsappOptIn?: boolean;
   } | null;
   recruiterProfile: {
     organizationName: string;
     city: string | null;
     neighborhood: string | null;
     description: string | null;
+    whatsapp?: string | null;
+    whatsappOptIn?: boolean;
   } | null;
 }

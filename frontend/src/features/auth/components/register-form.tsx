@@ -61,7 +61,7 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Criar conta</CardTitle>
+        <CardTitle as="h1">Criar conta</CardTitle>
       </CardHeader>
 
       <CardContent>
@@ -73,11 +73,13 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
               id="name"
               autoComplete="name"
               placeholder="Seu nome"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "name-error" : undefined}
               {...register("name")}
             />
 
             {errors.name && (
-              <p className="mt-1 text-sm text-destructive">
+              <p id="name-error" role="alert" className="mt-1 text-sm text-destructive">
                 {errors.name.message}
               </p>
             )}
@@ -91,11 +93,13 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
               type="email"
               autoComplete="email"
               placeholder="voce@email.com"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
               {...register("email")}
             />
 
             {errors.email && (
-              <p className="mt-1 text-sm text-destructive">
+              <p id="email-error" role="alert" className="mt-1 text-sm text-destructive">
                 {errors.email.message}
               </p>
             )}
@@ -112,6 +116,8 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
                     type="radio"
                     value="WORKER"
                     className="mt-1"
+                    aria-invalid={Boolean(errors.role)}
+                    aria-describedby={errors.role ? "role-error" : undefined}
                     {...register("role")}
                   />
                   <span>
@@ -128,6 +134,8 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
                     type="radio"
                     value="RECRUITER"
                     className="mt-1"
+                    aria-invalid={Boolean(errors.role)}
+                    aria-describedby={errors.role ? "role-error" : undefined}
                     {...register("role")}
                   />
                   <span>
@@ -142,7 +150,7 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
                 </label>
               </div>
               {errors.role && (
-                <p className="mt-1 text-sm text-destructive">
+                <p id="role-error" role="alert" className="mt-1 text-sm text-destructive">
                   {errors.role.message}
                 </p>
               )}
@@ -157,11 +165,13 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
               type="password"
               autoComplete="new-password"
               placeholder="********"
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password ? "password-error" : undefined}
               {...register("password")}
             />
 
             {errors.password && (
-              <p className="mt-1 text-sm text-destructive">
+              <p id="password-error" role="alert" className="mt-1 text-sm text-destructive">
                 {errors.password.message}
               </p>
             )}
@@ -175,11 +185,15 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
               type="password"
               autoComplete="new-password"
               placeholder="********"
+              aria-invalid={Boolean(errors.confirmPassword)}
+              aria-describedby={
+                errors.confirmPassword ? "confirmPassword-error" : undefined
+              }
               {...register("confirmPassword")}
             />
 
             {errors.confirmPassword && (
-              <p className="mt-1 text-sm text-destructive">
+              <p id="confirmPassword-error" role="alert" className="mt-1 text-sm text-destructive">
                 {errors.confirmPassword.message}
               </p>
             )}

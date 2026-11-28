@@ -1,57 +1,44 @@
 ---
-title: Routes Configuration
-description: Mapeamento das rotas do frontend e do backend do LIA.
-area: engineering
-tags: [engineering, routes]
-used-by: [development, review]
-priority: medium
-last-reviewed: 2026-11-27
+title: Mapa de rotas do frontend
+description: Rotas realmente registradas no roteador do LIA
+area: development
+tags: [frontend, routes, development]
+used-by: [development, review, debug]
+priority: high
+last-reviewed: 2026-11-28
 ---
 
-# Routes Configuration
+# Rotas do frontend
 
-- **Biblioteca de Roteamento:** `react-router-dom` (instalada e em uso)
-- **Router principal:** `frontend/src/app/router.tsx`
-- **Guard de autenticação:** `frontend/src/components/routes/protected-route.tsx`
-- **Guard de recrutador:** `frontend/src/components/routes/recruiter-route.tsx`
-- **Layouts:** `frontend/src/components/layout/public-layout.tsx` e `app-layout.tsx`
+Fonte: `frontend/src/app/router.tsx`.
 
----
+## Públicas
 
-## Rotas públicas (frontend)
+- `/` — mural de oportunidades
+- `/opportunities/:id` — detalhe da oportunidade
+- `/search` — busca de oportunidades e profissionais
+- `/users/:userId/reviews` — perfil público e avaliações
+- `/login`, `/register`, `/forgot-password`, `/reset-password`
+- `/certificates/:code` — certificado verificável
 
-| Rota | Página | Observações |
-|------|--------|-------------|
-| `/` | `public-feed.page.tsx` | Feed público de oportunidades |
-| `/opportunities/:id` | `opportunity-detail.page.tsx` | Detalhe, candidatura e contato |
-| `/login` | `login.page.tsx` | Login com `returnTo` validado |
-| `/register` | `register.page.tsx` | Cadastro de WORKER/RECRUITER |
-| `/forgot-password` | `forgot-password.page.tsx` | Recuperação de senha |
-| `/reset-password` | `reset-password.page.tsx` | Nova senha via token opaco |
-| `/certificates/:code` | `certificate-public.page.tsx` | Verificação pública de certificado |
+## Protegidas (layout autenticado)
 
-## Rotas protegidas (frontend)
+- `/dashboard`
+- `/profile` — perfis de trabalhador/recrutador, avatar e privacidade
+- `/notifications` — central de notificações
+- `/opportunities/new`, `/opportunities/:id/edit`
+- `/applications`, `/opportunities/:id/applications`
+- `/learning`, `/learning/:courseId`
+- `/resume`, `/resume/:opportunityId`
+- `/admin` — somente `ADMIN` (usuários, publicações, configurações, indicadores)
 
-Todas usam `ProtectedRoute`, que valida a sessão no bootstrap (`GET /auth/me`) e preserva `returnTo`.
+## Convenções
 
-| Rota | Página | Restrição |
-|------|--------|-----------|
-| `/dashboard` | `dashboard.page.tsx` | — |
-| `/profile` | `profile.page.tsx` | — |
-| `/applications` | `my-applications.page.tsx` | WORKER |
-| `/learning` | `learning-catalog.page.tsx` | — |
-| `/learning/:id` | `course-detail.page.tsx` | — |
-| `/opportunities/new` | `new-opportunity.page.tsx` | RECRUITER |
-| `/opportunities/:id/applications` | `opportunity-applications.page.tsx` | RECRUITER (autor) |
+- `ProtectedRoute` verifica sessão; autoridade real está no backend.
+- Login/registro preservam `returnTo` para voltar à página de origem.
+- Link externo sempre com `rel="noopener noreferrer"`.
 
-## Rotas da API (backend)
+## Related Documents
 
-A lista completa e atualizada está em [10-api.md](../10-api.md). Resumo dos grupos:
-
-- **Auth:** `/register`, `/login`, `/auth/me`, `/auth/logout`, `/auth/forgot-password`, `/auth/reset-password`
-- **Oportunidades:** `/opportunities`, `/opportunities/:id`, `/opportunities/mine`, `/opportunities/recommended`, `/opportunities/:id/apply`, `/opportunities/:id/applications`
-- **Perfis:** `/profile/worker`, `/profile/recruiter`
-- **Candidaturas:** `/applications/mine`, `/applications/:id/status`, `/applications/:id/withdraw`
-- **Aprendizado:** `/courses`, `/courses/:id`, `/learning/recommended`, `/learning/mine`, `/learning/...`, `/certificates/:code`
-- **Conta:** `/account/data`, `/account/delete`
-- **Operações:** `/health`
+- [API](../../10-api.md)
+- [UX checklist](../../../.opencode/skills/lia-ux/SKILL.md)

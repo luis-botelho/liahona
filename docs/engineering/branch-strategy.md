@@ -1,46 +1,35 @@
 ---
-title: Branch Strategy
-description: Estratégia de branches do projeto LIA.
-area: engineering
-tags: [engineering, branch-strategy, git]
-used-by: [development, gitops]
-priority: high
-last-reviewed: 2026-07-19
+title: Estratégia de branches
+description: Política vigente de branches, commits e PRs do LIA (ADR-022)
+area: development
+tags: [git, workflow, development]
+used-by: [development, review]
+priority: critical
+last-reviewed: 2026-11-28
 ---
 
-# Branch Strategy
+# Estratégia de branches
 
-## Estratégia
+**Documento histórico atualizado em 28/11/2026.** A política antiga baseada em
+`main` como integração foi substituída pela [ADR-022](../decisions/ADR-022-git-develop.md).
 
-O projeto usa uma variação simplificada de Git Flow:
+- `develop`: branch de integração; CI roda nela e em PRs contra ela.
+- `main`: branch de release, atualmente defasada; não recebe trabalho direto.
+- Branches de trabalho: `feature/`, `fix/`, `docs/`, `security/`, `test/`,
+  `refactor/`, `chore/`, sempre criadas a partir de `develop`.
+- Commits: Conventional Commits (`tipo(escopo): descrição`).
+- PR: contra `develop`, squash merge com título convencional e `(#N)`.
+- Nunca: commit direto em `develop`/`main`, push force, rebase de branch já publicada.
 
-- **`main`**: Branch de produção. Sempre estável.
-- **Branches de feature**: Criadas a partir de `main`, com prefixo descritivo.
-- **Sem branch `develop`**: Para simplificar, as branches de feature fazem merge direto em `main` via PR.
+## Checklist de PR
 
-## Naming Convention
-
-```
-<tipo>/<identificador>-<descrição-curta>
-```
-
-Exemplos:
-- `feature/EPIC-001-user-registration`
-- `fix/US-002-email-validation`
-- `docs/naming-convention`
-- `chore/update-dependencies`
-
-## Proteção de Branch
-
-<!-- DECISÃO PENDENTE: Branch protection rules no GitHub (requerer PR review,
-     status checks) ainda não configuradas. Ver knowledge-gaps.md -->
-
----
+- [ ] lint + testes + build passaram no backend e no frontend.
+- [ ] documentação e ADRs afetados atualizados.
+- [ ] `node scripts/build-knowledge-index.mjs` executado se houve mudança em docs.
+- [ ] descrição explica o valor e referencia a epic/issue atendida.
 
 ## Related Documents
 
-- [Git Flow](git-flow.md)
-- [Development Workflow](01-development-workflow.md)
-- [Documentation Index](../README.md)
-- [Area Index](INDEX.md)
-- [Context Map](../context-map.yaml)
+- [ADR-022](../decisions/ADR-022-git-develop.md)
+- [Git flow](git-flow.md)
+- [AGENTS.md](../../AGENTS.md)

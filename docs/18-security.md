@@ -4,8 +4,8 @@ description: Documento de product do projeto LIA.
 area: product
 tags: [product, 18-security]
 used-by: [analysis, development, review]
-priority: medium
-last-reviewed: 2026-07-18
+priority: high
+last-reviewed: 2026-11-28
 ---
 
 # 🔒 Security
@@ -190,6 +190,36 @@ Sempre documentar:
 Este documento será atualizado conforme novas necessidades surgirem.
 
 Segurança é um processo contínuo.
+
+---
+
+# Checklist vigente (28/11/2026)
+
+Implementado (ADR-024):
+
+- [x] JWT com `iss`/`aud`/`exp`/`jti`/`tokenVersion` e revogação no logout
+- [x] `JWT_SECRET` forte obrigatório; placeholders e valores repetidos rejeitados
+- [x] `JWT_EXPIRES_IN` restrito a `15m`/`1h`/`1d`
+- [x] Rate limit global (100/min) e em auth (5/15 min por IP + hash do e-mail)
+- [x] CORS fail-fast em produção (`FRONTEND_URL` obrigatório)
+- [x] Headers: CSP, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS
+- [x] Error handler único: 500 genérico, detalhes apenas nos logs do servidor
+- [x] Reset de senha atômico, token único por usuário, sem token em logs
+- [x] `devToken` apenas com `ENABLE_DEV_RESET_TOKEN=true` e fora de produção
+- [x] Bootstrap de ADMIN por script (ADR-021); cadastro nunca aceita `ADMIN`
+- [x] Consentimento para WhatsApp de worker e recrutador; telefone mascarado em logs
+- [x] Exportação LGPD sem dados de terceiros
+- [x] Auditoria de ações ADMIN nos logs
+- [x] CI com Postgres efêmero, migrations, seed, bootstrap e auditoria de dependências
+- [x] Frontend sem advisories `high`/`critical` (Vitest 5, Zod 4.6.7, override de Zod; CI falha em `high`)
+
+Pendente / monitorado:
+
+- [ ] Provedor de e-mail real para recuperação de senha
+- [ ] Tabela de consentimento com data/fonte (hoje há apenas booleans)
+- [ ] 3 advisories `high` na cadeia de ferramentas Prisma 7 (sem `critical`)
+- [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
+- [ ] Workflow de deploy e checagem pós-deploy
 
 ---
 

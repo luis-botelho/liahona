@@ -3,7 +3,9 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { Input } from "@/components/ui/input";
+import { useAuth } from "@/features/auth/hooks/use-auth";
 import type { UserRole } from "@/contexts/auth";
 
 import {
@@ -66,6 +68,7 @@ function Pagination({
 }
 
 export function AdminPage() {
+  const { user: currentUser } = useAuth();
   const [tab, setTab] = useState<Tab>("users");
   const [userPage, setUserPage] = useState(1);
   const [userSearch, setUserSearch] = useState("");
@@ -129,7 +132,7 @@ export function AdminPage() {
           </div>
         )}
 
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Seções da administração">
           {(
             [
               ["users", "Usuários"],
@@ -142,6 +145,7 @@ export function AdminPage() {
               key={key}
               variant={tab === key ? "default" : "outline"}
               size="sm"
+              aria-pressed={tab === key}
               onClick={() => setTab(key)}
             >
               {label}
@@ -180,66 +184,83 @@ export function AdminPage() {
               </select>
             </div>
 
-            {users.isPending && (
-              <p className="text-sm text-muted-foreground">
-                Carregando usuários...
-              </p>
+            {users.isPending && <LoadingState>Carregando usuários...</LoadingState>}
+
+            {users.isError && (
+              <ErrorState onRetry={() => users.refetch()}>
+                Não foi possível carregar os usuários.
+              </ErrorState>
             )}
 
-            {users.data?.data.map((user) => (
-              <Card key={user.id}>
-                <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-6">
-                  <div>
-                    <p className="font-medium">{user.name}</p>
-                    <p className="text-sm text-muted-foreground">{user.email}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {user._count.opportunities} publicações ·{" "}
-                      {user._count.applications} candidaturas ·{" "}
-                      {user._count.reviewsReceived} avaliações
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <select
-                      aria-label={`Papel de ${user.name}`}
-                      value={user.role}
-                      disabled={updateRole.isPending}
-                      onChange={(event) =>
-                        mutate(
-                          () =>
-                            updateRole.mutateAsync({
-                              id: user.id,
-                              role: event.target.value as UserRole,
-                            }),
-                          "Papel atualizado.",
-                          "Não foi possível alterar o papel.",
-                        )
-                      }
-                      className="h-9 rounded-xl border border-input bg-background px-3 text-sm"
-                    >
-                      {ROLES.map((role) => (
-                        <option key={role} value={role}>
-                          {ROLE_LABELS[role]}
-                        </option>
-                      ))}
-                    </select>
-                    <Button
-                      size="xs"
-                      variant="ghost"
-                      disabled={deleteUser.isPending}
-                      onClick={() =>
-                        mutate(
-                          () => deleteUser.mutateAsync(user.id),
-                          "Usuário excluído.",
-                          "Não foi possível excluir o usuário.",
-                        )
-                      }
-                    >
-                      Excluir
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            {users.data?.data.map((user) => {
+              const isSelf = user.id === currentUser?.id;
+
+              return (
+                <Card key={user.id}>
+                  <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-6">
+                    <div>
+                      <p className="font-medium">
+                        {user.name}
+                        {isSelf && " (você)"}
+                      </p>
+                      <p className="text-sm text-muted-foreground">{user.email}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {user._count.opportunities} publicações ·{" "}
+                        {user._count.applications} candidaturas ·{" "}
+                        {user._count.reviewsReceived} avaliações
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        aria-label={`Papel de ${user.name}`}
+                        value={user.role}
+                        disabled={updateRole.isPending || isSelf}
+                        onChange={(event) =>
+                          mutate(
+                            () =>
+                              updateRole.mutateAsync({
+                                id: user.id,
+                                role: event.target.value as UserRole,
+                              }),
+                            "Papel atualizado.",
+                            "Não foi possível alterar o papel.",
+                          )
+                        }
+                        className="h-9 rounded-xl border border-input bg-background px-3 text-sm"
+                      >
+                        {ROLES.map((role) => (
+                          <option key={role} value={role}>
+                            {ROLE_LABELS[role]}
+                          </option>
+                        ))}
+                      </select>
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        disabled={deleteUser.isPending || isSelf}
+                        onClick={() => {
+                          if (
+                            !window.confirm(
+                              `Excluir o usuário "${user.name}"? Esta ação não pode ser desfeita.`,
+                            )
+                          ) {
+                            return;
+                          }
+
+                          void mutate(
+                            () => deleteUser.mutateAsync(user.id),
+                            "Usuário excluído.",
+                            "Não foi possível excluir o usuário.",
+                          );
+                        }}
+                      >
+                        Excluir
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
 
             <Pagination
               page={userPage}
@@ -280,9 +301,13 @@ export function AdminPage() {
             </div>
 
             {opportunities.isPending && (
-              <p className="text-sm text-muted-foreground">
-                Carregando publicações...
-              </p>
+              <LoadingState>Carregando publicações...</LoadingState>
+            )}
+
+            {opportunities.isError && (
+              <ErrorState onRetry={() => opportunities.refetch()}>
+                Não foi possível carregar as publicações.
+              </ErrorState>
             )}
 
             {opportunities.data?.data.map((opportunity) => (
@@ -291,7 +316,8 @@ export function AdminPage() {
                   <div>
                     <p className="font-medium">{opportunity.title}</p>
                     <p className="text-sm text-muted-foreground">
-                      {opportunity.author.name} · {opportunity.status} ·{" "}
+                      {opportunity.author.name} ·{" "}
+                      {opportunity.status === "ACTIVE" ? "Ativa" : "Encerrada"} ·{" "}
                       {opportunity._count.applications} interessado(s)
                     </p>
                   </div>
@@ -323,13 +349,21 @@ export function AdminPage() {
                       size="xs"
                       variant="ghost"
                       disabled={deleteOpportunity.isPending}
-                      onClick={() =>
-                        mutate(
+                      onClick={() => {
+                        if (
+                          !window.confirm(
+                            `Excluir a publicação "${opportunity.title}"? Esta ação não pode ser desfeita.`,
+                          )
+                        ) {
+                          return;
+                        }
+
+                        void mutate(
                           () => deleteOpportunity.mutateAsync(opportunity.id),
                           "Publicação excluída.",
                           "Não foi possível excluir a publicação.",
-                        )
-                      }
+                        );
+                      }}
                     >
                       Excluir
                     </Button>

@@ -114,30 +114,26 @@ createdAt
 
 updatedAt
 
-Quando necessário:
-
-deletedAt
+Não há coluna `deletedAt`: o LIA usa cascata física definida no Prisma
+(`onDelete: Cascade`). Nunca edite uma migração já aplicada.
 
 ---
 
-# Entidades Principais
+# Entidades Principais (schema real)
 
-A modelagem inicial deverá contemplar entidades como:
+Fonte de verdade: `backend/prisma/schema.prisma`. Modelos implementados:
 
-- Users
-- Profiles
-- Companies
-- Jobs
-- Applications
-- Services
-- Categories
-- Skills
-- Ratings
-- Messages
-- Conversations
-- Notifications
+| Domínio | Modelos |
+|---|---|
+| Identidade e sessão | `User`, `PlatformSetting`, `RevokedToken`, `PasswordResetToken` |
+| Oportunidades | `Opportunity`, `Application` |
+| Perfis | `WorkerProfile`, `RecruiterProfile` |
+| Relacionamento | `Review`, `Notification` |
+| Aprendizado | `Course`, `Lesson`, `CourseEnrollment`, `Certificate` |
 
-Novas entidades poderão ser adicionadas conforme evolução do produto.
+Não existem `Companies`, `Jobs`, `Services`, `Categories`, `Skills` (tabela),
+`Messages` nem `Conversations` no schema atual. `skills` é um array de texto no
+perfil do trabalhador; o escopo de Chat ficou fora do MVP.
 
 ---
 

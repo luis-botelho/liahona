@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { safeHttpUrl } from "@/lib/safe-url";
 
 import { useUpdateAvatarMutation } from "../hooks/use-avatar";
 
@@ -14,29 +15,56 @@ interface AvatarPanelProps {
 export function AvatarPanel({ avatarUrl, onUpdated }: AvatarPanelProps) {
   const mutation = useUpdateAvatarMutation();
   const [draft, setDraft] = useState<string>();
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const value = draft ?? avatarUrl ?? "";
   const changed = draft !== undefined && draft.trim() !== (avatarUrl ?? "");
+  const previewUrl = safeHttpUrl(value);
 
-  async function handleSave() {
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const normalized = value.trim();
+
+    if (normalized && !safeHttpUrl(normalized)) {
+      setFeedback({
+        type: "error",
+        message: "Informe uma URL de imagem http(s) válida, sem credenciais.",
+      });
+      return;
+    }
+
+    setFeedback(null);
 
     try {
       await mutation.mutateAsync(normalized || null);
       setDraft(undefined);
       await onUpdated();
-      toast.success(normalized ? "Foto de perfil atualizada." : "Foto removida.");
+      const message = normalized
+        ? "Foto de perfil atualizada."
+        : "Foto removida.";
+      setFeedback({ type: "success", message });
+      toast.success(message);
     } catch {
-      toast.error(
-        "Não foi possível salvar. Informe uma URL http(s) válida.",
-      );
+      const message = "Não foi possível salvar. Informe uma URL http(s) válida.";
+      setFeedback({ type: "error", message });
+      toast.error(message);
     }
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-2xl border bg-secondary/40 p-4">
+    <form
+      onSubmit={handleSave}
+      className="flex flex-wrap items-center gap-4 rounded-2xl border bg-secondary/40 p-4"
+    >
       <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-xl font-semibold text-primary">
-        {value ? (
-          <img src={value} alt="Prévia da foto de perfil" className="h-full w-full object-cover" />
+        {previewUrl ? (
+          <img
+            src={previewUrl}
+            alt="Prévia da foto de perfil"
+            className="h-full w-full object-cover"
+          />
         ) : (
           "LIA"
         )}
@@ -51,20 +79,37 @@ export function AvatarPanel({ avatarUrl, onUpdated }: AvatarPanelProps) {
             type="url"
             placeholder="https://exemplo.com/minha-foto.jpg"
             value={value}
-            onChange={(event) => setDraft(event.target.value)}
+            aria-invalid={feedback?.type === "error"}
+            aria-describedby="avatarUrl-hint"
+            onChange={(event) => {
+              setDraft(event.target.value);
+              if (feedback) setFeedback(null);
+            }}
           />
           <Button
+            type="submit"
             size="sm"
             disabled={mutation.isPending || !changed}
-            onClick={handleSave}
           >
             {mutation.isPending ? "Salvando..." : "Salvar"}
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p id="avatarUrl-hint" className="text-xs text-muted-foreground">
           Informe a URL de uma imagem http(s). Deixe em branco para remover.
         </p>
+        {feedback && (
+          <p
+            role={feedback.type === "success" ? "status" : "alert"}
+            className={
+              feedback.type === "success"
+                ? "text-sm text-emerald-600 dark:text-emerald-400"
+                : "text-sm text-destructive"
+            }
+          >
+            {feedback.message}
+          </p>
+        )}
       </div>
-    </div>
+    </form>
   );
 }
