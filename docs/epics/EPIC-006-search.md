@@ -16,7 +16,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-27) — busca paginada de oportunidades e profissionais com filtros e ordenação.
+Implemented (2026-11-27) — busca paginada de oportunidades e profissionais com filtros e ordenação. Feed público passa a oferecer busca simples e atalhos para a busca existente em 2026-11-28.
 
 🏁 **Milestone**
 

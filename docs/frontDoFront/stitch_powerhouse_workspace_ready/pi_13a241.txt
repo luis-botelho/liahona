@@ -1,0 +1,1024 @@
+O **LIA (Local Intelligence for Assistance)** é uma plataforma de empregabilidade e prestação de serviços hiperlocal projetada especificamente para a realidade geoeconômica do **Parque Mambucaba** (Angra dos Reis). O produto atua como o **RH Central da região**, conectando a força de trabalho local a comércios, moradores e grandes empreiteiras da Eletronuclear.
+
+Para a construção do **Frontend**, o projeto combina o modelo do **Infojobs** (vagas fixas CLT/balcão), **Workana** (bicos e diárias) e **LinkedIn** (networking, banco de talentos e reputação comunitária).
+
+---
+
+### 1. Arquitetura e Stack Técnica do Frontend
+
+A fundação do frontend foi consolidada durante a Sprint 1 e registrada em ADRs oficiais (ADR-014, ADR-015 e ADR-016):
+
+*   **Core / Runtime**: **React 19** + **Vite** + **TypeScript**.
+*   **Estilização & UI**: **Tailwind CSS v4** (importado via `@import "tailwindcss";` no `index.css`), componentes **shadcn/ui** (baseados em primitivos acessíveis do `@base-ui/react`), ícones **Hugeicons** e a tipografia **Figtree Variable**.
+*   **Formulários & Validação**: **React Hook Form** integrado ao **Zod**. As validações ficam 100% encapsuladas em Schemas do Zod (`/schemas`), sem regras de validação espalhadas pela interface.
+*   **Comunicação & Data Fetching**:
+    *   **Axios**: Instância única e centralizada em `src/services/api.ts` com o `baseURL` da API Node.js/Fastify.
+    *   **TanStack Query (v5)**: Gerenciamento de estado assíncrono e cache através de `useQuery` e `useMutation`. A interface nunca faz chamadas HTTP diretas; toda comunicação passa por hooks que consomem serviços.
+*   **Feedback Visual**: **Sonner** para notificações no formato Toast (`<Toaster richColors position="top-right" />`) e estados explícitos de `loading`, `disabled` e `error` nos botões.
+
+---
+
+### 2. Organização das Pastas (Arquitetura *Feature First*)
+
+O projeto adota uma estrutura híbrida focada em **Feature First** para manter baixo acoplamento:
+
+```text
+frontend/src/
+├── app/                  # Providers globais (QueryClientProvider, etc.)
+├── assets/               # Imagens, logos e SVGs
+├── components/           # Componentes globais do Design System
+│   └── ui/               # Componentes shadcn (button, card, input, label, sonner)
+├── features/             # Módulos isolados por domínio de negócio
+│   └── auth/             # Exemplo: Feature de Autenticação
+│       ├── components/   # Formulários e cards específicos (ex: register-form.tsx)
+│       ├── hooks/        # Mutations/Queries (ex: use-register-mutation.ts)
+│       ├── pages/        # Páginas da feature (ex: register.page.tsx)
+│       ├── schemas/      # Validações Zod (ex: register.schema.ts)
+│       ├── services/     # Chamadas de API (ex: auth.service.ts)
+│       └── types/        # Tipagens TypeScript do formulário
+├── lib/                  # Utilitários globais (cn helper para Tailwind)
+├── providers/            # Configuração do QueryClient
+├── services/             # Instância do Axios (api.ts)
+└── index.css / App.tsx   # Estilos globais e montagem das rotas
+```
+
+---
+
+### 3. Perfis e Personas do Ecossistema
+
+O frontend deve se adaptar aos três perfis do banco de dados (`role`: `WORKER`, `EMPLOYER`, `BOTH`):
+
+1.  **Trabalhador (`WORKER`)**:
+    *   *Perfil*: Busca primeiro emprego, renda extra ou diárias de autônomo (ex: João, 18 anos, ou Carlos, eletricista).
+    *   *Necessidades da Tela*: Visualizar mural de bicos e vagas próximas, criar perfil simples sem necessidade de PDF complexo, exibir certificados/NRs (NR-10, NR-35), histórico de serviços prestados e reputação por estrelas.
+2.  **Contratante / Empregador (`EMPLOYER`)**:
+    *   *Perfil*: Comerciantes do bairro (ex: Dona Maria da padaria, mercados da Av. Francisco Magalhães de Castro) e Empreiteiras Industriais da Eletronuclear.
+    *   *Necessidades da Tela*: Publicar vagas em 30 segundos, filtrar candidatos por nota de reputação e conformidade de documentos (NRs/ASOs) e abrir contato via WhatsApp/Chat.
+3.  **Duplo (`BOTH`)**:
+    *   Permite alternar entre buscar bicos e publicar uma oportunidade para reforma ou serviço residencial no mesmo aplicativo.
+
+---
+
+### 4. Mapeamento de Telas e Módulos por Epics
+
+Para construir o frontend de ponta a ponta, a interface foi mapeada nas seguintes **Epics** do produto:
+
+#### 🔐 1. Autenticação e Gestão de Contas (EPIC-001)
+*   **Página de Cadastro (`/register`)**: *Já implementada na US-001*. Formulário com Nome, E-mail, Senha e Confirmação de Senha, integrado com Zod, React Hook Form, TanStack Query e endpoint `POST /register`.
+*   **Página de Login (`/login`)**: Formulário de e-mail/senha que recebe o token JWT e salva o estado da sessão no contexto do cliente.
+*   **Recuperação de Senha (`/forgot-password`)**: Envio de instrução e redefinição segura.
+
+#### 👤 2. Perfil do Usuário & Banco de Talentos (EPIC-002 & EPIC-009)
+*   **Perfil Público do Trabalhador**: Foto, biografia, tags de habilidades (ex: Soldador, Repositor, Pedreiro), certificados (upload/status de NRs), badges do **Sistema Amon** e avaliações de contratantes anteriores.
+*   **Perfil do Comerciante / Empresa**: Logo, descrição do comércio, endereço físico no Parque Mambucaba, horário de funcionamento e listagem das vagas abertas pelo estabelecimento.
+
+#### 💼 3. Mural de Oportunidades & Serviços (EPIC-003) — *O Coração do MVP*
+*   **Feed de Oportunidades**: Tab/Filtro para alternar entre:
+    *   **Vagas Fixas**: Carteira assinada/CLT para comércio e serviços locais.
+    *   **Bicos / Freelances**: Serviços rápidos de diária, descarga de caminhão, reformas e eventos.
+*   **Card de Vaga**: Exibe título, categoria, orçamento/salário previstos, localização no bairro, badge de urgência ("Preciso para hoje") e status (`OPEN`, `IN_PROGRESS`, `CLOSED`).
+*   **Tela de Publicação**: Formulário direto para o contratante informar título, descrição, tipo (Fixo/Bico), valor e categoria.
+
+#### 🤝 4. Candidaturas e Conexões (EPIC-004)
+*   **Visão do Trabalhador**: Botão "Candidatar-se", campo para proposta/mensagem rápida e acompanhamento do status da candidatura (`PENDING`, `ACCEPTED`, `REJECTED`).
+*   **Visão do Empregador**: Lista de candidatos por vaga com atalhos para verificar o perfil, as notas de reputação do candidato e acionar o contato.
+
+#### ⭐ 5. Sistema de Avaliação & Qualificação "Amon" (EPIC-005 & EPIC-007)
+*   **Modal de Avaliação Mútua**: Disponibilizado após a conclusão do serviço.
+*   **Campos**: Nota de 1 a 5 estrelas e comentário sobre pontualidade, qualidade e educação.
+*   **Badges de Reputação**: Exibição de conquistas no perfil (ex: 🥇 Primeira Missão, 🤝 100% Pontual, ⭐ 5 Estrelas).
+
+#### 🔍 6. Busca, Filtros e Categorias (EPIC-006)
+*   Barra de busca por palavra-chave e filtros por categorias estratégicas do bairro (Varejo/Supermercados, Alimentação/Serviços, Construção Civil, Serviços Técnicos e Indústria).
+
+---
+
+### 5. Regras de Ouro e Diretrizes de UX Writing
+
+1.  **Mobile-First e Resiliência**: Mambucaba possui variações de sinal móvel. O frontend deve priorizar layouts leves, carregamento rápido e skeletons enquanto busca dados.
+2.  **Linguagem Humana**: Evite jargões técnicos ou códigos de erro. Exiba mensagens claras e orientadoras ao usuário (ex: *"Não foi possível conectar. Verifique sua internet e tente novamente."*).
+3.  **Componentização Gradual**: Não crie componentes genéricos abstratos antes do segundo uso real. Construa o formulário na feature e extraia componentes reutilizáveis (`AuthCard`, `FormField`, `SubmitButton`) conforme a necessidade surgir (princípio da *Progressive Engineering*).
+
+---
+
+### 6. Status Atual do Projeto e Próximos Passos no Frontend
+
+*   **Milestone 0 (Foundation)**: 100% concluída (base documental, arquitetura, design system e repositório configurados).
+*   **Sprint 1 (MVP)**: Finalizou com sucesso a **US-001 (Cadastro de Usuário)** com a interface React 19 + Tailwind v4 + Zod conectada ao backend Fastify + Prisma 7 + PostgreSQL.
+*   **Próxima Task no Frontend**: Implementar a página de **Login (US-002)** e a gestão do token JWT para proteção de rotas, ou avançar para a biblioteca de componentes reutilizáveis do Design System (`EPIC-TECH-001`).
+## **Resumo**
+
+O briefing abaixo transforma a visão do LIA em uma especificação visual para o Stitch criar as telas do MVP e a evolução da plataforma, sem perder a identidade do produto. A prioridade é desenhar primeiro o fluxo que já está implementado e as próximas telas essenciais, deixando as funcionalidades futuras identificadas para não virar um protótipo bonito, porém impossível de entregar.
+
+## **O briefing para o Stitch**
+
+# LIA | Plataforma de oportunidades, trabalho e desenvolvimento profissional
+
+## 1. Contexto do produto
+
+Crie o design completo das telas do LIA (Local Intelligence for Assistance), uma plataforma de inteligência local que conecta pessoas, oportunidades de trabalho, serviços, recrutadores, comerciantes e instituições de ensino.
+
+O LIA nasce para organizar as oportunidades que hoje ficam espalhadas em grupos de WhatsApp, indicações informais e publicações de redes sociais. A plataforma deve permitir que uma pessoa encontre trabalho, desenvolva sua carreira, seja encontrada por recrutadores e receba oportunidades relevantes para seu perfil.
+
+A visão central do produto é: a oportunidade deve encontrar a pessoa, não apenas a pessoa procurar oportunidades.
+
+O público inclui trabalhadores em busca do primeiro emprego, profissionais autônomos, pessoas procurando renda extra, recrutadores, pequenos comerciantes, empresas, educadores e instituições de ensino.
+
+A experiência deve funcionar especialmente bem no celular, pois muitos usuários chegarão por links compartilhados no WhatsApp.
+
+A plataforma deve transmitir confiança, proximidade, utilidade e profissionalismo. Não deve parecer uma rede social genérica, um sistema empresarial burocrático ou um painel administrativo cheio de gráficos.
+
+## 2. Direção visual
+
+Crie uma identidade contemporânea, acolhedora e funcional, com personalidade de produto digital brasileiro.
+
+- Nome da marca: LIA.
+- Estética: tecnologia acessível, com forte senso de comunidade, trabalho e desenvolvimento profissional.
+- Paleta sugerida: azul profundo ou petróleo como cor institucional, verde ou turquesa como cor de ação e sucesso, fundos claros e tons neutros para superfícies e textos.
+- Tipografia: sans-serif moderna, legível e com boa diferenciação entre títulos, textos e metadados.
+- Cards com bordas discretas, cantos moderadamente arredondados e hierarquia clara.
+- Ícones simples, consistentes e acompanhados de texto quando a ação não for óbvia.
+- Evite excesso de gradientes, sombras pesadas, ilustrações decorativas, números fictícios e grandes espaços vazios.
+- Use linguagem brasileira, direta e humana. Prefira "Encontrar oportunidades", "Tenho interesse", "Publicar oportunidade" e "Meu perfil" a termos técnicos.
+- A interface precisa ter contraste acessível, navegação por teclado, estados de foco, textos legíveis e áreas de toque confortáveis.
+
+Crie versões desktop e mobile das telas principais. O desktop pode usar uma navegação lateral ou superior organizada; no celular, priorize navegação compacta e ações principais facilmente alcançáveis.
+
+## 3. Estrutura de navegação
+
+O acesso às oportunidades é público. Ninguém deve precisar criar uma conta para conhecer a plataforma.
+
+Navegação pública:
+
+- Início / Oportunidades
+- Explorar oportunidades
+- Entrar
+- Criar conta
+
+Navegação autenticada do trabalhador:
+
+- Início
+- Oportunidades para você
+- Meu perfil
+- Minhas candidaturas
+- Sair
+
+Navegação autenticada do recrutador:
+
+- Início
+- Publicar oportunidade
+- Minhas oportunidades
+- Interessados
+- Meu perfil
+- Sair
+
+A arquitetura futura deve permitir que a mesma pessoa tenha mais de uma capacidade, por exemplo trabalhar, contratar e ensinar. Não desenhe o produto como se uma pessoa precisasse criar contas independentes para cada atividade.
+
+Use um cabeçalho consistente com marca, navegação contextual e acesso à conta. Para usuários não autenticados, não mostre controles que dependem de login como se já estivessem disponíveis.
+
+## 4. Telas essenciais do MVP atual
+
+Estas telas são a prioridade máxima. Elas devem formar uma experiência navegável e coerente.
+
+### 4.1. Página inicial e feed público de oportunidades
+
+Rota de referência: `/`
+
+Objetivo: apresentar imediatamente o valor do LIA e permitir explorar oportunidades sem cadastro.
+
+Elementos:
+
+- Cabeçalho com marca, entrar e criar conta.
+- Área inicial com uma proposta clara: encontre oportunidades na sua região.
+- Campo de busca por palavra-chave.
+- Filtros por tipo de oportunidade e localização.
+- Cards de oportunidades com título, tipo, categoria, localização, organização ou autor, data e origem.
+- Indicador de oportunidade publicada no LIA ou de fonte externa.
+- Paginação ou carregamento progressivo.
+- Estado vazio com orientação útil.
+
+Tipos atuais de oportunidade: emprego (`JOB`) e serviço (`SERVICE`). Não confundir o tipo da oportunidade com a capacidade do usuário.
+
+O feed não deve parecer um mural caótico. Os cards precisam permitir comparar rapidamente as oportunidades.
+
+### 4.2. Detalhe da oportunidade
+
+Rota de referência: `/opportunities/:id`
+
+Objetivo: permitir que qualquer visitante entenda a oportunidade antes de decidir o que fazer.
+
+Elementos:
+
+- Título, tipo, categoria, localização, descrição, requisitos ou informações disponíveis.
+- Identificação da origem e do responsável pela publicação.
+- Data de publicação e status.
+- Ação principal "Tenho interesse".
+- Para oportunidade interna, possibilidade de contato por WhatsApp quando houver autorização de contato.
+- Para oportunidade externa, identificação da fonte e acesso ao link original, sem fingir que o LIA é o empregador.
+- Para trabalhador autenticado, ação de candidatura e estado "Candidatura enviada" quando já houver candidatura.
+- Para recrutador, não mostrar a ação de candidatura como se fosse trabalhador.
+
+Ao clicar em "Tenho interesse" como visitante, abrir um modal com duas alternativas:
+
+1. Entrar em contato pelo WhatsApp do recrutador, quando disponível e autorizado.
+2. Cadastrar-se ou entrar no LIA para se candidatar pela plataforma.
+
+O cadastro deve funcionar como uma proposta de valor: acompanhar candidaturas, manter currículo e perfil atualizados e receber oportunidades compatíveis.
+
+Após login ou cadastro, retornar à oportunidade de origem. Nunca perder o contexto do usuário.
+
+### 4.3. Login e cadastro
+
+Rotas de referência: `/login` e `/register`
+
+Elementos:
+
+- Formulários simples, validação clara e recuperação de erros.
+- Opção de cadastro orientada ao objetivo: encontrar oportunidades ou contratar pessoas.
+- Indicação de benefícios reais de cada caminho.
+- Redirecionamento seguro para a tela de origem depois da autenticação.
+- Sem exigir informações profissionais extensas no primeiro cadastro.
+
+O modelo atual usa trabalhador (`WORKER`) e recrutador (`RECRUITER`). Na interface, utilizar linguagem humana em vez de nomes de enumeração.
+
+### 4.4. Dashboard do trabalhador
+
+Rota de referência: `/dashboard`
+
+Objetivo: mostrar o que é relevante para a pessoa, não apenas repetir o feed.
+
+Elementos:
+
+- Saudação contextual.
+- CTA para completar o perfil profissional quando estiver incompleto.
+- Seção "Oportunidades para você".
+- Cards com compatibilidade, motivos da recomendação, localização e ação para ver detalhes.
+- Estado sem perfil explicando como melhorar recomendações.
+- Estado sem oportunidades compatíveis com acesso ao feed geral.
+- Acesso às candidaturas e ao perfil.
+
+O matching atual é determinístico e explicável, baseado em localização, habilidades e interesses. Não representar esse resultado como uma previsão infalível de contratação nem como inteligência artificial avançada.
+
+### 4.5. Perfil profissional do trabalhador
+
+Rota de referência: `/profile`
+
+Objetivo: permitir que a pessoa construa e mantenha seu perfil profissional.
+
+Campos:
+
+- Nome e informações básicas.
+- Cidade e bairro.
+- WhatsApp e preferência de contato.
+- Apresentação profissional.
+- Habilidades.
+- Áreas de interesse.
+- Preferências de oportunidade e disponibilidade, quando implementadas.
+- Consentimento separado para receber notificações por WhatsApp.
+
+Elementos:
+
+- Indicador de completude baseado em campos reais.
+- Explicação de como os dados serão utilizados.
+- Salvar alterações, feedback de sucesso e erros por campo.
+- CTA para visualizar oportunidades recomendadas.
+- Separação entre dados privados, dados compartilhados com recrutadores e dados que podem aparecer publicamente.
+
+### 4.6. Perfil do recrutador
+
+Rota de referência: `/profile`
+
+Objetivo: apresentar a organização responsável pelas oportunidades.
+
+Campos:
+
+- Nome da organização ou negócio.
+- Descrição.
+- Cidade e bairro.
+- WhatsApp de contato.
+- Preferências de visibilidade e autorização de contato.
+
+O perfil precisa ser claramente diferente do perfil do trabalhador, mas manter a mesma linguagem visual.
+
+### 4.7. Publicação de oportunidade
+
+Rota de referência: `/opportunities/new`
+
+Objetivo: permitir ao recrutador publicar uma oportunidade com rapidez e clareza.
+
+Campos:
+
+- Tipo: emprego ou serviço.
+- Título.
+- Descrição.
+- Localização.
+- Categoria.
+- Tags ou habilidades desejadas.
+
+Elementos:
+
+- Orientações para escrever uma descrição clara.
+- Prévia do card da oportunidade.
+- Validação e feedback de publicação.
+- Status de publicação.
+
+Não solicitar dados que o backend ainda não suporta. Campos futuros, como remuneração, jornada, requisitos e modalidade de trabalho, devem ser identificados como evolução planejada.
+
+### 4.8. Dashboard do recrutador e minhas oportunidades
+
+Objetivo: ajudar o recrutador a acompanhar suas publicações e encontrar interessados.
+
+Elementos:
+
+- Saudação e CTA "Publicar oportunidade".
+- CTA para completar o perfil da organização.
+- Lista de oportunidades próprias.
+- Status, tipo, localização, data e número de interessados.
+- Ação "Ver interessados".
+- Estado vazio com orientação para a primeira publicação.
+
+### 4.9. Interessados e candidaturas
+
+Rota de referência: `/opportunities/:id/applications`
+
+Objetivo: permitir ao recrutador visualizar os interessados em sua própria oportunidade.
+
+Elementos:
+
+- Identificação da oportunidade.
+- Lista de candidatos com dados profissionais relevantes.
+- Habilidades e informações autorizadas para contato.
+- Acesso ao perfil profissional e WhatsApp quando permitido.
+- Estado vazio e tratamento de acesso não autorizado.
+
+A lista de candidatos nunca deve ser apresentada como pública. O recrutador só pode acessar candidaturas das próprias oportunidades.
+
+Para o trabalhador, criar a tela "Minhas candidaturas", com oportunidade, data e status. Caso o backend ainda não ofereça esse histórico, representar como tela planejada, não como funcionalidade já pronta.
+
+## 5. Fluxos de negócio fundamentais
+
+### Visitante
+
+Feed público → detalhe → Tenho interesse → escolher WhatsApp ou LIA → login/cadastro se necessário → retornar à oportunidade → candidatura.
+
+### Trabalhador
+
+Cadastro → dashboard → completar perfil → receber recomendações → abrir oportunidade → candidatar-se → acompanhar candidatura → contato com recrutador.
+
+### Recrutador
+
+Cadastro → perfil da organização → publicar oportunidade → acompanhar publicações → visualizar interessados → entrar em contato → conduzir processo seletivo.
+
+### Regras importantes
+
+- Explorar oportunidades não exige login.
+- Candidatar-se e publicar oportunidades exigem autenticação e capacidade adequada.
+- O WhatsApp é uma alternativa de contato, não uma barreira obrigatória.
+- A candidatura não pode ser duplicada.
+- O estado de candidatura enviada deve persistir após atualizar a página.
+- O contato direto não deve expor números privados sem autorização.
+- A origem externa de uma oportunidade deve ser sempre transparente.
+
+## 6. Próxima evolução: carreira e processo seletivo
+
+Crie as telas abaixo como uma segunda etapa, mantendo o mesmo design system.
+
+### Currículo profissional
+
+- Editor de currículo com dados do perfil, experiências, formação, habilidades e cursos.
+- Prévia do currículo.
+- Geração e download em PDF.
+- Versões de currículo direcionadas a oportunidades específicas.
+- Controle de compartilhamento do currículo.
+
+### Histórico de candidaturas
+
+- Lista de candidaturas com filtros por status.
+- Linha do tempo do processo.
+- Datas, atualizações e ações disponíveis.
+
+### Processo seletivo do recrutador
+
+A plataforma deverá evoluir para um sistema semelhante a um ATS, no qual o processo seletivo acontece dentro do LIA.
+
+Criar:
+
+- Lista de processos seletivos.
+- Pipeline de candidatos por etapa.
+- Visualização em lista e quadro.
+- Etapas configuráveis, como candidatura recebida, triagem, entrevista, proposta, aprovado e encerrado.
+- Detalhe do candidato, histórico e ações permitidas.
+- Confirmação para mudanças sensíveis.
+
+Não criar decisões automáticas de contratação nem usar dados sensíveis para classificação.
+
+## 7. Radares e notificações
+
+A plataforma terá dois radares complementares.
+
+### Radar do trabalhador
+
+O usuário configura interesses, localização, habilidades e preferências de notificação. O sistema identifica oportunidades compatíveis e pode enviar alertas por WhatsApp.
+
+Telas:
+
+- Configuração de preferências.
+- Ativar/desativar notificações.
+- Explicação do consentimento.
+- Histórico de oportunidades recomendadas.
+- Estado de notificações e opção de revogação.
+
+### Radar do recrutador
+
+O recrutador informa o perfil de colaborador desejado, habilidades, localização e critérios profissionais.
+
+Quando surgirem candidatos compatíveis, o sistema poderá notificá-lo.
+
+Telas:
+
+- Criar e editar busca de talentos.
+- Lista de radares ativos.
+- Candidatos compatíveis, respeitando permissões de visibilidade.
+- Preferências e histórico de notificações.
+
+Não prometer envio real de mensagens enquanto a integração estiver apenas simulada. Diferenciar notificações habilitadas, pendentes, enviadas e falhas.
+
+## 8. Serviços e tarefas remuneradas
+
+Além de empregos, o LIA terá um marketplace local de serviços e tarefas pontuais.
+
+Uma pessoa poderá solicitar um serviço ou tarefa remunerada, e um profissional poderá demonstrar interesse em executá-la.
+
+Criar telas para:
+
+- Explorar serviços e tarefas.
+- Publicar solicitação de serviço.
+- Detalhe da solicitação.
+- Propostas ou manifestações de interesse.
+- Acompanhar solicitação e status.
+- Perfil profissional do prestador.
+- Denunciar publicação ou comportamento inadequado.
+
+Campos importantes:
+
+- Descrição da tarefa.
+- Categoria.
+- Localização aproximada.
+- Remuneração ou forma de negociação.
+- Prazo.
+- Requisitos e condições.
+- Status da solicitação.
+
+A interface deve diferenciar claramente emprego, serviço profissional e tarefa pontual. Não afirmar que toda tarefa é automaticamente sem vínculo empregatício ou que a plataforma está isenta de qualquer responsabilidade. Prever termos claros, segurança, moderação e mecanismos de denúncia.
+
+## 9. Educação, cursos e certificados
+
+A educação é parte importante da visão do LIA. A plataforma ajudará as pessoas a desenvolver competências para alcançar oportunidades melhores.
+
+Criar uma área "Aprender" com:
+
+### Catálogo e trilhas
+
+- Cursos recomendados.
+- Trilhas de desenvolvimento por área profissional.
+- Filtros por tema, nível, duração e instituição.
+- Página de detalhes do curso.
+- Relação entre competências do curso e oportunidades profissionais.
+- Progresso de aprendizagem quando houver curso interno.
+
+### Cursos externos
+
+- Identificação clara de que o curso é oferecido por uma instituição externa.
+- Nome da instituição, origem e link oficial.
+- Sem fingir que o LIA oferece ou certifica um curso externo.
+
+### Educador
+
+Uma pessoa qualificada poderá criar cursos com apoio da plataforma.
+
+Criar:
+
+- Perfil do educador.
+- Painel de cursos.
+- Criar curso, módulos e aulas.
+- Revisão e publicação.
+- Configuração de certificados.
+- Acompanhamento de alunos e conclusões.
+
+A emissão de certificados deve identificar o emissor, os critérios de conclusão e a possibilidade de verificação. Não apresentar certificados como reconhecimento oficial ou acadêmico sem fundamento.
+
+A capacidade de educador deve ser complementar às demais, não uma conta separada obrigatória.
+
+## 10. Oportunidades externas e curadoria
+
+O LIA pretende reunir oportunidades internas e externas, inclusive publicações inseridas manualmente por curadores e, futuramente, descobertas por agentes de busca.
+
+Criar telas administrativas para:
+
+- Cadastrar oportunidade externa.
+- Informar fonte, URL original, organização e data.
+- Revisar antes de publicar.
+- Identificar duplicatas.
+- Atualizar ou expirar oportunidades.
+- Registrar origem e histórico de alterações.
+
+Toda oportunidade externa deve preservar sua procedência. Não apresentar uma vaga externa como se tivesse sido publicada diretamente pelo empregador no LIA.
+
+A descoberta automatizada por IA é uma evolução futura. A interface deve prever revisão humana, transparência e controle de qualidade, sem prometer coleta automática de qualquer fonte.
+
+## 11. Administração, confiança e LGPD
+
+Criar uma área administrativa separada da experiência comum para:
+
+- Moderação de oportunidades, serviços e cursos.
+- Revisão de conteúdo externo.
+- Gestão de denúncias.
+- Auditoria de alterações relevantes.
+- Controle de permissões.
+- Gestão de instituições e educadores.
+- Solicitações relacionadas a dados pessoais.
+
+A experiência deve incorporar:
+
+- Consentimento granular para contato e notificações.
+- Política de privacidade e termos acessíveis.
+- Visibilidade controlada do perfil e currículo.
+- Solicitação de correção, exportação e exclusão de dados.
+- Confirmação antes de compartilhar informações pessoais.
+- Estados de conta suspensa, acesso negado e conteúdo denunciado.
+
+Não usar informações pessoais sensíveis em exemplos de tela. Não criar rankings de pessoas baseados em raça, religião, saúde, gênero ou outros atributos protegidos.
+
+## 12. Componentes e estados obrigatórios
+
+Crie um design system consistente para toda a aplicação:
+
+- Botões primário, secundário, discreto e destrutivo.
+- Campos de texto, seleção, tags, busca e filtros.
+- Cards de oportunidade, perfil, candidatura, curso e tarefa.
+- Badges de tipo, origem, status e compatibilidade.
+- Modais de interesse, confirmação e consentimento.
+- Cabeçalho, navegação, breadcrumbs e rodapé.
+- Skeletons de carregamento.
+- Mensagens de erro com ação de tentar novamente.
+- Estados vazios com orientação.
+- Feedback de sucesso.
+- Páginas 403 e 404.
+- Estados de sessão expirada e autenticação necessária.
+
+Cada tela deve mostrar dados realistas e coerentes entre si. Não inventar métricas, avaliações, depoimentos, contagens ou resultados que o sistema não tenha como produzir.
+
+## 13. Dados de exemplo
+
+Use exemplos fictícios, sem dados pessoais reais:
+
+- "Atendente de padaria", categoria Comércio, localização Mambucaba.
+- "Ajudante de eletricista", categoria Serviços, localização Mambucaba.
+- "Auxiliar de estoque", categoria Logística.
+- Organização fictícia: Padaria Vila Nova.
+- Trabalhador fictício: Ana, buscando primeira oportunidade.
+- Recrutador fictício: Comércio Vila Nova.
+
+Exemplos de compatibilidade devem mostrar motivos concretos, como localização compatível, habilidade correspondente e interesse relacionado.
+
+## 14. Priorização da entrega visual
+
+Produza primeiro, em alta fidelidade:
+
+1. Feed público.
+2. Detalhe público da oportunidade.
+3. Modal de interesse.
+4. Login e cadastro.
+5. Dashboard do trabalhador.
+6. Perfil profissional.
+7. Dashboard do recrutador.
+8. Perfil do recrutador.
+9. Publicação de oportunidade.
+10. Lista de oportunidades e interessados.
+
+Depois produza as telas planejadas de currículo, candidaturas, processo seletivo, radares, serviços, educação e administração.
+
+Não misture todas as funcionalidades futuras em uma única tela. Crie páginas distintas, com navegação e fluxos claros.
+
+O resultado deve ser um conjunto de telas reutilizáveis, responsivas e consistentes, com componentes que possam ser implementados progressivamente em React, Tailwind CSS e shadcn/ui.
+
+A interface precisa apresentar o LIA como um produto real, preparado para crescer, sem fingir que integrações, automações ou funcionalidades ainda não implementadas já estão operacionais.
+
+## **O conceito**
+
+O ponto mais importante para o Stitch é separar a experiência pública do ambiente autenticado. O LIA precisa convencer a pessoa a se cadastrar pelo valor do perfil, das recomendações e do acompanhamento de candidaturas, não porque bloqueou a entrada com uma tela de login.
+
+Também vale manter o design system alinhado à stack atual do frontend. O Stitch pode acelerar muito a criação visual, mas a implementação precisa reutilizar os componentes React existentes e respeitar os contratos da API. Assim, o design vira uma evolução do aplicativo que já funciona, não um segundo aplicativo para manter.
+
+Crie o front-end de um [tipo de produto: marketplace / SaaS / landing page / app] chamado [NOME].
+
+Objetivo de negócio:
+- [ex.: aumentar conversões de cadastro]
+- [ex.: facilitar a descoberta de produtos]
+- [ex.: reduzir atrito no checkout]
+
+Público-alvo:
+- [perfil do usuário]
+- [dispositivo principal: mobile-first]
+- [nível de familiaridade digital]
+
+Tarefa principal da tela:
+- [ex.: encontrar um serviço e iniciar uma solicitação]
+- [ex.: comparar planos e concluir assinatura]
+
+Estrutura da página:
+1. Header fixo com logo, navegação principal, busca e CTA primário
+2. Hero com proposta de valor, subtítulo, prova social e CTA
+3. [Seção de benefícios / categorias / recursos]
+4. [Seção de prova social: avaliações, números, logos ou depoimentos]
+5. [Seção de produto, planos, catálogo ou dashboard]
+6. FAQ em accordion acessível
+7. CTA final
+8. Footer com links, contato, redes sociais e informações legais
+
+Direção visual:
+- Estética: [clean SaaS / premium minimalista / fintech confiável / marketplace moderno]
+- Estilo: interface polida, profissional, moderna, eficiente e sem excesso visual
+- Hierarquia clara: um H1 por página, títulos curtos, espaçamento consistente
+- Tipografia: sans-serif altamente legível, escala tipográfica consistente
+- Cores: [cor primária], neutros de alto contraste, estados de sucesso, erro e aviso
+- Componentes: cards com cantos arredondados, botões com estados hover/focus/active/disabled, inputs com label, helper text e mensagens de erro
+- Ícones: minimalistas, consistentes e decorativos quando não forem informativos
+- Microinterações: sutis, rápidas e funcionais; sem animações que atrasem a leitura ou causem layout shift
+
+Responsividade:
+- Mobile-first
+- Mobile: navegação inferior ou menu hambúrguer acessível; conteúdo em uma coluna; CTA fixo quando fizer sentido
+- Tablet: grid de 2 colunas quando apropriado
+- Desktop: grid de 12 colunas, sidebar quando necessário, densidade maior de informação
+- Tabelas viram cards no mobile
+- Nenhum texto menor que 16px em áreas principais
+- Áreas de toque com no mínimo 44x44px
+
+Requisitos técnicos:
+- HTML semântico: header, nav, main, section, article, aside, footer, h1-h6, figure, button, form, label
+- ARIA apenas quando HTML nativo não resolver
+- Contraste mínimo WCAG AA
+- Foco visível em todos os elementos interativos
+- Navegação por teclado completa
+- Imagens com alt descritivo; imagens decorativas com alt=""
+- Lazy loading para imagens abaixo da dobra
+- Fontes e imagens otimizadas
+- Sem layout shift
+- Código limpo, componentes reutilizáveis e classes semânticas
+- Conteúdo realista em português do Brasil, sem lorem ipsum
+
+Header
+  Logo + navegação + busca + CTA
+
+Hero
+  H1 com benefício claro
+  Subtítulo explicando como funciona
+  CTA primário
+  Prova social ou indicador de confiança
+
+Problema / oportunidade
+  3 dores do usuário
+  Solução resumida
+
+Recursos ou categorias
+  Cards consistentes
+  Ícone + título curto + descrição de uma linha
+  Link ou CTA contextual
+
+Prova social
+  Depoimentos reais
+  Métricas verificáveis
+  Logos ou avaliações
+
+CTA final
+  Repita o benefício principal
+  Botão primário de alta conversão
+
+Footer
+  Navegação, contato, políticas, redes sociais
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benefício claro da página | Sua Marca</title>
+  <meta name="description" content="Explique em até 155 caracteres o valor da página e o próximo passo.">
+  <link rel="canonical" href="https://seudominio.com.br/pagina">
+  <meta property="og:title" content="Benefício claro da página | Sua Marca">
+  <meta property="og:description" content="Resumo persuasivo da página.">
+  <meta property="og:image" content="https://seudominio.com.br/og-image.jpg">
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegação principal"></nav>
+  </header>
+
+  <main>
+    <h1>Benefício principal para o usuário</h1>
+    <section aria-labelledby="recursos">
+      <h2 id="recursos">Recursos</h2>
+    </section>
+  </main>
+
+  <footer></footer>
+</body>
+</html>
+Card:
+- Imagem com aspect-ratio fixo
+- Título de até 45 caracteres
+- Informação secundária em uma linha
+- Preço, prazo, avaliação ou status
+- CTA claro
+- Estado de hover, foco, loading e indisponível
+- Cantos arredondados consistentes
+- Contraste alto no texto
+Bora — dá pra fazer um front **nível god**: interface polida, semântica, acessível, responsiva, rápida e pronta para ranquear. O caminho é usar o Stitch com um prompt estruturado (estrutura + estética + conteúdo), e depois validar o código contra SEO técnico, Core Web Vitals e acessibilidade. [stitch.google](https://stitch.google.com/llms.txt)
+
+## O que o Stitch precisa receber
+
+O Stitch responde melhor quando o prompt separa **anatomia** (layout), **vibe** (estética) e **conteúdo** (dados reais), em vez de pedir apenas “um site bonito e responsivo”. [stitch.google](https://stitch.google.com/llms.txt)
+
+Use este bloco como fonte no Stitch — substitua os campos entre colchetes:
+
+```text
+Crie o front-end de um [tipo de produto: marketplace / SaaS / landing page / app] chamado [NOME].
+
+Objetivo de negócio:
+- [ex.: aumentar conversões de cadastro]
+- [ex.: facilitar a descoberta de produtos]
+- [ex.: reduzir atrito no checkout]
+
+Público-alvo:
+- [perfil do usuário]
+- [dispositivo principal: mobile-first]
+- [nível de familiaridade digital]
+
+Tarefa principal da tela:
+- [ex.: encontrar um serviço e iniciar uma solicitação]
+- [ex.: comparar planos e concluir assinatura]
+
+Estrutura da página:
+1. Header fixo com logo, navegação principal, busca e CTA primário
+2. Hero com proposta de valor, subtítulo, prova social e CTA
+3. [Seção de benefícios / categorias / recursos]
+4. [Seção de prova social: avaliações, números, logos ou depoimentos]
+5. [Seção de produto, planos, catálogo ou dashboard]
+6. FAQ em accordion acessível
+7. CTA final
+8. Footer com links, contato, redes sociais e informações legais
+
+Direção visual:
+- Estética: [clean SaaS / premium minimalista / fintech confiável / marketplace moderno]
+- Estilo: interface polida, profissional, moderna, eficiente e sem excesso visual
+- Hierarquia clara: um H1 por página, títulos curtos, espaçamento consistente
+- Tipografia: sans-serif altamente legível, escala tipográfica consistente
+- Cores: [cor primária], neutros de alto contraste, estados de sucesso, erro e aviso
+- Componentes: cards com cantos arredondados, botões com estados hover/focus/active/disabled, inputs com label, helper text e mensagens de erro
+- Ícones: minimalistas, consistentes e decorativos quando não forem informativos
+- Microinterações: sutis, rápidas e funcionais; sem animações que atrasem a leitura ou causem layout shift
+
+Responsividade:
+- Mobile-first
+- Mobile: navegação inferior ou menu hambúrguer acessível; conteúdo em uma coluna; CTA fixo quando fizer sentido
+- Tablet: grid de 2 colunas quando apropriado
+- Desktop: grid de 12 colunas, sidebar quando necessário, densidade maior de informação
+- Tabelas viram cards no mobile
+- Nenhum texto menor que 16px em áreas principais
+- Áreas de toque com no mínimo 44x44px
+
+Requisitos técnicos:
+- HTML semântico: header, nav, main, section, article, aside, footer, h1-h6, figure, button, form, label
+- ARIA apenas quando HTML nativo não resolver
+- Contraste mínimo WCAG AA
+- Foco visível em todos os elementos interativos
+- Navegação por teclado completa
+- Imagens com alt descritivo; imagens decorativas com alt=""
+- Lazy loading para imagens abaixo da dobra
+- Fontes e imagens otimizadas
+- Sem layout shift
+- Código limpo, componentes reutilizáveis e classes semânticas
+- Conteúdo realista em português do Brasil, sem lorem ipsum
+```
+
+A orientação oficial do Google para desenvolvedores é usar HTML semântico, garantir acessibilidade, performance e funcionamento em todos os dispositivos; o mobile-first indexing recomenda o mesmo HTML e os mesmos headings relevantes entre mobile e desktop. [developers.google](https://developers.google.com/search/docs/fundamentals/get-started-developers)
+
+## Padrões de UX que elevam o nível
+
+Pense como o iFood: **menos fricção, confiança imediata, velocidade percebida e acessibilidade**. O sistema de design do iFood prioriza simplicidade, informações claras, velocidade e interfaces inclusivas; isso é uma base excelente para qualquer produto digital brasileiro. [tech.ifood.com](https://tech.ifood.com.br/en/front-end-engineering/ifds-inside-the-engineering-patterns-and-component-architecture-of-ifood-design-system/)
+
+| Princípio | Como aplicar no front |
+|---|---|
+| Uma ação por tela | Cada tela deve ter um objetivo óbvio: comprar, cadastrar, agendar, comparar ou solicitar |
+| CTA evidente | Um botão primário forte por seção; evite dois CTAs concorrentes de mesmo peso |
+| Confiança | Preços, prazos, avaliações, políticas, segurança e informações de contato visíveis |
+| Progressão clara | Formulários curtos, etapas numeradas, estados de carregamento e confirmação do que foi feito |
+| Erro humano | Mensagens específicas: “Informe um e-mail válido”, não apenas “Campo inválido” |
+| Escaneabilidade | Títulos curtos, bullets, cards, espaçamento generoso e hierarquia visual |
+| Feedback imediato | Estados de loading, sucesso, erro, vazio e desabilitado sempre desenhados |
+| Acessibilidade | Teclado, leitor de tela, contraste, foco visível e labels reais nos inputs |
+
+## Arquitetura visual recomendada
+
+Para uma landing page ou produto moderno, use esta hierarquia:
+
+```text
+Header
+  Logo + navegação + busca + CTA
+
+Hero
+  H1 com benefício claro
+  Subtítulo explicando como funciona
+  CTA primário
+  Prova social ou indicador de confiança
+
+Problema / oportunidade
+  3 dores do usuário
+  Solução resumida
+
+Recursos ou categorias
+  Cards consistentes
+  Ícone + título curto + descrição de uma linha
+  Link ou CTA contextual
+
+Prova social
+  Depoimentos reais
+  Métricas verificáveis
+  Logos ou avaliações
+
+CTA final
+  Repita o benefício principal
+  Botão primário de alta conversão
+
+Footer
+  Navegação, contato, políticas, redes sociais
+```
+
+Evite “blocos decorativos” sem função. Cada seção deve responder uma pergunta do usuário: **o que é, para quem é, como funciona, por que confiar, quanto custa e o que faço agora?**
+
+## SEO técnico sem enrolação
+
+O Google considera experiência da página, Core Web Vitals, conteúdo útil, estrutura de headings, URLs limpas, links internos e mobile-friendly como parte de uma base sólida de SEO. [developers.google](https://developers.google.com/search/docs/appearance/core-web-vitals)
+
+### Estrutura de conteúdo
+
+- Um único `<h1>` por página, com a palavra-chave principal de forma natural.
+- `<h2>` para seções principais e `<h3>` para subtemas; não use headings apenas para deixar texto grande.
+- URLs curtas, descritivas e estáveis: `/planos`, `/como-funciona`, `/para-empresas`.
+- Título `<title>` único por página, com benefício + marca.
+- Meta description única, persuasiva e alinhada ao conteúdo da página.
+- Texto alt descritivo em imagens informativas.
+- Links internos com anchor text contextual, não “clique aqui”.
+- Conteúdo original, útil e voltado para a intenção de busca do usuário.
+
+### Performance
+
+Os Core Web Vitals medem carregamento, interatividade e estabilidade visual; o Google recomenda atingir bons valores para experiência e busca. [developers.google](https://developers.google.com/search/docs/appearance/core-web-vitals)
+
+- Use imagens em `WebP` ou `AVIF`, com `width`, `height` e `loading="lazy"` abaixo da dobra.
+- Precarregue apenas a fonte principal e a imagem crítica do hero.
+- Evite fontes excessivas, bibliotecas pesadas e scripts de terceiros desnecessários.
+- Reserve espaço para imagens, embeds e componentes dinâmicos para evitar CLS.
+- Prefira CSS moderno, componentes leves e carregamento condicional de JavaScript.
+- Teste em 4G, Android médio e iPhone intermediário — não apenas no seu desktop.
+
+### SEO técnico essencial
+
+```html
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benefício claro da página | Sua Marca</title>
+  <meta name="description" content="Explique em até 155 caracteres o valor da página e o próximo passo.">
+  <link rel="canonical" href="https://seudominio.com.br/pagina">
+  <meta property="og:title" content="Benefício claro da página | Sua Marca">
+  <meta property="og:description" content="Resumo persuasivo da página.">
+  <meta property="og:image" content="https://seudominio.com.br/og-image.jpg">
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegação principal"></nav>
+  </header>
+
+  <main>
+    <h1>Benefício principal para o usuário</h1>
+    <section aria-labelledby="recursos">
+      <h2 id="recursos">Recursos</h2>
+    </section>
+  </main>
+
+  <footer></footer>
+</body>
+</html>
+```
+
+## Padrão de componentes “iFood-like”
+
+Não copie o iFood, mas use a mesma lógica de produto: **cards previsíveis, ações rápidas, informação escaneável e confiança visual**. O iFood usa propriedades semânticas como `variant="primary"` e `isLoading`, composição de componentes e testes automatizados de acessibilidade no CI. [tech.ifood.com](https://tech.ifood.com.br/en/front-end-engineering/ifds-inside-the-engineering-patterns-and-component-architecture-of-ifood-design-system/)
+
+### Card de produto ou serviço
+
+```text
+Card:
+- Imagem com aspect-ratio fixo
+- Título de até 45 caracteres
+- Informação secundária em uma linha
+- Preço, prazo, avaliação ou status
+- CTA claro
+- Estado de hover, foco, loading e indisponível
+- Cantos arredondados consistentes
+- Contraste alto no texto
+```
+
+### Formulário de alta conversão
+
+```text
+- Peça apenas o essencial
+- Um campo por linha no mobile
+- Label sempre visível
+- Placeholder nunca substitui label
+- Validação inline após interação
+- Erro com texto específico e cor semântica
+- Botão com estado loading
+- Confirmação clara após envio
+```
+
+### Navegação
+
+```text
+Desktop:
+- Header fixo ou sticky
+- 4 a 6 itens no máximo
+- CTA primário à direita
+
+Mobile:
+- Menu acessível
+- CTA principal sempre alcançável
+- Busca prioritária se o produto for discovery-heavy
+- Bottom navigation apenas para apps com 3 a 5 destinos principais
+```
+
+## Prompt pronto para colar no Stitch
+
+```text
+Crie uma landing page responsiva, mobile-first, em português do Brasil, para [NOME DO PRODUTO], um [tipo de produto] voltado para [público-alvo].
+
+Objetivo principal: [ação desejada, ex.: gerar cadastro qualificado / vender plano / solicitar orçamento].
+
+A interface deve ser moderna, polida, profissional, eficiente, acessível e visualmente limpa, com estética [clean SaaS / premium / fintech / marketplace]. Use uma hierarquia visual forte, muito espaço em branco, tipografia legível, cards consistentes, botões claros e microinterações discretas.
+
+Estruture a página assim:
+
+1. Header sticky com logo, navegação, busca opcional e CTA primário.
+2. Hero com H1 focado em benefício, subtítulo, prova social e CTA primário.
+3. Seção de problema com 3 dores reais do usuário.
+4. Seção de solução com 3 a 6 cards, cada um com ícone, título curto e benefício.
+5. Seção de como funciona em 3 etapas numeradas.
+6. Seção de prova social com depoimentos, métricas e avaliações.
+7. Seção de planos, produtos ou recursos, se aplicável.
+8. FAQ acessível com accordion nativo ou ARIA correto.
+9. CTA final reforcando o benefício.
+10. Footer completo com links, contato, políticas e redes sociais.
+
+Requisitos obrigatórios:
+- HTML semântico e acessível
+- Um H1 por página
+- Hierarquia correta de headings
+- Contraste WCAG AA
+- Foco visível
+- Navegação por teclado
+- Labels reais em todos os inputs
+- Estados de hover, focus, active, disabled, loading, erro, vazio e sucesso
+- Botões com área mínima de 44x44px
+- Imagens com alt e lazy loading
+- Sem layout shift
+- Performance orientada a Core Web Vitals
+- Responsivo de 320px até 1920px
+- Mobile: uma coluna, CTA destacado, menu acessível
+- Desktop: grid de 12 colunas, densidade maior e navegação horizontal
+- Conteúdo realista em português do Brasil
+- Copy orientada a conversão, sem lorem ipsum
+- Componentes reutilizáveis e classes semânticas
+- Código limpo, organizado e pronto para produção
+```
+
+## Checklist antes de publicar
+
+- [ ] Um H1 único e descritivo
+- [ ] Título e meta description únicos
+- [ ] HTML semântico validado
+- [ ] Contraste AA verificado
+- [ ] Navegação por teclado testada
+- [ ] Imagens otimizadas e com dimensões definidas
+- [ ] Fontes limitadas e pré-carregadas
+- [ ] Layout estável, sem CLS
+- [ ] Teste em 320px, 375px, 768px, 1024px, 1440px e 1920px
+- [ ] Estados de loading, erro, vazio e sucesso implementados
+- [ ] CTAs com hierarquia clara
+- [ ] Links internos relevantes
+- [ ] Sitemap, robots.txt e canonical configurados
+- [ ] Dados estruturados quando fizer sentido: Organization, Product, FAQPage, BreadcrumbList ou LocalBusiness
+
+Se você me disser **o que é o seu produto, o público e a ação principal**, eu monto o prompt final do Stitch já com copy, seções, paleta, componentes e estrutura de SEO prontos para colar.

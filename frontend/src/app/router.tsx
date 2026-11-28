@@ -25,6 +25,7 @@ import { ProtectedRoute } from "@/components/routes/protected-route";
 import { RecruiterRoute } from "@/components/routes/recruiter-route";
 import { AdminRoute } from "@/components/routes/admin-route";
 import { NotFoundPage } from "@/components/routes/not-found-page";
+import { ForbiddenPage } from "@/components/routes/forbidden-page";
 import { AdminPage } from "@/features/admin/pages/admin.page";
 
 export const router = createBrowserRouter([
@@ -46,6 +47,10 @@ export const router = createBrowserRouter([
       {
         path: "/users/:userId/reviews",
         element: <PublicReviewsPage />,
+      },
+      {
+        path: "/403",
+        element: <ForbiddenPage />,
       },
     ],
   },

@@ -10,7 +10,7 @@ export function RecruiterRoute({ children }: RecruiterRouteProps) {
   const { user } = useAuth();
 
   if (user?.role !== "RECRUITER") {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/403" replace />;
   }
 
   return children;

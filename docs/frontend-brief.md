@@ -102,33 +102,29 @@ Dona Maria tem pouco tempo. O Pedro precisa ver avaliação antes de contato.
 | `/learning/:id` | Detalhe do curso | Aulas, matrícula, conclusão e emissão de certificado |
 | `/admin` | Governança | Métricas, usuários, oportunidades e configurações — com proteções de ADMIN |
 
-## 6. Direção visual sugerida
+## 6. Direção visual vigente
 
-O front atual é funcional, mas visualmente genérico (muito cinza/shadcn padrão,
-fonte Figtree, tokens quase monocromáticos). A proposta é **manter a estrutura e
-os fluxos**, mas elevar a identidade.
+O front anterior era funcional, mas visualmente genérico. A identidade agora é
+definida pelo material entregue em
+`docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md`:
+**“Praça Digital”** — acolhedora, confiável, comunitária, prática e direta.
 
-**Personalidade:** acolhedora, confiável, comunitária, moderna, prática.
-Profissional sem ser fria. Tecnologia com cara de vizinhança.
-
-**Sugestões de linguagem visual — adaptar, não obrigatório:**
-
-- Paleta com **calor e natureza**: areia/terracota suave como acento,
-  verde-água ou azul-marinho para confiança, fundo claro e amplo espaço em
-  branco. Evitar cinza industrial.
-- **Tipografia:** manter Figtree ou trocar por algo igualmente legível e
-  amigável; hierarquia forte, títulos com personalidade, texto confortável no
-  celular.
-- **Metáfora visual:** leve ideia de caminho/bússola/encontro — setas sutis,
-  linhas conectando pontos, mapa/localidade estilizada. Nada de iconografia
-  religiosa.
-- **Cards com respiro:** bordas suaves, sombra discreta, boa densidade de
-  informação sem apertar.
-- **Estados vivos:** loading, erro com retry, vazio com ação clara — todos com
-  texto em pt-BR e `role="status"`/`role="alert"`.
-- **Microinterações:** só as que ajudam (confirmação de envio, troca de status,
-  toasts). Sem animação decorativa excessiva.
-- **Dark mode:** opcional, mas se existir precisa ter contraste real.
+- **Paleta:** superfície areia `#FBF9F5`; azul-petróleo `#003441` para
+  confiança; terracota `#97472E` para calor comunitário; verde-lagoa `#003630`
+  para progresso e confirmação.
+- **Tipografia:** Instrument Serif em títulos de impacto, Instrument Sans para
+  leitura funcional e ações, Spline Sans Mono em códigos/identificadores.
+- **Forma:** cards em 16 px, botões e campos em 12 px, badges em `full`; bordas
+  sutis e sombra quase imperceptível. Sem vidro borrado.
+- **Escala:** mobile-first com 16 px de margem no celular, 24 px no tablet e
+  máximo de 1200 px no desktop; áreas de toque de 44 px.
+- **Voz:** sentence case, pt-BR humano, “Emprego”/“Serviço”, “Tenho interesse”.
+- **Metáfora:** bússola/caminho/encontro, sem conotação religiosa.
+- **Estados vivos:** loading, erro com retry e vazio com ação clara, com
+  `role="status"`/`role="alert"`.
+- **Motion:** mudanças de estado em 120 ms; entrada/saída de superfície em
+  240/160 ms; respeitar `prefers-reduced-motion`.
+- **Dark mode:** usa os mesmos nomes de token, com contraste real.
 
 **Referência mental:** menos "dashboard SaaS cinza", mais "praça digital bem
 cuidada".
@@ -181,6 +177,8 @@ cuidada".
 - Não aceitar `ADMIN` no cadastro nem criar auto promoção.
 - Não logar token/senha nem expor dados de terceiros.
 - Não quebrar as rotas atuais sem atualizar o router e os links de navegação.
+- Não tratar os mockups de cursos/certificados, moderação/denúncia ou “Minha
+  loja” como contrato: eles permanecem fora desta entrega até decisão explícita.
 
 ## 10. O que entregar de volta
 

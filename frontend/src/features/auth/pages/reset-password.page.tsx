@@ -2,8 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 
+import { AuthShell } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getApiErrorMessage } from "@/lib/api-error";
@@ -41,61 +41,57 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle as="h1" className="text-center text-2xl">
-            Nova senha
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent>
-          {!token ? (
-            <p className="text-center text-sm text-muted-foreground">
-              Link inválido. Solicite uma nova recuperação em{" "}
-              <Link to="/forgot-password" className="text-primary underline">
-                esqueci minha senha
-              </Link>
-              .
+    <AuthShell
+      title="Nova senha"
+      description="Escolha uma senha forte para voltar a acompanhar suas oportunidades."
+    >
+      {!token ? (
+        <p className="font-body text-body-md text-muted-foreground">
+          Link inválido. Solicite uma nova recuperação em{" "}
+          <Link
+            to="/forgot-password"
+            className="font-label font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            esqueci minha senha
+          </Link>
+          .
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="password">Nova senha</Label>
+            <Input
+              id="password"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            <p className="mt-1 font-body text-body-md text-muted-foreground">
+              Mínimo de 8 caracteres, com letras e números.
             </p>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password">Nova senha</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Mínimo de 8 caracteres, com letras e números.
-                </p>
-              </div>
+          </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirmar nova senha</Label>
-                <Input
-                  id="confirmPassword"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                />
-              </div>
+          <div>
+            <Label htmlFor="confirmPassword">Confirmar nova senha</Label>
+            <Input
+              id="confirmPassword"
+              type="password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+            />
+          </div>
 
-              <Button className="w-full" type="submit" disabled={isPending}>
-                {isPending ? "Salvando..." : "Salvar nova senha"}
-              </Button>
-            </form>
-          )}
-        </CardContent>
-      </Card>
-    </main>
+          <Button className="w-full" type="submit" disabled={isPending}>
+            {isPending ? "Salvando..." : "Salvar nova senha"}
+          </Button>
+        </form>
+      )}
+    </AuthShell>
   );
 }

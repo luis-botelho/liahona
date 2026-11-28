@@ -2,9 +2,13 @@ import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useSearchParams } from "react-router-dom";
 
+import { Search01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ErrorState, LoadingState } from "@/components/ui/query-state";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/query-state";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PublicOpportunityCard } from "@/features/opportunities/components/public-opportunity-card";
@@ -30,7 +34,7 @@ function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-center gap-3 pt-6">
+    <nav aria-label="Paginação" className="flex items-center justify-center gap-3 pt-6">
       <Button
         variant="outline"
         size="sm"
@@ -39,7 +43,7 @@ function Pagination({
       >
         Anterior
       </Button>
-      <span className="text-sm text-muted-foreground">
+      <span className="font-label text-label-md font-semibold text-muted-foreground tabular-nums">
         Página {page} de {totalPages}
       </span>
       <Button
@@ -50,7 +54,7 @@ function Pagination({
       >
         Próxima
       </Button>
-    </div>
+    </nav>
   );
 }
 
@@ -100,26 +104,29 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
   );
 
   return (
-    <div className="px-4 py-10 sm:px-6">
+    <div className="page-shell">
       <div className="mx-auto max-w-5xl">
         <section className="max-w-2xl">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-headline-lg-mobile sm:text-headline-lg">
             Buscar no LIA
           </h1>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-3 font-body text-body-md text-muted-foreground">
             Encontre oportunidades por palavra-chave, categoria, tipo ou
-            localização.
+            localização. Você não precisa de conta para buscar.
           </p>
         </section>
 
         <Card className="mt-8">
-          <CardContent className="pt-6">
+          <CardContent>
             <form
               onSubmit={applyFilters}
               className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
             >
               <div className="space-y-2 sm:col-span-2 lg:col-span-2">
-                <Label htmlFor="q">O que você procura?</Label>
+                <Label htmlFor="q" className="flex items-center gap-2">
+                  <HugeiconsIcon icon={Search01Icon} aria-hidden="true" className="size-4 text-[#97472E]" />
+                  O que você procura?
+                </Label>
                 <Input
                   id="q"
                   value={draft.q}
@@ -141,10 +148,10 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
                       type: event.target.value as typeof draft.type,
                     })
                   }
-                  className="flex h-10 w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm"
+                  className="h-12 w-full rounded-md border border-input bg-card px-3 font-body text-body-lg text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
                 >
                   <option value="">Todos</option>
-                  <option value="JOB">Trabalho</option>
+                  <option value="JOB">Emprego</option>
                   <option value="SERVICE">Serviço</option>
                 </select>
               </div>
@@ -184,7 +191,7 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
                       sort: event.target.value as typeof draft.sort,
                     })
                   }
-                  className="flex h-10 w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm"
+                  className="h-12 w-full rounded-md border border-input bg-card px-3 font-body text-body-lg text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
                 >
                   <option value="recent">Mais recentes</option>
                   <option value="oldest">Mais antigas</option>
@@ -207,14 +214,17 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
         </Card>
 
         <section className="py-8">
-          <h2 className="mb-4 text-xl font-semibold">
+          <h2 className="mb-1 font-headline">
             Oportunidades
             {opportunitiesQuery.data?.meta.total !== undefined && (
-              <span className="ml-2 text-sm font-normal text-muted-foreground">
+              <span className="ml-2 font-body text-body-md font-normal text-muted-foreground">
                 ({opportunitiesQuery.data.meta.total})
               </span>
             )}
           </h2>
+          <p className="mb-4 font-body text-body-md text-muted-foreground">
+            Vagas e serviços encontrados com os filtros atuais.
+          </p>
 
           {opportunitiesQuery.isPending && (
             <LoadingState>Buscando oportunidades...</LoadingState>
@@ -228,9 +238,16 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
 
           {opportunitiesQuery.isSuccess &&
             opportunitiesQuery.data.data.length === 0 && (
-              <p className="rounded-2xl border p-8 text-center text-sm text-muted-foreground">
-                Nenhuma oportunidade encontrada para esses filtros.
-              </p>
+              <EmptyState
+                title="Nenhuma oportunidade encontrada"
+                action={
+                  <Button variant="outline" onClick={clearFilters}>
+                    Limpar filtros
+                  </Button>
+                }
+              >
+                Tente outra palavra-chave, categoria ou localização.
+              </EmptyState>
             )}
 
           {opportunitiesQuery.isSuccess &&
@@ -292,12 +309,9 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
                     )}
                     <div className="flex flex-wrap gap-2">
                       {worker.skills.slice(0, 5).map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full bg-secondary px-2.5 py-0.5 text-xs"
-                        >
+                        <Badge key={skill} tone="neutral">
                           {skill}
-                        </span>
+                        </Badge>
                       ))}
                     </div>
                   </CardContent>

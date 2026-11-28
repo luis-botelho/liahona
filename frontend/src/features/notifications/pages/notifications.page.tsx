@@ -39,14 +39,12 @@ export function NotificationsPage() {
   const unreadCount = meta?.unread ?? 0;
 
   return (
-    <div className="px-4 py-10 sm:px-6">
+    <div className="page-shell">
       <div className="mx-auto max-w-3xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="my-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Notificações
-            </h1>
-            <p className="text-muted-foreground">
+            <h1>Central de notificações</h1>
+            <p className="font-body text-body-md text-muted-foreground">
               {unreadCount === 1
                 ? "1 não lida"
                 : `${unreadCount} não lidas`}

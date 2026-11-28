@@ -16,7 +16,7 @@ last-reviewed: 2026-07-18
 
 🟢 **Status**
 
-Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado.
+Implemented (2026-11-27) — publicação de vagas e serviços, edição/encerramento/remoção pelo autor e mural paginado. Redesenho visual do mural público aplicado em 2026-11-28.
 
 🏁 **Milestone**
 

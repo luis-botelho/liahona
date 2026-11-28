@@ -39,8 +39,8 @@ export function filtersToParams(filters: SearchFilters): URLSearchParams {
   return params;
 }
 
-export function searchHref(filters: SearchFilters): string {
-  const params = filtersToParams(filters);
+export function searchHref(filters: Partial<SearchFilters>): string {
+  const params = filtersToParams({ ...DEFAULT_FILTERS, ...filters });
   const query = params.toString();
   return query ? `/search?${query}` : "/search";
 }
