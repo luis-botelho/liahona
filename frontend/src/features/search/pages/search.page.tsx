@@ -9,6 +9,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   opportunityMark,
   opportunityTone,
@@ -18,6 +19,7 @@ import {
   DEFAULT_FILTERS,
   filtersFromParams,
   filtersToParams,
+  searchHref,
 } from "../lib/filters";
 import { searchOpportunities, searchWorkers } from "../services/search.service";
 import type {
@@ -120,38 +122,41 @@ function WorkerResult({ worker }: { worker: WorkerSearchResult }) {
 }
 
 function Pagination({
-  page,
+  filters,
   totalPages,
-  onChange,
 }: {
-  page: number;
+  filters: SearchFilters;
   totalPages: number;
-  onChange: (page: number) => void;
 }) {
   if (totalPages <= 1) return null;
+
+  const { page } = filters;
+  const linkClass = "button button-outline button-small";
 
   return (
     <nav
       aria-label="Paginação"
       className="results-heading"
     >
-      <button
-        className="button button-outline button-small"
-        type="button"
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-      >
-        Anterior
-      </button>
+      {page > 1 ? (
+        <Link className={linkClass} to={searchHref({ ...filters, page: page - 1 })}>
+          Anterior
+        </Link>
+      ) : (
+        <span className={`${linkClass} is-disabled`} aria-disabled="true">
+          Anterior
+        </span>
+      )}
       <span className="location-chip">Página {page} de {totalPages}</span>
-      <button
-        className="button button-outline button-small"
-        type="button"
-        disabled={page >= totalPages}
-        onClick={() => onChange(page + 1)}
-      >
-        Próxima
-      </button>
+      {page < totalPages ? (
+        <Link className={linkClass} to={searchHref({ ...filters, page: page + 1 })}>
+          Próxima
+        </Link>
+      ) : (
+        <span className={`${linkClass} is-disabled`} aria-disabled="true">
+          Próxima
+        </span>
+      )}
     </nav>
   );
 }
@@ -160,6 +165,13 @@ export function SearchPage() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const filters = filtersFromParams(searchParams);
+
+  usePageMeta({
+    title: filters.q ? `Busca por ${filters.q}` : "Buscar oportunidades",
+    description:
+      "Encontre oportunidades, habilidades e profissionais na sua região.",
+    path: searchHref(filters),
+  });
 
   // Remonta o formulário quando a URL muda, mantendo o draft sincronizado.
   return <SearchResults key={location.search} filters={filters} />;
@@ -186,10 +198,6 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSearchParams(filtersToParams({ ...draft, page: 1 }));
-  }
-
-  function changePage(page: number) {
-    setSearchParams(filtersToParams({ ...filters, page }));
   }
 
   function clearFilters() {
@@ -362,9 +370,8 @@ function SearchResults({ filters }: { filters: SearchFilters }) {
           )}
 
         <Pagination
-          page={filters.page}
+          filters={filters}
           totalPages={opportunitiesQuery.data?.meta.totalPages ?? 0}
-          onChange={changePage}
         />
       </section>
 

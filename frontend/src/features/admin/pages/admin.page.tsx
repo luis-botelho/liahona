@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import type { UserRole } from "@/contexts/auth";
 
 import {
@@ -70,6 +71,13 @@ function Pagination({
 export function AdminPage() {
   const { user: currentUser } = useAuth();
   const [tab, setTab] = useState<Tab>("users");
+
+  usePageMeta({
+    title: "Administração",
+    description: "Governança de usuários, publicações e configurações do LIA.",
+    path: "/admin",
+    indexable: false,
+  });
   const [userPage, setUserPage] = useState(1);
   const [userSearch, setUserSearch] = useState("");
   const [userRole, setUserRole] = useState<UserRole>();

@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 import { OpportunityForm } from "../components/opportunity-form";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
@@ -13,6 +14,12 @@ export function EditOpportunityPage() {
   const query = useOpportunityQuery(id);
   const navigate = useNavigate();
   const { user } = useAuth();
+
+  usePageMeta({
+    title: query.data ? `Editar ${query.data.title}` : "Editar oportunidade",
+    path: `/opportunities/${id ?? ""}/edit`,
+    indexable: false,
+  });
 
   if (query.isPending) {
     return <LoadingState>Carregando oportunidade...</LoadingState>;

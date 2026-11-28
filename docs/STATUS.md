@@ -19,14 +19,14 @@ last-reviewed: 2026-11-28
   trabalho direto.
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
-- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
-- **Frontend:** React + Vite + React Query; **17 testes**, lint sem erros e build
+- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **77 testes**, lint e build OK.
+- **Frontend:** React + Vite + React Query; **24 testes**, lint sem erros e build
   OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
-  `develop` pelo PR #66. Restam apenas 3 avisos preexistentes do React Compiler
-  em `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #66 —
-  `refactor(frontend): paridade visual com o site novo (#66)`.
-- **State:** PRs #61 a #66 mergeados em `develop`. A linha de base do MVP
+  `develop` pelo PR #66 e o formato mobile pelo PR #68. Restam apenas 3 avisos
+  preexistentes do React Compiler em `watch()` do React Hook Form.
+- **Última entrega integrada em `develop`:** PR #69 —
+  `feat(frontend): SEO, privacidade e refinamentos mobile (#69)`.
+- **State:** PRs #61 a #69 mergeados em `develop`. A linha de base do MVP
   anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
   que não viraram contrato e continuam fora de escopo até decisão explícita.
 
@@ -49,6 +49,8 @@ last-reviewed: 2026-11-28
 | #64 | Briefing de frontend para redesenho da interface |
 | #65 | Redesenho “Praça Digital” do frontend e stack local com PGlite |
 | #66 | Paridade visual com o site novo, preservando contratos e dados reais |
+| #67 | Registro do PR #66 no status e no changelog |
+| #68 | Formato mobile e telas adicionais (`/privacy`, `/recruiter`) |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -114,6 +116,40 @@ last-reviewed: 2026-11-28
   exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
   esse estado.
 
+## SEO, privacidade e refinamento mobile (PR #69)
+
+- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,
+  canonical, `robots`, Open Graph e Twitter Cards no cliente; `/login`, `/admin`,
+  painéis, perfil, aprendizado e 403/404 ficam com `noindex`. `index.html` mantém
+  metadados genéricos para o primeiro HTML. Não há `og:image` sem origem/licença
+  confirmada nem JSON-LD de vaga/curso com os contratos atuais.
+- **Rastreabilidade:** títulos e “Ver detalhes” dos cards são `<a href>` também no
+  mobile (a prévia abre com `preventDefault`); paginação da busca virou `<Link>`.
+  O mural mostra todas as oportunidades devolvidas pela API, sem contador fixo.
+- **Acessibilidade mobile:** âncoras com foco/rolagem (`useHashFocus`), `<h1>` na
+  confirmação do certificado, alvos de toque ≥44 px e piso de 11–12 px nos
+  textos de apoio das áreas principais. Micro-rótulos decorativos do CSS
+  portado podem permanecer abaixo de 11 px.
+- **QA headless (375×812):** 19 rotas e fluxos de prévia/ância LGPD sem
+  overflow horizontal, sem título ou canonical ausentes e sem erros de console
+  (exceto o 404 esperado em `/certificates/INVALID`).
+- **Privacidade:** o aviso de `/privacy` descreve a visibilidade real do perfil
+  (busca por recrutadores quando ativada, WhatsApp só com `whatsappOptIn`);
+  botões de exportar/excluir são links que chegam ao painel na própria página.
+  O painel mostra consentimentos de worker e recrutador e consulta apenas o
+  perfil correspondente ao papel. Cadastro com e-mail existente usa mensagem
+  genérica (409), e `returnTo` não carrega termos de busca.
+- **Governança:** `POST /account/delete` rejeita `ADMIN` (regra pura testada), e
+  o painel oculta a autoexclusão para esse papel. A documentação de exportação
+  esclarece que identificadores opacos e comentários de terceiros podem aparecer
+  no JSON — sem e-mail ou senha de outras pessoas.
+- **Download:** a URL temporária do JSON/currículo é revogada com atraso para não
+  cancelar o download no Safari mobile.
+- **Pendente (decisão):** host canônico, `sitemap.xml` dinâmico, prerender/SSR e
+  previews sociais por rota dependem de deploy/ADR. `robots.txt` já existe em
+  `frontend/public/` e será ajustado ao host definitivo. Conformidade jurídica,
+  canal do titular e retenção seguem como `[BLOQUEIO]`. Nada mudou em ADR-019.
+
 ## Handoff para a próxima IA
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
@@ -123,10 +159,11 @@ Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
 `components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
 código + API documentada.**
 
-- **Base da entrega atual:** a #65 entregou o primeiro redesenho e a #66 trocou
-  shells, tokens, classes e copy pelo CSS do `o site novo/`, mantendo rotas,
-  hooks, mutations, guards e estados reais. O CSS portado está em
-  `frontend/src/styles/site.css` e é importado depois de `index.css` em
+- **Base da entrega atual:** a #65 entregou o primeiro redesenho, a #66 trocou
+  shells, tokens, classes e copy pelo CSS do `o site novo/` e a #68 completou o
+  formato mobile com navegação inferior, bottom sheet e rotas adicionais —
+  sempre mantendo rotas, hooks, mutations, guards e estados reais. O CSS portado
+  está em `frontend/src/styles/site.css` e é importado depois de `index.css` em
   `main.tsx`.
 - **Regras de conversão:** nunca trazer dados de demonstração, contadores
   (`03`, `65%`, `02/08/36`, `4,8/12`), estados “salvo/interesse registrado” ou
@@ -201,7 +238,7 @@ código + API documentada.**
 ## Como validar
 
 ```sh
-cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate \
+cd backend && DATABASE_URL='postgresql://localhost:5432/lia' npx prisma generate \
   && npm run lint && npm test && npm run build
 cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check

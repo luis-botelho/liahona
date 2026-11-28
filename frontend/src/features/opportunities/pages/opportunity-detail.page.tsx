@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { useReviewsQuery } from "@/features/reviews/hooks/use-reviews";
 import { safeExternalHref } from "@/lib/safe-url";
 
@@ -67,6 +68,15 @@ export function OpportunityDetailPage() {
   const authorReviews = useReviewsQuery(query.data?.author.id);
 
   const opportunity = query.data;
+
+  usePageMeta({
+    title: opportunity?.title ?? "Oportunidade",
+    description: opportunity
+      ? `${opportunity.description}${opportunity.location ? ` · ${opportunity.location}` : ""}`
+      : undefined,
+    path: `/opportunities/${id ?? ""}`,
+  });
+
   const applied = (opportunity?.hasApplied ?? false) || appliedAtRuntime;
   const isOwnerRecruiter = Boolean(
     opportunity && user && opportunity.author.id === user.id,

@@ -10,11 +10,12 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { BrandMark } from "@/components/layout/brand-mark";
 import { MobileTabBar, type MobileTab } from "@/components/layout/mobile-tab-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { useHashFocus } from "@/hooks/use-hash-focus";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useUnreadCountQuery } from "@/features/notifications/hooks/use-notifications";
 import { cn } from "@/lib/utils";
@@ -48,15 +49,12 @@ function NavItem({
 export function PublicLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const unread = useUnreadCountQuery(Boolean(user));
   const unreadCount = unread.data ?? 0;
 
-  useEffect(() => {
-    mainRef.current?.focus();
-  }, [location.pathname]);
+  useHashFocus(mainRef);
 
   useEffect(() => {
     if (!menuOpen) return;

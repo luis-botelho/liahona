@@ -151,6 +151,18 @@ Sempre que aplicável.
  - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
  - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
 
+### SEO, privacidade e refinamento mobile (28/11) — PR #69
+
+- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`.
+- **Added:** `useHashFocus` para foco/rolagem de âncoras, regra pura `canDeleteOwnAccount` no backend e testes de SEO, erro de API e exclusão de ADMIN.
+- **Changed:** cards do mural mantêm `<a href>` no mobile (prévia abre com `preventDefault` apenas para clique simples); paginação da busca usa `<Link>`; mural exibe todas as oportunidades retornadas, sem limite fixo de 5.
+- **Changed:** `/privacy` descreve a visibilidade real do perfil e leva ao painel LGPD na própria página; painel mostra consentimentos de worker/recrutador e só consulta o perfil do papel atual.
+- **Changed:** `returnTo` não preserva parâmetros de busca; cadastro mascara erro 409 para não confirmar e-mail de terceiro; download de JSON/currículo revoga a URL temporária com atraso (Safari mobile).
+- **Fixed:** `<h1>` no certificado emitido, avatar sem `aria-hidden` no perfil público, metadados `noindex` em rotas privadas/403/404, alvos de toque ≥44 px e piso de 11–12 px nos textos de apoio do mobile (micro-rótulos decorativos não foram forçados).
+- **Security:** `POST /account/delete` rejeita `ADMIN` e a UI oculta a ação; documentação de exportação deixa de afirmar que não há dados de terceiros (há identificadores opacos e comentários, nunca e-mail/senha). ADR-019, papéis e contratos da API permanecem intactos.
+- **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; backend `npm run lint`, `npm test` (77/77) e build OK; `git diff --check` e índice RAG com `--check` OK. QA headless em 375×812 cobriu 19 rotas e os fluxos de prévia/ância, sem overflow, títulos/canonical ausentes ou erros de console inesperados.
+- **Não feito:** `og:image`, JSON-LD de vaga/curso, `sitemap.xml`, prerender/SSR e PWA — dependem de origem/licença, host de deploy ou ADR própria.
+
 ---
 
 # [0.1.2] - 2026-07-11

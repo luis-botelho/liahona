@@ -1,6 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
@@ -18,13 +17,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useMobileViewport } from "@/hooks/use-mobile";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { searchHref } from "@/features/search/lib/filters";
 
 import { OpportunityPreviewSheet } from "../components/opportunity-preview-sheet";
 import { PublicOpportunityCard } from "../components/public-opportunity-card";
 import { useOpportunitiesQuery } from "../hooks/use-opportunities-query";
 
-const PAGE_SIZE = 5;
 const NO_OPPORTUNITIES: never[] = [];
 
 export function PublicFeedPage() {
@@ -32,10 +31,16 @@ export function PublicFeedPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [term, setTerm] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const isMobile = useMobileViewport();
   const activePreviewId = isMobile ? previewId : null;
+
+  usePageMeta({
+    title: "Oportunidades perto de você",
+    description:
+      "Encontre empregos, serviços e conexões na sua região sem precisar criar uma conta.",
+    path: "/",
+  });
 
   const opportunities = query.data ?? NO_OPPORTUNITIES;
   const categories = useMemo(
@@ -298,27 +303,14 @@ export function PublicFeedPage() {
               )}
 
               {query.isSuccess &&
-                opportunities
-                  .slice(0, visibleCount)
-                  .map((opportunity) => (
-                    <PublicOpportunityCard
-                      key={opportunity.id}
-                      opportunity={opportunity}
-                      onPreview={isMobile ? setPreviewId : undefined}
-                    />
-                  ))}
+                opportunities.map((opportunity) => (
+                  <PublicOpportunityCard
+                    key={opportunity.id}
+                    opportunity={opportunity}
+                    onPreview={isMobile ? setPreviewId : undefined}
+                  />
+                ))}
             </div>
-
-            {query.isSuccess && opportunities.length > visibleCount && (
-              <button
-                className="load-more"
-                type="button"
-                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-              >
-                Ver mais oportunidades{" "}
-                <ArrowDownRight size={15} aria-hidden="true" />
-              </button>
-            )}
           </div>
 
           <aside className="sidebar">

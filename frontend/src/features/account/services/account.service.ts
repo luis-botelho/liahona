@@ -1,3 +1,4 @@
+import { downloadBlob } from "@/lib/download";
 import { api } from "@/services/api";
 
 interface ApiResponse<T> {
@@ -14,14 +15,7 @@ export async function exportMyData(): Promise<void> {
     type: "application/json",
   });
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "meus-dados-lia.json";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, "meus-dados-lia.json");
 }
 
 export async function deleteMyAccount(): Promise<void> {

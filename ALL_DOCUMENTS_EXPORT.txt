@@ -4222,10 +4222,19 @@ O certificado só é emitido quando todas as aulas do curso são concluídas. O 
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
 | GET | `/account/data` | Autenticado | Exporta todos os dados do usuário (direito de acesso/portabilidade): perfil, oportunidades, candidaturas, inscrições e certificados |
-| POST | `/account/delete` | Autenticado | Exclui a conta e os dados associados (direito ao esquecimento); oportunidades publicadas, aplicações, inscrições e certificados são removidos em cascata |
+| POST | `/account/delete` | Autenticado (exceto `ADMIN`) | Exclui a conta e os dados associados (direito ao esquecimento); oportunidades publicadas, aplicações, inscrições e certificados são removidos em cascata. Contas `ADMIN` usam o fluxo de governança `/admin/users` para não remover o último administrador |
 | PUT | `/account/avatar` | Autenticado | Define ou remove (`null`) a URL http(s) da foto de perfil |
 
-Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador.
+`GET /account/data` devolve o perfil, oportunidades, candidaturas, inscrições,
+cursos, certificados, avaliações escritas/recebidas e notificações do titular.
+Não inclui e-mail ou senha de terceiros; candidaturas de recrutador e avaliações
+recebidas podem conter identificadores opacos e comentários escritos por outras
+pessoas, que fazem parte do histórico do titular.
+
+Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para
+recrutadores no perfil de trabalhador; o WhatsApp do recrutador também depende de
+`whatsappOptIn`. O painel LGPD do frontend mostra o estado de ambos sem alterar o
+contrato.
 
 ## Administração (ADMIN)
 
@@ -4683,6 +4692,18 @@ Sempre que aplicável.
  - **Fixed:** busca de profissionais não quebra mais quando o nome volta vazio da API.
  - **Security:** nada de PWA, service worker, app nativo, “Minha loja”, moderação, auditoria ou chat foi introduzido; nenhum dado ou contador simulado foi copiado do protótipo.
  - **Validação:** `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (19/19) e `npm run build` OK no frontend.
+
+### SEO, privacidade e refinamento mobile (28/11) — PR #69
+
+- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`.
+- **Added:** `useHashFocus` para foco/rolagem de âncoras, regra pura `canDeleteOwnAccount` no backend e testes de SEO, erro de API e exclusão de ADMIN.
+- **Changed:** cards do mural mantêm `<a href>` no mobile (prévia abre com `preventDefault` apenas para clique simples); paginação da busca usa `<Link>`; mural exibe todas as oportunidades retornadas, sem limite fixo de 5.
+- **Changed:** `/privacy` descreve a visibilidade real do perfil e leva ao painel LGPD na própria página; painel mostra consentimentos de worker/recrutador e só consulta o perfil do papel atual.
+- **Changed:** `returnTo` não preserva parâmetros de busca; cadastro mascara erro 409 para não confirmar e-mail de terceiro; download de JSON/currículo revoga a URL temporária com atraso (Safari mobile).
+- **Fixed:** `<h1>` no certificado emitido, avatar sem `aria-hidden` no perfil público, metadados `noindex` em rotas privadas/403/404, alvos de toque ≥44 px e piso de 11–12 px nos textos de apoio do mobile (micro-rótulos decorativos não foram forçados).
+- **Security:** `POST /account/delete` rejeita `ADMIN` e a UI oculta a ação; documentação de exportação deixa de afirmar que não há dados de terceiros (há identificadores opacos e comentários, nunca e-mail/senha). ADR-019, papéis e contratos da API permanecem intactos.
+- **Validação:** frontend `npm run lint` (0 erros; 3 avisos preexistentes), `npm test` (24/24) e `npm run build` OK; backend `npm run lint`, `npm test` (77/77) e build OK; `git diff --check` e índice RAG com `--check` OK. QA headless em 375×812 cobriu 19 rotas e os fluxos de prévia/ância, sem overflow, títulos/canonical ausentes ou erros de console inesperados.
+- **Não feito:** `og:image`, JSON-LD de vaga/curso, `sitemap.xml`, prerender/SSR e PWA — dependem de origem/licença, host de deploy ou ADR própria.
 
 ---
 
@@ -6998,7 +7019,9 @@ Implementado (ADR-024):
 - [x] `devToken` apenas com `ENABLE_DEV_RESET_TOKEN=true` e fora de produção
 - [x] Bootstrap de ADMIN por script (ADR-021); cadastro nunca aceita `ADMIN`
 - [x] Consentimento para WhatsApp de worker e recrutador; telefone mascarado em logs
-- [x] Exportação LGPD sem dados de terceiros
+- [x] Exportação LGPD sem credenciais de terceiros (pode conter identificadores opacos e comentários de outras pessoas no histórico do titular)
+- [x] Autoexclusão bloqueada para `ADMIN`; remoção segue o fluxo de governança
+- [x] Cadastro mascara conflito de e-mail e `returnTo` não preserva termos de busca
 - [x] Auditoria de ações ADMIN nos logs
 - [x] CI com Postgres efêmero, migrations, seed, bootstrap e auditoria de dependências
 - [x] Frontend sem advisories `high`/`critical` (Vitest 5, Zod 4.6.7, override de Zod; CI falha em `high`)
@@ -7008,6 +7031,8 @@ Pendente / monitorado:
 
 - [ ] Provedor de e-mail real para recuperação de senha
 - [ ] Tabela de consentimento com data/fonte (hoje há apenas booleans)
+- [ ] Host canônico e `sitemap.xml` definidos com o deploy (hoje há `robots.txt` e canonical relativo no cliente)
+- [ ] Prerender/SSR se previews sociais por rota virarem requisito (decisão com custo)
 - [ ] 3 advisories `high` na cadeia de ferramentas Prisma 7 (sem `critical`)
 - [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
 - [ ] Um token ativo por usuário no reset de senha não é serializado sob concorrência; impacto limitado porque o consumo é atômico
@@ -8499,14 +8524,14 @@ last-reviewed: 2026-11-28
   trabalho direto.
 - **Estado do MVP:** completo. Todas as 9 epics marcadas como implementadas em
   `docs/epics/`. Issues #1–#12, #25 e #30 fechadas com evidência.
-- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **75 testes**, lint e build OK.
-- **Frontend:** React + Vite + React Query; **17 testes**, lint sem erros e build
+- **Backend:** Fastify 5 + Prisma 7 + PostgreSQL (PGlite no dev local); **77 testes**, lint e build OK.
+- **Frontend:** React + Vite + React Query; **24 testes**, lint sem erros e build
   OK. O redesenho para paridade visual com o `o site novo/` foi integrado em
-  `develop` pelo PR #66. Restam apenas 3 avisos preexistentes do React Compiler
-  em `watch()` do React Hook Form.
-- **Última entrega integrada em `develop`:** PR #66 —
-  `refactor(frontend): paridade visual com o site novo (#66)`.
-- **State:** PRs #61 a #66 mergeados em `develop`. A linha de base do MVP
+  `develop` pelo PR #66 e o formato mobile pelo PR #68. Restam apenas 3 avisos
+  preexistentes do React Compiler em `watch()` do React Hook Form.
+- **Última entrega integrada em `develop`:** PR #69 —
+  `feat(frontend): SEO, privacidade e refinamentos mobile (#69)`.
+- **State:** PRs #61 a #69 mergeados em `develop`. A linha de base do MVP
   anterior é `cd121f1` (#60). O material `docs/frontDoFront/` traz intenções
   que não viraram contrato e continuam fora de escopo até decisão explícita.
 
@@ -8529,6 +8554,8 @@ last-reviewed: 2026-11-28
 | #64 | Briefing de frontend para redesenho da interface |
 | #65 | Redesenho “Praça Digital” do frontend e stack local com PGlite |
 | #66 | Paridade visual com o site novo, preservando contratos e dados reais |
+| #67 | Registro do PR #66 no status e no changelog |
+| #68 | Formato mobile e telas adicionais (`/privacy`, `/recruiter`) |
 
 ## Entregas #61 a #64 (mergeadas em `develop`)
 
@@ -8594,6 +8621,40 @@ last-reviewed: 2026-11-28
   exigindo decisão/ADR própria; a meta `theme-color` no `index.html` não altera
   esse estado.
 
+## SEO, privacidade e refinamento mobile (PR #69)
+
+- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,
+  canonical, `robots`, Open Graph e Twitter Cards no cliente; `/login`, `/admin`,
+  painéis, perfil, aprendizado e 403/404 ficam com `noindex`. `index.html` mantém
+  metadados genéricos para o primeiro HTML. Não há `og:image` sem origem/licença
+  confirmada nem JSON-LD de vaga/curso com os contratos atuais.
+- **Rastreabilidade:** títulos e “Ver detalhes” dos cards são `<a href>` também no
+  mobile (a prévia abre com `preventDefault`); paginação da busca virou `<Link>`.
+  O mural mostra todas as oportunidades devolvidas pela API, sem contador fixo.
+- **Acessibilidade mobile:** âncoras com foco/rolagem (`useHashFocus`), `<h1>` na
+  confirmação do certificado, alvos de toque ≥44 px e piso de 11–12 px nos
+  textos de apoio das áreas principais. Micro-rótulos decorativos do CSS
+  portado podem permanecer abaixo de 11 px.
+- **QA headless (375×812):** 19 rotas e fluxos de prévia/ância LGPD sem
+  overflow horizontal, sem título ou canonical ausentes e sem erros de console
+  (exceto o 404 esperado em `/certificates/INVALID`).
+- **Privacidade:** o aviso de `/privacy` descreve a visibilidade real do perfil
+  (busca por recrutadores quando ativada, WhatsApp só com `whatsappOptIn`);
+  botões de exportar/excluir são links que chegam ao painel na própria página.
+  O painel mostra consentimentos de worker e recrutador e consulta apenas o
+  perfil correspondente ao papel. Cadastro com e-mail existente usa mensagem
+  genérica (409), e `returnTo` não carrega termos de busca.
+- **Governança:** `POST /account/delete` rejeita `ADMIN` (regra pura testada), e
+  o painel oculta a autoexclusão para esse papel. A documentação de exportação
+  esclarece que identificadores opacos e comentários de terceiros podem aparecer
+  no JSON — sem e-mail ou senha de outras pessoas.
+- **Download:** a URL temporária do JSON/currículo é revogada com atraso para não
+  cancelar o download no Safari mobile.
+- **Pendente (decisão):** host canônico, `sitemap.xml` dinâmico, prerender/SSR e
+  previews sociais por rota dependem de deploy/ADR. `robots.txt` já existe em
+  `frontend/public/` e será ajustado ao host definitivo. Conformidade jurídica,
+  canal do titular e retenção seguem como `[BLOQUEIO]`. Nada mudou em ADR-019.
+
 ## Handoff para a próxima IA
 
 Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
@@ -8603,10 +8664,11 @@ Antes de mexer no front, leia nesta ordem: `AGENTS.md`, este `STATUS.md`,
 `components/`); os 27 HTMLs antigos são referência secundária. **Contrato é o
 código + API documentada.**
 
-- **Base da entrega atual:** a #65 entregou o primeiro redesenho e a #66 trocou
-  shells, tokens, classes e copy pelo CSS do `o site novo/`, mantendo rotas,
-  hooks, mutations, guards e estados reais. O CSS portado está em
-  `frontend/src/styles/site.css` e é importado depois de `index.css` em
+- **Base da entrega atual:** a #65 entregou o primeiro redesenho, a #66 trocou
+  shells, tokens, classes e copy pelo CSS do `o site novo/` e a #68 completou o
+  formato mobile com navegação inferior, bottom sheet e rotas adicionais —
+  sempre mantendo rotas, hooks, mutations, guards e estados reais. O CSS portado
+  está em `frontend/src/styles/site.css` e é importado depois de `index.css` em
   `main.tsx`.
 - **Regras de conversão:** nunca trazer dados de demonstração, contadores
   (`03`, `65%`, `02/08/36`, `4,8/12`), estados “salvo/interesse registrado” ou
@@ -8681,7 +8743,7 @@ código + API documentada.**
 ## Como validar
 
 ```sh
-cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate \
+cd backend && DATABASE_URL='postgresql://localhost:5432/lia' npx prisma generate \
   && npm run lint && npm test && npm run build
 cd ../frontend && npm run lint && npm test && npm run build
 cd .. && node scripts/build-knowledge-index.mjs --check
@@ -14616,16 +14678,19 @@ autoritativa de contrato de API nem de estado do código.
 
 A PR #65 entregou a primeira reformulação visual e a PR #66 trocou casca,
 tokens, classes e copy pelo CSS do `o site novo/` sem alterar contratos de API.
-A entrega seguinte adapta esse mesmo visual ao formato mobile (navegação
-inferior pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre
-as rotas que antes eram apenas aliases. O que restou está separado abaixo para
-impedir que intenção de protótipo vire promessa de produto.
+A PR #68 adapta esse mesmo visual ao formato mobile (navegação inferior
+pública, `safe-area`, `dvh`, bottom sheet de prévia no mural) e abre as rotas que
+antes eram apenas aliases. O PR #69 refina metadata por
+rota, rastreabilidade dos cards/paginação, alvos de toque e o texto de
+privacidade para descrever a visibilidade real do perfil. O que restou está
+separado abaixo para impedir que intenção de protótipo vire promessa de produto.
 
 | Situação | Itens | Como proceder |
 |---|---|---|
 | **Aplicado** | Feed com hero/trust strip/filtros/cards laterais, busca avançada, detalhe com “Tenho interesse” e modal de WhatsApp, casca de auth, sidebar workspace e navegação inferior mobile, dashboards, candidaturas, notificações, perfil, interessados, admin/learning e estados 403/404/erro/vazio. | Não refazer. Revisar apenas se houver regressão ou decisão nova. |
 | **Rotas do protótipo** | `/recruiter`, `/recruiter/profile` e `/privacy` agora têm página própria. | Continuam sem contrato novo: reaproveitam dashboard, perfil de `RECRUITER` e painel LGPD reais. Não viraram “empresas separadas”. |
 | **Formato mobile** | Navegação inferior nas áreas pública e autenticada, prévia em bottom sheet no mural, `safe-area`, `dvh` e alvos de 44 px. | Mesma identidade do `o site novo/`; sem PWA, service worker ou app nativo sem ADR. |
+| **SEO/LGPD aplicados** | Metadata por rota sem `og:image` inventado, links rastreáveis no mural/busca, `robots.txt`, aviso de privacidade alinhado à API, ADMIN fora da autoexclusão. | Canonical host, `sitemap.xml` e prerender seguem dependendo de deploy/ADR; não afirmar conformidade jurídica. |
 | **Pendente, exige decisão** | “Minha loja”, fila de moderação/denúncias, auditoria consultável, autorização/expiração/verificação de vagas externas, notificação “Certificado disponível”. | Não implementar fachada: definir contrato, papéis, responsável e base legal primeiro. |
 | **Condicionado a licença** | Imagem editorial de abertura do mural. | Usar apenas asset com origem e licença confirmadas; não copiar URL do protótipo. |
 

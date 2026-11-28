@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Compass, UserRound } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { AvatarPanel } from "@/features/account/components/avatar-panel";
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
 import { NotificationPreferencesPanel } from "@/features/notifications/components/notification-preferences-panel";
@@ -138,8 +139,8 @@ function PrivacyAside() {
       <span className="privacy-icon"><UserRound size={17} aria-hidden="true" /></span>
       <h3>Você no controle</h3>
       <p>
-        Seu perfil não é público na internet. Contratantes só veem informações
-        relevantes quando você demonstra interesse numa oportunidade.
+        Você escolhe o que mostrar no perfil. Seu WhatsApp só aparece com sua
+        autorização, e você pode exportar ou excluir seus dados quando quiser.
       </p>
       <a href="#privacy-lgpd">
         Entenda seus dados <ArrowRight size={13} aria-hidden="true" />
@@ -150,6 +151,17 @@ function PrivacyAside() {
 
 export function ProfilePage() {
   const { user, refreshUser } = useAuth();
+  const location = useLocation();
+  const isRecruiterArea = location.pathname.startsWith("/recruiter");
+
+  usePageMeta({
+    title: isRecruiterArea ? "Perfil da empresa" : "Meu perfil profissional",
+    description: isRecruiterArea
+      ? "Apresente sua organização e ajuste suas preferências de contato."
+      : "Conte sua trajetória e escolha o que mostrar às pessoas da comunidade.",
+    path: location.pathname,
+    indexable: false,
+  });
 
   if (!user) return null;
 

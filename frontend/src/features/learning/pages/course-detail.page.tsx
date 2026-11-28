@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { safeExternalHref } from "@/lib/safe-url";
 
 import {
@@ -29,6 +30,13 @@ export function CourseDetailPage() {
 
   const isWorker = user?.role === "WORKER";
   const data = course.data;
+
+  usePageMeta({
+    title: course.data?.title ?? "Curso",
+    description: course.data?.description,
+    path: `/learning/${id}`,
+    indexable: false,
+  });
   const externalHref = safeExternalHref(data?.externalUrl ?? "");
 
   async function handleEnroll() {

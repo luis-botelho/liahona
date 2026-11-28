@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /applications
+Disallow: /dashboard
+Disallow: /forgot-password
+Disallow: /learning
+Disallow: /login
+Disallow: /notifications
+Disallow: /profile
+Disallow: /recruiter
+Disallow: /register
+Disallow: /reset-password

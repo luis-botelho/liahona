@@ -1692,7 +1692,7 @@
           "id": "docs-10-api#account-privacy-lgpd",
           "level": 2,
           "heading": "Account & Privacy (LGPD)",
-          "excerpt": "Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador."
+          "excerpt": "`GET /account/data` devolve o perfil, oportunidades, candidaturas, inscrições,"
         },
         {
           "id": "docs-10-api#administracao-admin",
@@ -1825,6 +1825,12 @@
           "level": 3,
           "heading": "Paridade visual com o site novo (28/11) — PR #66",
           "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
+        },
+        {
+          "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-pr-69",
+          "level": 3,
+          "heading": "SEO, privacidade e refinamento mobile (28/11) — PR #69",
+          "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
         },
         {
           "id": "docs-12-changelog#added",
@@ -3392,6 +3398,12 @@
           "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
         },
         {
+          "id": "docs-status#seo-privacidade-e-refinamento-mobile-pr-69",
+          "level": 2,
+          "heading": "SEO, privacidade e refinamento mobile (PR #69)",
+          "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
+        },
+        {
           "id": "docs-status#handoff-para-a-proxima-ia",
           "level": 2,
           "heading": "Handoff para a próxima IA",
@@ -3419,7 +3431,7 @@
           "id": "docs-status#como-validar",
           "level": 2,
           "heading": "Como validar",
-          "excerpt": "cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate \\"
+          "excerpt": "cd backend && DATABASE_URL='postgresql://localhost:5432/lia' npx prisma generate \\"
         },
         {
           "id": "docs-status#related-documents",
@@ -9850,7 +9862,7 @@
       "path": "docs/10-api.md",
       "heading": "Account & Privacy (LGPD)",
       "level": 2,
-      "excerpt": "Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador."
+      "excerpt": "`GET /account/data` devolve o perfil, oportunidades, candidaturas, inscrições,"
     },
     {
       "id": "docs-10-api#administracao-admin",
@@ -9971,6 +9983,14 @@
       "heading": "Paridade visual com o site novo (28/11) — PR #66",
       "level": 3,
       "excerpt": "- **Added:** fonte visual autoritativa versionada em `docs/frontDoFront/o site novo/` e CSS portado para `frontend/src/styles/site.css`, com Arial/Georgia, azul-petróleo, terracota e verde do protótipo; `lucide-react` passa a compor os ícones."
+    },
+    {
+      "id": "docs-12-changelog#seo-privacidade-e-refinamento-mobile-28-11-pr-69",
+      "documentId": "docs-12-changelog",
+      "path": "docs/12-changelog.md",
+      "heading": "SEO, privacidade e refinamento mobile (28/11) — PR #69",
+      "level": 3,
+      "excerpt": "- **Added:** `usePageMeta`/`lib/seo.ts` com título, descrição, canonical, `robots`, Open Graph e Twitter Cards por rota; metadados genéricos no `index.html` e `robots.txt` em `frontend/public/`."
     },
     {
       "id": "docs-12-changelog#added",
@@ -11597,6 +11617,14 @@
       "excerpt": "- **Navegação:** as áreas pública e autenticada usam navegação inferior mobile."
     },
     {
+      "id": "docs-status#seo-privacidade-e-refinamento-mobile-pr-69",
+      "documentId": "docs-status",
+      "path": "docs/STATUS.md",
+      "heading": "SEO, privacidade e refinamento mobile (PR #69)",
+      "level": 2,
+      "excerpt": "- **Metadata por rota:** `usePageMeta`/`lib/seo.ts` aplicam `title`, `description`,"
+    },
+    {
       "id": "docs-status#handoff-para-a-proxima-ia",
       "documentId": "docs-status",
       "path": "docs/STATUS.md",
@@ -11634,7 +11662,7 @@
       "path": "docs/STATUS.md",
       "heading": "Como validar",
       "level": 2,
-      "excerpt": "cd backend && DATABASE_URL='postgresql://user:password@localhost:5432/lia' npx prisma generate \\"
+      "excerpt": "cd backend && DATABASE_URL='postgresql://localhost:5432/lia' npx prisma generate \\"
     },
     {
       "id": "docs-status#related-documents",
@@ -15359,7 +15387,7 @@
   ],
   "stats": {
     "documents": 137,
-    "sections": 897,
+    "sections": 899,
     "implemented": 10,
     "planned": 0
   }

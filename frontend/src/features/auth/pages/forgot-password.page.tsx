@@ -6,6 +6,7 @@ import { AuthShell } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { getApiErrorMessage } from "@/lib/api-error";
 
 import { forgotPassword } from "../services/auth.service";
@@ -15,6 +16,13 @@ export function ForgotPasswordPage() {
   const [sent, setSent] = useState(false);
   const [devToken, setDevToken] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+
+  usePageMeta({
+    title: "Recuperar senha",
+    description: "Solicite um link para redefinir o acesso à sua conta LIA.",
+    path: "/forgot-password",
+    indexable: false,
+  });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

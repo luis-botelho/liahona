@@ -42,7 +42,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !isAuthEndpoint(url)) {
       clearSession();
 
-      const current = `${window.location.pathname}${window.location.search}`;
+      // Evita carregar parâmetros de busca no returnTo (podem conter termos pessoais).
+      const current = window.location.pathname;
       const isPublicAuthPage =
         current.startsWith("/login") ||
         current.startsWith("/register") ||

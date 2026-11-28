@@ -2,10 +2,18 @@ import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 import { OpportunityForm } from "../components/opportunity-form";
 
 export function NewOpportunityPage() {
+  usePageMeta({
+    title: "Publicar oportunidade",
+    description: "Descreva uma vaga ou serviço para a comunidade LIA.",
+    path: "/opportunities/new",
+    indexable: false,
+  });
+
   return (
     <>
       <div className="screen-heading">

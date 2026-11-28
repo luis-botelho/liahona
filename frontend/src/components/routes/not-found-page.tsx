@@ -2,8 +2,16 @@ import { Link } from "react-router-dom";
 import { Compass } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 export function NotFoundPage() {
+  usePageMeta({
+    title: "Página não encontrada",
+    description: "O endereço acessado não existe ou não está mais disponível.",
+    indexable: false,
+    robots: "noindex, follow",
+  });
+
   return (
     <main
       id="main-content"
