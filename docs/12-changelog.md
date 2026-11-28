@@ -5,7 +5,7 @@ area: product
 tags: [product, 12-changelog]
 used-by: [analysis, development, review]
 priority: medium
-last-reviewed: 2026-07-18
+last-reviewed: 2026-11-28
 ---
 
 # 📜 Changelog
@@ -115,6 +115,19 @@ Sempre que aplicável.
 - **Changed:** dependências do frontend atualizadas (Vitest 5, Zod 4.6.7 com override, Vite 8.4, React Router 7.18.7); nenhum advisory `high`/`critical` restante no frontend.
 - **Changed:** Vitest 5 no backend (0 advisories `critical`) e `vitest.config.ts` restringindo testes a `src/**/*.test.ts`; restam 3 advisories `high` aceitos na cadeia Prisma 7.
 - **Added:** `docs/frontend-brief.md` com a essência do produto, personas, rotas, direção visual, regras de acessibilidade/consentimento, restrições técnicas e prompt resumido para redesenhar o frontend.
+
+### Reformulação do front e stack local (28/11) — PR #65
+
+- **Added:** handoff para outras IAs em `docs/STATUS.md` e
+  `docs/frontDoFront/README.md`, separando o que já foi aplicado dos ajustes
+  visuais pendentes e das funcionalidades que exigem contrato/decisão.
+- **Added:** `npm run dev:local` no backend — PGlite com protocolo Postgres, migrações, seed e API locais sem Docker (ADR-025); `PORT` configurável.
+- **Added:** tokens do design system “Praça Digital” (areia, azul-petróleo, terracota, verde-lagoa; Instrument Serif/Sans e Spline Sans Mono), mobile-first real, menu responsivo, rodapé, página 403 e `EmptyState`.
+- **Added:** material completo em `docs/frontDoFront/`: `CONTEXTO_IA_LIAHONA.txt`, `pi.txt` e 27 mockups HTML, com README que separa referência visual de contrato implementado.
+- **Changed:** feed inicial com herói, busca simples e atalhos para empregos/serviços; cópia pt-BR uniformizada (“Emprego”, “Criar conta”, “Candidatura enviada”, “Habilidades”).
+- **Changed:** botões, campos e cards com raios de 12/16 px, áreas de toque de 44 px e estados de erro/vazio padronizados.
+- **Changed:** riscos de LGPD, menores, moderação, `localStorage` vs cookie HttpOnly e Tailwind vs Sass registrados como `[ALERTA]`/`[BLOQUEIO]`; cursos, certificados e “Minha loja” permanecem fora desta entrega por falta de contrato.
+- **Security:** auditoria de segredos no histórico completo sem achados de alta confiança; `.gitignore` endurecido; `JWT_SECRET` do CI gerado em tempo de execução; nenhum segredo local versionado.
 
 ---
 

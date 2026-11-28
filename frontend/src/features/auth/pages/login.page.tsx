@@ -1,6 +1,6 @@
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { getSafeReturnTo, buildReturnToHref } from "@/lib/return-to";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { LoginForm } from "../components/login-form";
@@ -16,28 +16,21 @@ export function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle as="h1" className="text-center text-2xl">
-            Entrar no LIA
-          </CardTitle>
-        </CardHeader>
+    <AuthShell
+      title="Entrar no LIA"
+      description="Sua conta deixa o LIA trabalhar por você: candidaturas, perfil e avisos de oportunidades."
+    >
+      <LoginForm returnTo={returnTo} />
 
-        <CardContent>
-          <LoginForm returnTo={returnTo} />
-
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            Não tem conta?{" "}
-            <Link
-              to={registerHref}
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Criar perfil
-            </Link>
-          </p>
-        </CardContent>
-      </Card>
-    </main>
+      <p className="mt-5 text-center font-body text-body-md text-muted-foreground">
+        Não tem conta?{" "}
+        <Link
+          to={registerHref}
+          className="font-label font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Criar conta
+        </Link>
+      </p>
+    </AuthShell>
   );
 }

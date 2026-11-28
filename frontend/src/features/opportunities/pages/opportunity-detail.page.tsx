@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
+import { ArrowLeft02Icon, CheckmarkCircle02Icon, Location01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -9,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ErrorState, LoadingState } from "@/components/ui/query-state";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { useApplyToOpportunityMutation } from "../hooks/use-apply-to-opportunity-mutation";
 import { useOpportunityQuery } from "../hooks/use-opportunity-query";
@@ -56,7 +60,9 @@ export function OpportunityDetailPage() {
       await applyMutation.mutateAsync(id);
       setAppliedAtRuntime(true);
       setInterestModalOpen(false);
-      toast.success("Interesse registrado! O recrutador poderá ver seus dados.");
+      toast.success(
+        "Candidatura enviada! Acompanhe o andamento em Minhas candidaturas.",
+      );
     } catch (error) {
       const response = (error as {
         response?: { status?: number; data?: { message?: string } };
@@ -97,165 +103,214 @@ export function OpportunityDetailPage() {
   }
 
   return (
-    <div className="px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+    <div className="page-shell">
+      <div className="mx-auto max-w-5xl">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={goBack}
+          className="-ml-3 mb-5"
+        >
+          <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden="true" className="size-5" />
+          Voltar
+        </Button>
+
         {query.isPending && (
-          <p
-            role="status"
-            className="mt-8 rounded-2xl border p-8 text-center text-muted-foreground"
-          >
-            Carregando oportunidade...
-          </p>
+          <LoadingState>Carregando oportunidade...</LoadingState>
         )}
 
         {query.isError && (
-          <div
-            role="alert"
-            className="mt-8 rounded-2xl border border-destructive/30 p-8 text-center"
-          >
-            <p className="text-destructive">
-              Não foi possível carregar a oportunidade.
-            </p>
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <Button variant="outline" onClick={() => query.refetch()}>
-                Tentar novamente
-              </Button>
-              <Button variant="ghost" onClick={goBack}>
-                Voltar
-              </Button>
-            </div>
-          </div>
+          <ErrorState onRetry={() => query.refetch()}>
+            Não foi possível carregar a oportunidade.
+          </ErrorState>
         )}
 
         {opportunity && (
           <>
-            <div className="my-3 flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <header className="mb-8">
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <Badge tone={opportunity.type === "JOB" ? "primary" : "success"}>
+                  {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
+                </Badge>
+                <Badge tone={isExternal ? "external" : "success"}>
+                  {isExternal
+                    ? (opportunity.sourceName ?? "Fonte externa")
+                    : "Publicada no LIA"}
+                </Badge>
+                <Badge tone={opportunity.status === "ACTIVE" ? "success" : "neutral"}>
+                  {opportunity.status === "ACTIVE" ? "Ativa" : "Encerrada"}
+                </Badge>
+              </div>
+
+              <h1 className="text-headline-lg-mobile sm:text-headline-lg">
                 {opportunity.title}
               </h1>
-              <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-                {opportunity.type === "JOB" ? "Trabalho" : "Serviço"}
-              </span>
-              {opportunity.category && (
-                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                  {opportunity.category}
-                </span>
-              )}
-            </div>
 
-            <p className="mb-2 text-muted-foreground">
-              {opportunity.author.name}
-              {opportunity.location
-                ? ` · ${opportunity.location}`
-                : ""}
-            </p>
-            {authorReviews.data && (
-              <p className="mb-8 text-sm text-muted-foreground">
-                ★ {authorReviews.data.summary.average.toFixed(1)} (
-                {authorReviews.data.summary.count}) ·{" "}
-                <Link
-                  to={`/users/${opportunity.author.id}/reviews`}
-                  className="text-primary underline-offset-4 hover:underline"
-                >
-                  ver avaliações
-                </Link>
-              </p>
-            )}
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-md text-muted-foreground">
+                <span>Por {opportunity.author.name}</span>
+                {opportunity.location && (
+                  <span className="inline-flex items-center gap-1">
+                    <HugeiconsIcon icon={Location01Icon} aria-hidden="true" className="size-4" />
+                    {opportunity.location}
+                  </span>
+                )}
+                <time dateTime={opportunity.createdAt}>
+                  Publicada em{" "}
+                  {new Intl.DateTimeFormat("pt-BR", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  }).format(new Date(opportunity.createdAt))}
+                </time>
+              </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle as="h2">Detalhes</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="leading-relaxed text-foreground/80">
-                  {opportunity.description}
+              {authorReviews.data && (
+                <p className="mt-3 font-body text-body-md text-muted-foreground">
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} aria-hidden="true" className="mr-1 inline size-4 text-[#1E7A6E]" />
+                  {authorReviews.data.summary.average.toFixed(1)} (
+                  {authorReviews.data.summary.count}) ·{" "}
+                  <Link
+                    to={`/users/${opportunity.author.id}/reviews`}
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    ver avaliações
+                  </Link>
                 </p>
+              )}
+            </header>
 
-                <div className="flex flex-wrap gap-2">
-                  {(opportunity.tags ?? []).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+              <div className="space-y-5">
+                <Card>
+                  <CardHeader>
+                    <CardTitle as="h2">Sobre a oportunidade</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-5">
+                    <p className="whitespace-pre-wrap font-body text-body-lg leading-relaxed text-foreground/85">
+                      {opportunity.description}
+                    </p>
 
-                <div className="border-t pt-4 text-sm text-muted-foreground">
-                  {opportunity.location && (
-                    <p>Localização: {opportunity.location}</p>
-                  )}
-                  <p>
-                    Origem:{" "}
-                    {opportunity.source === "EXTERNAL"
-                      ? (opportunity.sourceName ?? "Fonte externa")
-                      : "Publicada no LIA"}
-                  </p>
-                  <p>
-                    Status:{" "}
-                    {opportunity.status === "ACTIVE"
-                      ? "Ativa"
-                      : "Encerrada"}
-                  </p>
-                  <p>
-                    Publicado em:{" "}
-                    {new Intl.DateTimeFormat("pt-BR").format(
-                      new Date(opportunity.createdAt),
+                    <div className="flex flex-wrap gap-2 border-t border-border/60 pt-4">
+                      {(opportunity.tags ?? []).map((tag) => (
+                        <Badge key={tag} tone="neutral">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {opportunity.category && (
+                  <Card size="sm">
+                    <CardContent className="py-4">
+                      <p className="font-label text-label-md font-semibold text-muted-foreground">
+                        Categoria
+                      </p>
+                      <p className="mt-1 font-title text-title-md font-semibold text-foreground">
+                        {opportunity.category}
+                      </p>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+
+              <aside aria-label="Como se candidatar" className="space-y-5">
+                <Card>
+                  <CardHeader>
+                    <CardTitle as="h2">
+                      {isExternal ? "Ver no site de origem" : "Tenho interesse"}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="font-body text-body-md text-muted-foreground">
+                      {isExternal
+                        ? "Esta oportunidade foi publicada em outra fonte. Você será levado ao anúncio original."
+                        : "Registre seu interesse para que o contratante possa ver seus dados."}
+                    </p>
+
+                    {isExternal && (
+                      <Button
+                        render={
+                          <a
+                            href={externalHref ?? undefined}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          />
+                        }
+                        className="w-full"
+                      >
+                        Ver oportunidade original
+                      </Button>
                     )}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
 
-            <div className="mt-8 flex flex-wrap justify-end gap-3">
-              <Button variant="outline" onClick={goBack}>
-                Voltar
-              </Button>
+                    {canShowInterest && (
+                      <Button
+                        variant={applied ? "outline" : "success"}
+                        className="w-full"
+                        onClick={() => setInterestModalOpen(true)}
+                        disabled={applied || applyMutation.isPending}
+                      >
+                        {applied
+                          ? "Candidatura enviada"
+                          : "Tenho interesse"}
+                      </Button>
+                    )}
 
-              {isOwnerRecruiter && (
-                <MyOpportunityActions
-                  opportunity={opportunity}
-                  showApplications={user?.role === "RECRUITER"}
-                />
-              )}
+                    {!isExternal && !canShowInterest && !isOwnerRecruiter && (
+                      <Button
+                        render={<Link to={`/login?returnTo=${encodeURIComponent(`/opportunities/${opportunity.id}`)}`} />}
+                        variant="outline"
+                        className="w-full"
+                      >
+                        Entrar para me candidatar
+                      </Button>
+                    )}
 
-              {user?.role === "WORKER" && (
-                <Button
-                  variant="outline"
-                  disabled={downloadResume.isPending}
-                  onClick={handleTargetedResume}
-                >
-                  {downloadResume.isPending
-                    ? "Gerando..."
-                    : "Baixar currículo para esta vaga"}
-                </Button>
-              )}
+                    {user?.role === "WORKER" && (
+                      <Button
+                        variant="outline"
+                        className="w-full"
+                        disabled={downloadResume.isPending}
+                        onClick={handleTargetedResume}
+                      >
+                        {downloadResume.isPending
+                          ? "Gerando..."
+                          : "Baixar currículo para esta vaga"}
+                      </Button>
+                    )}
 
-              {isExternal && (
-                <Button
-                  render={
-                    <a
-                      href={externalHref ?? undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                >
-                  Ver oportunidade original
-                </Button>
-              )}
+                    {isOwnerRecruiter && (
+                      <div className="border-t border-border/60 pt-3">
+                        <MyOpportunityActions
+                          opportunity={opportunity}
+                          showApplications={user?.role === "RECRUITER"}
+                        />
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
 
-              {canShowInterest && (
-                <Button
-                  onClick={() => setInterestModalOpen(true)}
-                  disabled={applied || applyMutation.isPending}
-                >
-                  {applied
-                    ? "Interesse enviado ✓"
-                    : "Tenho interesse"}
-                </Button>
-              )}
+                <Card size="sm">
+                  <CardContent className="space-y-2 py-4 font-body text-body-md text-muted-foreground">
+                    <p>
+                      <strong className="font-label font-semibold text-foreground">
+                        Origem:
+                      </strong>{" "}
+                      {isExternal
+                        ? (opportunity.sourceName ?? "Fonte externa")
+                        : "Publicada no LIA"}
+                    </p>
+                    <p>
+                      <strong className="font-label font-semibold text-foreground">
+                        Contato:
+                      </strong>{" "}
+                      {whatsappHref
+                        ? "Somente com consentimento do contratante"
+                        : "Somente pelo LIA"}
+                    </p>
+                  </CardContent>
+                </Card>
+              </aside>
             </div>
           </>
         )}
@@ -265,6 +320,7 @@ export function OpportunityDetailPage() {
         <InterestModal
           opportunityTitle={opportunity.title}
           whatsappHref={whatsappHref}
+          isAuthenticated={Boolean(user)}
           onWhatsApp={() => setInterestModalOpen(false)}
           onLia={handleLiaChoice}
           onClose={() => setInterestModalOpen(false)}

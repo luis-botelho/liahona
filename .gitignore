@@ -1,3 +1,23 @@
+# Arquivos locais gerados / backups antigos
 app.zip
 docs.zip
+
+# Export gerado (versionado de propósito: não remover do índice)
 ALL_DOCUMENTS_EXPORT.txt
+
+# Segredos e credenciais — nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.*
+*.p12
+*.pfx
+
+# Banco local efêmero (PGlite)
+.local-db/
+
+# Sistema / editores
+.DS_Store

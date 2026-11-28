@@ -124,7 +124,7 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
           {...register("type")}
         >
           <option value="SERVICE">Serviço</option>
-          {user?.role !== "WORKER" && <option value="JOB">Trabalho</option>}
+          {user?.role !== "WORKER" && <option value="JOB">Emprego</option>}
         </select>
         {errors.type && (
           <p id="type-error" role="alert" className="text-sm text-destructive">
@@ -193,7 +193,7 @@ export function OpportunityForm({ opportunity }: OpportunityFormProps) {
         <Button type="submit" disabled={mutation.isPending}>
           {mutation.isPending
             ? isEditing ? "Salvando..." : "Publicando..."
-            : isEditing ? "Salvar alterações" : "Publicar oportunidade"}
+            : isEditing ? "Salvar alterações" : "Publicar no mural"}
         </Button>
       </div>
     </form>

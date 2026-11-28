@@ -87,10 +87,16 @@ project:
     rag_index: docs/ai/knowledge-index.json
     corpus_export: ALL_DOCUMENTS_EXPORT.txt
     agent_harness: .opencode/
+    local_db_script: backend/scripts/dev-local-backend.sh
+    local_db_data: backend/.local-db
 documentation:
   root: docs
   status: docs/STATUS.md
   frontend_brief: docs/frontend-brief.md
+  frontend_handoff: docs/frontDoFront/
+  frontend_spec: docs/frontDoFront/pi.txt
+  design_system_source: docs/frontDoFront/stitch_powerhouse_workspace_ready/lia_design_system.md
+  risk_context: docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt
   runbook: docs/13-runbook.md
   development_guide: docs/15-development-guide.md
   engineering: docs/engineering

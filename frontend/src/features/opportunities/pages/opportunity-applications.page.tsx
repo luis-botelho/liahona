@@ -101,7 +101,7 @@ export function OpportunityApplicationsPage() {
                     {profile && profile.skills.length > 0 && (
                       <div>
                         <p className="text-xs font-medium text-muted-foreground">
-                          Skills:
+                          Habilidades:
                         </p>
                         <div className="mt-1 flex flex-wrap gap-2">
                           {profile.skills.map((skill) => (

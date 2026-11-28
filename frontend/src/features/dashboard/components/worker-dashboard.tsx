@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -43,14 +43,20 @@ export function WorkerDashboard() {
   }
 
   return (
-    <div className="px-4 py-8 sm:px-6">
-      <section className="border-b pb-8">
-        <h1 className="my-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Olá, {user?.name} 👋
-        </h1>
-        <p className="text-muted-foreground">
-          Encontramos oportunidades que combinam com o seu perfil.
-        </p>
+    <div className="page-shell">
+      <section className="border-b border-border/70 pb-8">
+        <h1>Olá, {user?.name} 👋</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p className="font-body text-body-md text-muted-foreground">
+            Encontramos oportunidades que combinam com o seu perfil.
+          </p>
+          <Link
+            to="/"
+            className="font-label text-label-md font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Ver mural geral
+          </Link>
+        </div>
       </section>
 
       {showProfileCta && (

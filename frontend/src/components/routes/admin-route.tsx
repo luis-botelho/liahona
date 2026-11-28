@@ -10,7 +10,7 @@ export function AdminRoute({ children }: AdminRouteProps) {
   const { user } = useAuth();
 
   if (user?.role !== "ADMIN") {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/403" replace />;
   }
 
   return children;

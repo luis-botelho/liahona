@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { Briefcase01Icon, Search01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -59,157 +60,148 @@ export function RegisterForm({ returnTo }: RegisterFormProps) {
   }
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle as="h1">Criar conta</CardTitle>
-      </CardHeader>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <div>
+        <Label htmlFor="name">Nome</Label>
 
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <Label htmlFor="name">Nome</Label>
+        <Input
+          id="name"
+          autoComplete="name"
+          placeholder="Seu nome"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
+          {...register("name")}
+        />
 
-            <Input
-              id="name"
-              autoComplete="name"
-              placeholder="Seu nome"
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "name-error" : undefined}
-              {...register("name")}
+        {errors.name && (
+          <p id="name-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
+            {errors.name.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <Label htmlFor="email">E-mail</Label>
+
+        <Input
+          id="email"
+          type="email"
+          autoComplete="email"
+          placeholder="voce@email.com"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "email-error" : undefined}
+          {...register("email")}
+        />
+
+        {errors.email && (
+          <p id="email-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
+            {errors.email.message}
+          </p>
+        )}
+      </div>
+
+      <fieldset>
+        <legend className="mb-2 font-label text-label-lg font-semibold text-foreground">
+          O que você quer fazer no LIA?
+        </legend>
+        <div className="grid gap-3">
+          <label className="flex min-h-16 cursor-pointer gap-3 rounded-md border border-border p-4 text-left transition-colors has-checked:border-primary has-checked:bg-accent">
+            <input
+              type="radio"
+              value="WORKER"
+              className="mt-1 size-5 accent-[#003441]"
+              aria-invalid={Boolean(errors.role)}
+              aria-describedby={errors.role ? "role-error" : undefined}
+              {...register("role")}
             />
-
-            {errors.name && (
-              <p id="name-error" role="alert" className="mt-1 text-sm text-destructive">
-                {errors.name.message}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <Label htmlFor="email">E-mail</Label>
-
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              placeholder="voce@email.com"
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "email-error" : undefined}
-              {...register("email")}
+            <span>
+              <strong className="flex items-center gap-2 font-title text-title-md font-semibold text-foreground">
+                <HugeiconsIcon icon={Search01Icon} aria-hidden="true" className="size-5 text-[#97472E]" />
+                Encontrar trabalho e oportunidades
+              </strong>
+              <span className="mt-1 block font-body text-body-md text-muted-foreground">
+                Quero encontrar vagas, bicos e oportunidades na região.
+              </span>
+            </span>
+          </label>
+          <label className="flex min-h-16 cursor-pointer gap-3 rounded-md border border-border p-4 text-left transition-colors has-checked:border-primary has-checked:bg-accent">
+            <input
+              type="radio"
+              value="RECRUITER"
+              className="mt-1 size-5 accent-[#003441]"
+              aria-invalid={Boolean(errors.role)}
+              aria-describedby={errors.role ? "role-error" : undefined}
+              {...register("role")}
             />
+            <span>
+              <strong className="flex items-center gap-2 font-title text-title-md font-semibold text-foreground">
+                <HugeiconsIcon icon={Briefcase01Icon} aria-hidden="true" className="size-5 text-[#97472E]" />
+                Contratar pessoas
+              </strong>
+              <span className="mt-1 block font-body text-body-md text-muted-foreground">
+                Quero publicar oportunidades e encontrar pessoas para trabalhar.
+              </span>
+            </span>
+          </label>
+        </div>
+        {errors.role && (
+          <p id="role-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
+            {errors.role.message}
+          </p>
+        )}
+      </fieldset>
 
-            {errors.email && (
-              <p id="email-error" role="alert" className="mt-1 text-sm text-destructive">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
+      <div>
+        <Label htmlFor="password">Senha</Label>
 
-          <div>
-            <fieldset>
-              <legend className="mb-2 text-sm font-medium text-foreground">
-                O que você quer fazer no LIA?
-              </legend>
-              <div className="grid gap-3">
-                <label className="flex cursor-pointer gap-3 rounded-2xl border p-4 text-left has-checked:border-primary has-checked:bg-secondary/60">
-                  <input
-                    type="radio"
-                    value="WORKER"
-                    className="mt-1"
-                    aria-invalid={Boolean(errors.role)}
-                    aria-describedby={errors.role ? "role-error" : undefined}
-                    {...register("role")}
-                  />
-                  <span>
-                    <strong className="block text-sm text-foreground">
-                      🔎 Encontrar trabalho e oportunidades
-                    </strong>
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      Quero encontrar vagas, bicos e oportunidades na região.
-                    </span>
-                  </span>
-                </label>
-                <label className="flex cursor-pointer gap-3 rounded-2xl border p-4 text-left has-checked:border-primary has-checked:bg-secondary/60">
-                  <input
-                    type="radio"
-                    value="RECRUITER"
-                    className="mt-1"
-                    aria-invalid={Boolean(errors.role)}
-                    aria-describedby={errors.role ? "role-error" : undefined}
-                    {...register("role")}
-                  />
-                  <span>
-                    <strong className="block text-sm text-foreground">
-                      🏢 Contratar pessoas
-                    </strong>
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      Quero publicar oportunidades e encontrar pessoas para
-                      trabalhar.
-                    </span>
-                  </span>
-                </label>
-              </div>
-              {errors.role && (
-                <p id="role-error" role="alert" className="mt-1 text-sm text-destructive">
-                  {errors.role.message}
-                </p>
-              )}
-            </fieldset>
-          </div>
+        <Input
+          id="password"
+          type="password"
+          autoComplete="new-password"
+          placeholder="********"
+          aria-invalid={Boolean(errors.password)}
+          aria-describedby={errors.password ? "password-error" : undefined}
+          {...register("password")}
+        />
 
-          <div>
-            <Label htmlFor="password">Senha</Label>
+        {errors.password && (
+          <p id="password-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
+            {errors.password.message}
+          </p>
+        )}
+      </div>
 
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              placeholder="********"
-              aria-invalid={Boolean(errors.password)}
-              aria-describedby={errors.password ? "password-error" : undefined}
-              {...register("password")}
-            />
+      <div>
+        <Label htmlFor="confirmPassword">Confirmar senha</Label>
 
-            {errors.password && (
-              <p id="password-error" role="alert" className="mt-1 text-sm text-destructive">
-                {errors.password.message}
-              </p>
-            )}
-          </div>
+        <Input
+          id="confirmPassword"
+          type="password"
+          autoComplete="new-password"
+          placeholder="********"
+          aria-invalid={Boolean(errors.confirmPassword)}
+          aria-describedby={
+            errors.confirmPassword ? "confirmPassword-error" : undefined
+          }
+          {...register("confirmPassword")}
+        />
 
-          <div>
-            <Label htmlFor="confirmPassword">Confirmar senha</Label>
+        {errors.confirmPassword && (
+          <p id="confirmPassword-error" role="alert" className="mt-1 font-body text-body-md text-destructive">
+            {errors.confirmPassword.message}
+          </p>
+        )}
+      </div>
 
-            <Input
-              id="confirmPassword"
-              type="password"
-              autoComplete="new-password"
-              placeholder="********"
-              aria-invalid={Boolean(errors.confirmPassword)}
-              aria-describedby={
-                errors.confirmPassword ? "confirmPassword-error" : undefined
-              }
-              {...register("confirmPassword")}
-            />
-
-            {errors.confirmPassword && (
-              <p id="confirmPassword-error" role="alert" className="mt-1 text-sm text-destructive">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
-
-          <Button
-            className="w-full"
-            type="submit"
-            disabled={mutation.isPending || loginMutation.isPending}
-          >
-            {mutation.isPending || loginMutation.isPending
-              ? "Criando conta..."
-              : "Criar conta"}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+      <Button
+        className="w-full"
+        type="submit"
+        disabled={mutation.isPending || loginMutation.isPending}
+      >
+        {mutation.isPending || loginMutation.isPending
+          ? "Criando conta..."
+          : "Criar conta"}
+      </Button>
+    </form>
   );
 }

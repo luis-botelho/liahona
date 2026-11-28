@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 interface InterestModalProps {
   opportunityTitle: string;
   whatsappHref: string | null;
+  isAuthenticated: boolean;
   onWhatsApp: () => void;
   onLia: () => void;
   onClose: () => void;
@@ -13,6 +14,7 @@ interface InterestModalProps {
 export function InterestModal({
   opportunityTitle,
   whatsappHref,
+  isAuthenticated,
   onWhatsApp,
   onLia,
   onClose,
@@ -64,12 +66,12 @@ export function InterestModal({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="w-full max-w-md rounded-2xl bg-card p-6 shadow-lg"
+        className="w-full max-w-md rounded-lg bg-card p-6 shadow-lg"
       >
-        <h2 id={titleId} className="text-xl font-semibold tracking-tight">
+        <h2 id={titleId} className="font-headline">
           Como você quer continuar?
         </h2>
-        <p id={descriptionId} className="mt-1 text-sm text-muted-foreground">
+        <p id={descriptionId} className="mt-1 font-body text-body-md text-muted-foreground">
           {opportunityTitle}
         </p>
 
@@ -80,18 +82,18 @@ export function InterestModal({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onWhatsApp}
-              className="rounded-2xl border p-4 text-left transition-colors hover:bg-secondary/50"
+              className="min-h-16 rounded-md border border-border p-4 text-left transition-colors hover:bg-accent"
             >
-              <strong className="block text-sm text-foreground">
-                💬 Conversar pelo WhatsApp
+              <strong className="block font-title text-title-md font-semibold text-foreground">
+                Chamar no WhatsApp
               </strong>
-              <span className="mt-1 block text-sm text-muted-foreground">
-                Fale diretamente com o responsável. Você não precisa criar uma
+              <span className="mt-1 block font-body text-body-md text-muted-foreground">
+                Fale diretamente com o contratante. Você não precisa criar uma
                 conta.
               </span>
             </a>
           ) : (
-            <p className="rounded-2xl border p-4 text-sm text-muted-foreground">
+            <p className="rounded-md border border-border p-4 font-body text-body-md text-muted-foreground">
               Contato pelo WhatsApp não disponível para esta oportunidade.
             </p>
           )}
@@ -99,12 +101,12 @@ export function InterestModal({
           <button
             type="button"
             onClick={onLia}
-            className="rounded-2xl border p-4 text-left transition-colors hover:bg-secondary/50"
+            className="min-h-16 rounded-md border border-border p-4 text-left transition-colors hover:bg-accent"
           >
-            <strong className="block text-sm text-foreground">
-              ✨ Candidatar-me pelo LIA
+            <strong className="block font-title text-title-md font-semibold text-foreground">
+              {isAuthenticated ? "Candidatar-se pelo LIA" : "Entrar ou criar conta"}
             </strong>
-            <span className="mt-1 block text-sm text-muted-foreground">
+            <span className="mt-1 block font-body text-body-md text-muted-foreground">
               Use seu perfil profissional, acompanhe sua candidatura e receba
               oportunidades compatíveis.
             </span>

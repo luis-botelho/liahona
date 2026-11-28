@@ -21,6 +21,9 @@ last-reviewed: 2026-11-28
 > **Segurança:** rate limit global de 100 req/min por IP; 5 req/15 min em
 > `/register`, `/login`, `/auth/forgot-password` e `/auth/reset-password`.
 > Em produção, `FRONTEND_URL` é obrigatório e o erro 500 nunca expõe detalhes internos.
+>
+> **Ambiente local:** `npm run dev:local` sobe a API contra PGlite (protocolo
+> Postgres) sem alterar contratos, papéis ou respostas descritas aqui (ADR-025).
 
 ---
 

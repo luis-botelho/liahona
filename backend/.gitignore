@@ -3,8 +3,11 @@ node_modules
 dist
 
 .env
+.env.*
+!.env.example
 
 coverage
 
 .prisma
 /src/generated/prisma
+.local-db/

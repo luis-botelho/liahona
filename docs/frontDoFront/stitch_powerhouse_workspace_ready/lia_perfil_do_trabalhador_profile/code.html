@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil — LIA Trabalhador</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7A6E',
+        'warning': '#B45309',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#97472E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE997A',
+        'light-on-secondary-container': '#772F18',
+        'light-tertiary': '#003630',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004F46',
+        'light-on-tertiary-container': '#6FC2B4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#9ACEE1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#5B1A05',
+        'dark-secondary-container': '#793019',
+        'dark-on-secondary-container': '#FF9B7D',
+        'dark-tertiary': '#82D5C7',
+        'dark-on-tertiary': '#003731',
+        'dark-tertiary-container': '#004F46',
+        'dark-on-tertiary-container': '#6FC2B4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#306576',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabeçalho Autenticado Trabalhador (Idêntico ao Painel) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-3xl mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="../public-feed/MuralOportunidades.html" class="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">explore</span>
+          </span>
+          <span class="font-title text-title-lg text-light-primary">LIA</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../notifications-center/CentralNotificacoes.html" aria-label="Notificações: 2 não lidas" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-light-secondary"></span>
+          </a>
+          <a href="../public-feed/MuralOportunidades.html" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container">
+            Sair
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Meu perfil profissional</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Você controla o que aparece para recrutadores e como prefere ser contatado.</p>
+      </section>
+
+      <form class="flex flex-col gap-gutter-lg" novalidate>
+        <!-- Dados Básicos -->
+        <section aria-labelledby="basic-info-title" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 id="basic-info-title" class="font-title text-title-lg text-light-on-surface">Informações básicas</h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nome completo</span>
+            <input type="text" value="Ana Paula Oliveira" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Cidade</span>
+              <input type="text" value="Angra dos Reis" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Bairro</span>
+              <input type="text" value="Parque Mambucaba" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Apresentação profissional</span>
+            <textarea rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">Moro em Parque Mambucaba e busco minha primeira oportunidade em comércio ou atendimento ao público. Tenho facilidade de aprendizado e disponibilidade imediata.</textarea>
+          </label>
+        </section>
+
+        <!-- Habilidades e Interesses -->
+        <section aria-labelledby="skills-section-title" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 id="skills-section-title" class="font-title text-title-lg text-light-on-surface">Habilidades e interesses</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md">Atendimento ao público</span>
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md">Organização</span>
+            <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">+ Adicionar habilidade</span>
+          </div>
+        </section>
+
+        <!-- Contato e Consentimentos (LGPD) -->
+        <section aria-labelledby="privacy-section-title" class="p-gutter-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 id="privacy-section-title" class="font-title text-title-lg text-light-on-surface">WhatsApp e privacidade</h2>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">Número de WhatsApp</span>
+            <input type="tel" inputmode="numeric" value="(24) 99812-3456" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+          </label>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface-variant">Permitir que recrutadores encontrem meu perfil nas buscas do LIA.</span>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface-variant">Autorizar exibição do meu WhatsApp para recrutadores das vagas em que me candidatei.</span>
+          </label>
+        </section>
+
+        <!-- Salvar Alterações -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Salvar alterações</span>
+        </button>
+      </form>
+
+      <!-- Seção LGPD: Exportar ou Excluir Conta -->
+      <section aria-labelledby="lgpd-title" class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-gutter-sm">
+        <h2 id="lgpd-title" class="font-title text-title-md text-light-on-surface">Seus dados (LGPD)</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Você pode baixar uma cópia dos seus dados ou solicitar a exclusão definitiva da conta.</p>
+        <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg text-light-primary hover:bg-light-surface-container">
+            Exportar meus dados
+          </button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-light-error text-light-error hover:bg-light-error-container font-label text-label-lg">
+            Excluir minha conta
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navegação Inferior Autenticada (Trabalhador) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60">
+      <div class="max-w-3xl mx-auto grid grid-cols-4">
+        <a href="../worker-dashboard/PainelTrabalhador.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span>Início</span>
+        </a>
+        <a href="../public-feed/MuralOportunidades.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span>Explorar</span>
+        </a>
+        <a href="../worker-applications/MinhasCandidaturas.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+          <span>Candidaturas</span>
+        </a>
+        <a href="PerfilTrabalhador.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span>Meu perfil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

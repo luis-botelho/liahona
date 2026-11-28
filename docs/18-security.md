@@ -225,6 +225,57 @@ Pendente / monitorado:
 
 ---
 
+# Auditoria de segredos (28/11)
+
+Varredura somente leitura da árvore rastreada e de todo o histórico Git (46 refs
+no momento da checagem), sem imprimir valores:
+
+- **Nenhum segredo de alta confiança vazou**: não há chaves de nuvem, tokens de
+  GitHub/Slack/Google/SendGrid, JWTs reais, chaves privadas nem arquivos de
+  credencial versionados em qualquer commit.
+- Os únicos valores literais encontrados são placeholders de desenvolvimento,
+  credenciais dummy de `localhost` no CI e contas demo públicas documentadas.
+  Não há evidência que justifique reescrita de histórico.
+- `.gitignore` da raiz, backend e frontend agora bloqueia `.env`, `.env.*`
+  (exceto `.env.example`), chaves privadas e diretórios de banco local.
+- O `JWT_SECRET` do job de integração deixou de ser literal no YAML: é gerado
+  por `openssl rand -hex 32` durante o job e injetado em `$GITHUB_ENV`.
+- O segredo do `dev:local` é gerado por máquina em `.local-db/jwt-secret`
+  (ignorado pelo Git, ADR-025).
+
+Se qualquer valor histórico citado acima tiver sido usado em ambiente real,
+rote-o; caso contrário, basta mantê-lo como placeholder.
+
+---
+
+# Riscos de produto registrados (28/11)
+
+O material em `docs/frontDoFront/CONTEXTO_IA_LIAHONA.txt` foi lido como
+referência de risco, não como fonte de funcionalidade. Pontos que permanecem em
+decisão:
+
+- `[ALERTA]` **Sessão web:** ADR-019 mantém Bearer JWT em `localStorage`; o
+  material recomenda cookie HttpOnly + Secure + SameSite com proteção CSRF.
+  A troca exige nova ADR, plano de revogação e testes de sessão. Nada mudou nesta
+  entrega.
+- `[BLOQUEIO]` **Publicações de grupos:** copiar vaga sem autorização
+  registrada, criar perfil de terceiro a partir da publicação ou guardar prints
+  com dados pessoais. A UI identifica origem e consentimento de WhatsApp, mas o
+  processo de autorização ainda é responsabilidade operacional.
+- `[BLOQUEIO]` **LGPD e menores:** não há declaração de conformidade. Antes do
+  lançamento é preciso inventário de dados, aviso de privacidade, canal do
+  titular, política de retenção, análise de fornecedores e análise de acesso
+  provável por menores (ECA Digital). O material recomenda MVP 18+, sem chat e
+  sem jovem aprendiz.
+- `[BLOQUEIO]` **Moderação:** denúncia e remoção não existem no contrato atual.
+  Um botão sem fila, protocolo, histórico, motivo e responsável não reduz risco e
+  pode criar expectativa falsa.
+
+Nenhum desses pontos foi marcado como implementado. Consulte
+`docs/frontDoFront/README.md` para o inventário completo do material entregue.
+
+---
+
 # Filosofia
 
 A melhor falha de segurança é aquela que nunca chegou à produção.

@@ -28,6 +28,29 @@ cp .env.example .env   # VITE_API_URL=http://localhost:3333
 npm ci && npm run dev  # app em http://localhost:5173
 ```
 
+### 1.1 Tudo local, sem Docker nem PostgreSQL externo
+
+Quando não houver PostgreSQL/Docker disponível, use o banco efêmero PGlite
+(ADR-025). Ele fala o protocolo do Postgres, então schema, enums e migrações
+continuam idênticos aos de produção:
+
+```sh
+cd backend
+npm ci
+npm run dev:local      # sobe PGlite, migra, semeia e inicia a API na :3333
+```
+
+```sh
+cd frontend
+npm run dev            # app em http://localhost:5173
+```
+
+- O banco fica em `backend/.local-db/` e o segredo JWT local em
+  `.local-db/jwt-secret`; ambos são ignorados pelo Git.
+- `PORT=3344 npm run dev:local` troca a porta da API quando `3333` estiver ocupada.
+- Para recomeçar do zero, pare o processo e apague `.local-db/`.
+- Em paralelo, abra outra sessão e use `npm run db:local` se quiser apenas o banco.
+
 O seed cria (somente em desenvolvimento):
 
 | E-mail | Senha | Papel |

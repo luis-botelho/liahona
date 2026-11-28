@@ -38,6 +38,7 @@ Legenda: `Accepted` = vigente; `Proposed` = proposta não implantada; `Supersede
 | ADR-022 | [ADR-022 — `develop` como branch de integração](./ADR-022-git-develop.md) | develop como branch de integração; main reservada para releases. | Accepted | — |
 | ADR-023 | [ADR-023 — Índice de conhecimento determinístico para RAG](./ADR-023-knowledge-index.md) | Índice determinístico de documentos para RAG com checagem no CI. | Accepted | — |
 | ADR-024 | [ADR-024 - Endurecimento de segurança da API](./ADR-024-api-security-hardening.md) | Rate limit, headers, CORS fail-fast, erros sem vazamento e reset atômico. | Accepted | — |
+| ADR-025 | [ADR-025 - Banco local efêmero para desenvolvimento](./ADR-025-local-database.md) | PGlite local com protocolo Postgres; produção continua em PostgreSQL real. | Accepted | — |
 
 ---
 

@@ -36,7 +36,7 @@ export function RecommendedOpportunityCard({
             </span>
           )}
           <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-            {opportunity.type === "JOB" ? "Trabalho" : "Serviço"}
+            {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
           </span>
         </div>
         <p className="text-sm text-muted-foreground">

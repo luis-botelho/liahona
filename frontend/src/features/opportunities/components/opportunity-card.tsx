@@ -29,7 +29,7 @@ export function OpportunityCard({
         <div className="flex items-start justify-between gap-4">
           <CardTitle className="text-lg">{opportunity.title}</CardTitle>
           <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-            {opportunity.type === "JOB" ? "Trabalho" : "Serviço"}
+            {opportunity.type === "JOB" ? "Emprego" : "Serviço"}
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-2">

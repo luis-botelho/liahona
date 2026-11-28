@@ -83,7 +83,7 @@ export function PrivacyPanel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Privacidade e seus dados (LGPD)</CardTitle>
+        <CardTitle as="h2">Seus dados (LGPD)</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <p className="text-sm leading-relaxed text-muted-foreground">

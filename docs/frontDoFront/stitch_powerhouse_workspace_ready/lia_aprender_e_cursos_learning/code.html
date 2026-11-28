@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprender — LIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E7A6E',
+        'warning': '#B45309',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#97472E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE997A',
+        'light-on-secondary-container': '#772F18',
+        'light-tertiary': '#003630',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004F46',
+        'light-on-tertiary-container': '#6FC2B4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#9ACEE1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#5B1A05',
+        'dark-secondary-container': '#793019',
+        'dark-on-secondary-container': '#FF9B7D',
+        'dark-tertiary': '#82D5C7',
+        'dark-on-tertiary': '#003731',
+        'dark-tertiary-container': '#004F46',
+        'dark-on-tertiary-container': '#6FC2B4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#306576',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabeçalho Autenticado Trabalhador -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60">
+      <div class="max-w-3xl mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="../public-feed/MuralOportunidades.html" class="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">explore</span>
+          </span>
+          <span class="font-title text-title-lg text-light-primary">LIA</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="../notifications-center/CentralNotificacoes.html" aria-label="Notificações: 2 não lidas" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-light-secondary"></span>
+          </a>
+          <a href="../public-feed/MuralOportunidades.html" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container">
+            Sair
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Aprender e evoluir</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Cursos curtos e formações locais para fortalecer seu perfil nas vagas da região.</p>
+      </section>
+
+      <!-- Catálogo de Cursos -->
+      <section aria-label="Cursos disponíveis" class="flex flex-col gap-gutter-md">
+        <!-- Curso 1: Interno LIA com Progresso e Certificado -->
+        <article class="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRd34EoBtJ0YJUvg6VwFTL0rttG2XQPRL68i2KoFkbqxAz_a8oRtvaA098PH2NNuM7PHJQmNjf3Bl8AQLXPd_aQnHovLRwsDVrA6db7GCRhP8pLbXfJRKKHGDsdqAYvA4WqLVHxgtW6z1yJiXJTbAhWnDTv-fzuBhVruiKEf9YF10xM438qY7FW5dJdxDkxwVhQdVInZh0g8UtK0YJzC9VUBDpJCwK0OVyo-xFZHbUYPwI4bJBnmbMl8D6xDmTH6ZL" alt="Atendente praticando atendimento acolhedor em balcão comercial" class="w-full h-40 object-cover">
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Curso LIA • Gratuito</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4h • Iniciante</span>
+            </div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Atendimento ao cliente no comércio local</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Comunicação no balcão, postura profissional e organização de caixa.</p>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant">
+                <span>Seu progresso</span>
+                <span class="tabular-nums text-light-tertiary">Concluído (100%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div class="h-full w-full rounded-full bg-light-tertiary"></div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-surface-container-high">
+              <a href="../certificate-verify/CertificadoPublico.html" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-lg text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+                <span>Ver certificado</span>
+              </a>
+              <span class="font-label text-label-sm text-light-tertiary">Emissão verificável</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Curso 2: Instituição Externa -->
+        <article class="overflow-hidden rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS18i1QVHP1226-Tm4Fc9pycDowxe0uhrb1VaAK8nkUmaQsQ3fJNU-SLzLh5aAOFYIiMWdo5CkJjsK08rgpicFYehitSpl-gMCNVFgM70XTnerTdGPa7fMHkH3hFcYCmP7PtoYIUk2SYb2lxVEK87Nbco9DiifTWVdLwAILrbvBSKEsLqYOszb1dmnGAQP3UpAUqrxFks1ShaOUkj8uTwPlQs2SFvPoGzDYZdiVyVIaKPgPiUu219ejV3Jbhagw3Wd6w" alt="Técnico usando capacete e luvas de proteção ao inspecionar painel elétrico" class="w-full h-40 object-cover">
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-high text-light-on-surface-variant border border-light-outline-variant">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Instituição externa</span>
+              </span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">40h • Presencial</span>
+            </div>
+            <h2 class="font-title text-title-lg text-light-on-surface">Segurança em Eletricidade (NR-10)</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Oferecido pelo SENAI Angra dos Reis. Certificado emitido diretamente pela instituição parceira.</p>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-surface-container-high">
+              <span class="font-label text-label-md text-light-secondary">SENAI Angra</span>
+              <a href="#senai-externo" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-lg text-light-primary hover:underline">
+                <span>Acessar site oficial</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Navegação Inferior Autenticada (Trabalhador) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60">
+      <div class="max-w-3xl mx-auto grid grid-cols-4">
+        <a href="../worker-dashboard/PainelTrabalhador.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span>Início</span>
+        </a>
+        <a href="AprenderCursos.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+          <span>Aprender</span>
+        </a>
+        <a href="../worker-applications/MinhasCandidaturas.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+          <span>Candidaturas</span>
+        </a>
+        <a href="../worker-profile/PerfilTrabalhador.html" class="min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span>Meu perfil</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
