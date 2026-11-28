@@ -212,6 +212,7 @@ Implementado (ADR-024):
 - [x] Auditoria de ações ADMIN nos logs
 - [x] CI com Postgres efêmero, migrations, seed, bootstrap e auditoria de dependências
 - [x] Frontend sem advisories `high`/`critical` (Vitest 5, Zod 4.6.7, override de Zod; CI falha em `high`)
+- [x] Backend sem advisories `critical` (Vitest 5, CI falha em `critical`)
 
 Pendente / monitorado:
 
@@ -219,6 +220,7 @@ Pendente / monitorado:
 - [ ] Tabela de consentimento com data/fonte (hoje há apenas booleans)
 - [ ] 3 advisories `high` na cadeia de ferramentas Prisma 7 (sem `critical`)
 - [ ] 4 advisories `moderate` no frontend (sem `high`/`critical`)
+- [ ] Um token ativo por usuário no reset de senha não é serializado sob concorrência; impacto limitado porque o consumo é atômico
 - [ ] Workflow de deploy e checagem pós-deploy
 
 ---

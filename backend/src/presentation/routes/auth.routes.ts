@@ -5,13 +5,7 @@ import { meController } from '../controllers/auth/me.controller.js';
 import { logoutController } from '../controllers/auth/logout.controller.js';
 import { forgotPasswordController } from '../controllers/auth/forgot-password.controller.js';
 import { resetPasswordController } from '../controllers/auth/reset-password.controller.js';
-import { authRateLimitKey } from '../../shared/security/rate-limit.js';
-
-const authRateLimit = {
-  max: 5,
-  timeWindow: '15 minutes',
-  keyGenerator: authRateLimitKey,
-} as const;
+import { authRateLimit } from '../../shared/security/rate-limit.js';
 
 const loginSchema = {
   body: {

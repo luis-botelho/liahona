@@ -35,7 +35,8 @@ function ProfileCard({ user }: { user: PublicUser }) {
     (user.role === "RECRUITER" ? "Recrutador" : "Profissional");
   const avatarSrc = safeHttpUrl(user.avatarUrl ?? "");
   const whatsapp = profile?.whatsapp ?? null;
-  const showWhatsapp = Boolean(whatsapp) && profile?.whatsappOptIn !== false;
+  // Fail closed: mostra o contato apenas quando o consentimento é explícito.
+  const showWhatsapp = Boolean(whatsapp) && profile?.whatsappOptIn === true;
   const whatsappHref = safeExternalHref(
     buildWhatsAppUrl(whatsapp ?? "", user.name) ?? "",
   );

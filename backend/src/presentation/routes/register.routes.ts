@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
 import { RegisterController } from '../controllers/register.controller.js';
 import { RegisterUserUseCase } from '../../application/use-cases/register-user.use-case.js';
-import { authRateLimitKey } from '../../shared/security/rate-limit.js';
+import { authRateLimit } from '../../shared/security/rate-limit.js';
 
 const registerUserUseCase = new RegisterUserUseCase();
 
@@ -33,13 +33,7 @@ export async function registerRoutes(app: FastifyInstance) {
     '/register',
     {
       schema: registerSchema,
-      config: {
-        rateLimit: {
-          max: 5,
-          timeWindow: '15 minutes',
-          keyGenerator: authRateLimitKey,
-        },
-      },
+      config: { rateLimit: authRateLimit },
     },
     controller.handle.bind(controller),
   );

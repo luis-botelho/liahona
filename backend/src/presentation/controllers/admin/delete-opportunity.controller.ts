@@ -25,5 +25,10 @@ export async function deleteAdminOpportunityController(
 
   await prisma.opportunity.delete({ where: { id: opportunity.id } });
 
+  request.log.info(
+    { adminId: admin.id, targetOpportunityId: opportunity.id },
+    '[admin] oportunidade excluída',
+  );
+
   return reply.send({ success: true, message: 'Oportunidade excluída.' });
 }

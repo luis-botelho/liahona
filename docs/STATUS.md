@@ -22,10 +22,10 @@ last-reviewed: 2026-11-28
 - **Backend:** Fastify 5 + Prisma 7 + PostgreSQL; **74 testes**, lint e build OK.
 - **Frontend:** React + Vite + React Query; **17 testes**, lint e build OK.
   Correções de UX/acessibilidade aplicadas e validadas.
-- **Último commit de integração em `develop`:** `cd121f1` —
-  `docs: sync final MVP status across project docs (#60)`.
-- **Trabalho em andamento:** branch `docs/ai-handoff-harness` (handoff + segurança
-  + UX), ainda não mergeada.
+- **Último commit de integração em `develop`:** `bf81f9f` —
+  `feat: add AI handoff harness and harden security and UX (#61)`.
+- **State:** PR #61 mergeado em `develop`; follow-up de segurança em andamento
+  para corrigir a chave do rate limit de autenticação.
 
 ## Entregas recentes em `develop`
 
@@ -40,8 +40,9 @@ last-reviewed: 2026-11-28
 | #58 | Indicadores `/admin/metrics`, health e `requestId` |
 | #59 | Foto de perfil por URL e detalhes do perfil público |
 | #60 | Sincronização final de documentação |
+| #61 | Handoff para IA, ADR-021 a ADR-024, segurança/UX e CI com Postgres |
 
-## Entregas na branch atual (aguardando PR)
+## Entrega #61 (mergeada em `develop`)
 
 - **Handoff para IA:** `AGENTS.md` (raiz/backend/frontend), `.opencode/` com
   agentes, comandos e skills, `docs/STATUS.md`, `docs/13-runbook.md`,
@@ -85,6 +86,7 @@ last-reviewed: 2026-11-28
   ferramentas Prisma 7 (`@prisma/config`/`effect`), que é dependência runtime de
   `@prisma/client` 7 e não é expedida como serviço; nenhum advisory `critical`.
 - **`npm audit` do frontend:** 0 `high`/`critical`; restam 4 `moderate` monitorados.
+- **`npm audit` do backend:** 0 `critical`; restam 3 `high` na cadeia Prisma 7.
 - **Build do frontend:** único aviso restante é o tamanho do bundle principal
   (~688 kB); sem erro. Code-splitting fica como melhoria futura.
 
