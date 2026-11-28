@@ -88,6 +88,7 @@ export async function exportMyDataController(
       user: {
         id: user.id,
         name: user.name,
+        avatarUrl: user.avatarUrl,
         email: user.email,
         role: user.role,
         notifyByEmail: user.notifyByEmail,

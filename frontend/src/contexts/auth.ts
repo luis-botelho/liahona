@@ -5,6 +5,7 @@ export type UserRole = "WORKER" | "RECRUITER" | "ADMIN";
 export interface AuthUser {
   id: string;
   name: string;
+  avatarUrl?: string | null;
   email: string;
   role: UserRole;
 }

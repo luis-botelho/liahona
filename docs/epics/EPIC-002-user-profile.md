@@ -14,9 +14,9 @@ last-reviewed: 2026-07-18
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🟡 **Status**
+🟢 **Status**
 
-Planned
+Implemented (2026-11-28) — perfis de trabalhador e recrutador editáveis, foto por URL validada e perfil público com avaliações e consentimento de WhatsApp preservado.
 
 🏁 **Milestone**
 
@@ -122,7 +122,7 @@ Relaciona-se diretamente com:
 | US-006 | Criar perfil | ⏳ Planned |
 | US-007 | Editar perfil | ⏳ Planned |
 | US-008 | Visualizar perfil | ⏳ Planned |
-| US-009 | Atualizar foto | ⏳ Planned |
+| US-009 | Atualizar foto | ✅ Done |
 | US-010 | Atualizar informações profissionais | ⏳ Planned |
 
 ---

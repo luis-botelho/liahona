@@ -251,7 +251,7 @@ Referência rápida dos endpoints implementados no MVP.
 
 | Método | Rota | Acesso | Descrição |
 |--------|------|--------|-----------|
-| GET | `/users/:id` | público | Dados públicos de perfil (sem e-mail/telefone) |
+| GET | `/users/:id` | público | Dados públicos de perfil (avatar, título, cidade, bio, habilidades); WhatsApp do trabalhador aparece apenas com `whatsappOptIn` **e** `discoverableByRecruiters` |
 | POST | `/reviews` | autenticado | Avalia conexão aprovada (nota 1–5, comentário); uma por oportunidade |
 | GET | `/reviews?userId=` | público | Histórico de avaliações recebidas + `summary` (média e total) |
 | GET | `/reviews/mine` | autenticado | Avaliações recebidas pelo usuário atual |
@@ -370,6 +370,7 @@ O certificado só é emitido quando todas as aulas do curso são concluídas. O 
 |--------|------|--------|-----------|
 | GET | `/account/data` | Autenticado | Exporta todos os dados do usuário (direito de acesso/portabilidade): perfil, oportunidades, candidaturas, inscrições e certificados |
 | POST | `/account/delete` | Autenticado | Exclui a conta e os dados associados (direito ao esquecimento); oportunidades publicadas, aplicações, inscrições e certificados são removidos em cascata |
+| PUT | `/account/avatar` | Autenticado | Define ou remove (`null`) a URL http(s) da foto de perfil |
 
 Consentimentos são mantidos no perfil: Radar por WhatsApp e visibilidade para recrutadores são gerenciados no perfil de trabalhador.
 

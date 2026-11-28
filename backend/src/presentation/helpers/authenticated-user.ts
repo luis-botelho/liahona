@@ -12,6 +12,7 @@ export interface AuthenticatedIdentity {
     id: string;
     role: string;
     name: string;
+    avatarUrl: string | null;
     email: string;
     createdAt: Date;
     updatedAt: Date;
@@ -48,6 +49,7 @@ export async function resolveAuthenticatedUser(
         id: true,
         role: true,
         name: true,
+        avatarUrl: true,
         email: true,
         createdAt: true,
         updatedAt: true,

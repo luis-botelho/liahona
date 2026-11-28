@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { AvatarPanel } from "@/features/account/components/avatar-panel";
 import { PrivacyPanel } from "@/features/account/components/privacy-panel";
 import { NotificationPreferencesPanel } from "@/features/notifications/components/notification-preferences-panel";
 
@@ -11,7 +12,7 @@ import { useRecruiterProfileQuery } from "../hooks/use-recruiter-profile";
 import { useWorkerProfileQuery } from "../hooks/use-worker-profile";
 
 export function ProfilePage() {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
 
   if (!user) return null;
 
@@ -28,6 +29,13 @@ export function ProfilePage() {
             ? "Conte onde você mora, o que sabe fazer e o que procura. Assim o LIA encontra as oportunidades certas para você."
             : "Cadastre os dados do seu comércio para publicar oportunidades e receber interessados."}
         </p>
+        <div className="mb-6">
+          <AvatarPanel
+            avatarUrl={user.avatarUrl}
+            onUpdated={() => refreshUser()}
+          />
+        </div>
+
         <Card>
           <CardHeader>
             <CardTitle>
