@@ -142,7 +142,6 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgresql://lia:lia@localhost:5432/lia
-      JWT_SECRET: ci-secret-com-32-caracteres-aleatorios
       JWT_EXPIRES_IN: 1h
       FRONTEND_URL: http://localhost:5173
       NODE_ENV: test
@@ -162,6 +161,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Nenhum segredo é versionado: o valor existe apenas durante este job.
+      - name: Gerar segredo JWT efêmero
+        run: echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
 
       - name: Generate Prisma client
         run: npx prisma generate
